@@ -13,6 +13,7 @@ try{
  for(const [country,lang] of Object.entries({IT:'it',HR:'hr',PT:'pt',BR:'pt',DE:'en',US:'en',FR:'en',XX:'en'})){
  for(const path of ['/','/websites','/crm/','/automacao','/blog']){
  let r=await fetch(host+path+'?country='+country+'&utm_source=aa&utm_content=c%20d',{redirect:'manual'})
+ await r.arrayBuffer()
  let dest=new URL(r.headers.get('location'),host)
  assert.equal(dest.pathname,'/'+lang+'/'+path.slice(1).replace(/\/?$/,'/').replace(/^\/$/,''));assert.equal(dest.searchParams.get('utm_content'),'c d')
  }}
@@ -68,7 +69,12 @@ try{
    assert.equal(await page.locator('.live').getAttribute('href'),live)
    assert.equal(await page.locator('.mock img').count(),2)
    assert.equal(await page.locator('.review .sample').count(),0)
-   for(const asset of await page.locator('.mock').evaluateAll(nodes=>nodes.map(el=>el.href)))assert.equal((await fetch(asset)).status,200)
+   for(const asset of await page.locator('.mock').evaluateAll(nodes=>nodes.map(el=>el.href))){
+    const response=await fetch(asset)
+    assert.equal(response.status,200)
+    assert.match(response.headers.get('content-type'),/^image\/webp/)
+    assert.ok((await response.arrayBuffer()).byteLength>0)
+   }
    await page.click('.next-work')
   }
   await page.click('.project-title>.visit');await page.waitForURL(listing)
@@ -92,8 +98,12 @@ try{
     const leads=await page.evaluate(()=>measured.filter(e=>e.event==='Lead'))
     assert.equal(leads.length,1);assert.equal(leads[0].event_id,req.event_id)
  }
- assert.equal((await fetch(host+'/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,422)
- assert.equal((await fetch(host+'/missing')).status,404)
+ const invalid=await fetch(host+'/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+ assert.equal(invalid.status,422)
+ assert.equal((await invalid.json()).success,false)
+ const missing=await fetch(host+'/missing')
+ assert.equal(missing.status,404)
+ await missing.arrayBuffer()
  console.log('12 forms + validation + language/consent/switch OK')
  console.log('issues',fail.length,JSON.stringify(fail.slice(0,35)));if(fail.length)process.exitCode=1
 }finally{await browser.close()}}
