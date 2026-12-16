@@ -1,0 +1,33 @@
+{
+  "intro": "Conhece as pessoas por detrás de cada negócio e as escolhas que deram forma ao seu website.",
+  "read": "Conhecer o projeto",
+  "background": "A história",
+  "desktop": "No computador",
+  "mobile": "No telemóvel",
+  "review": "A avaliação do cliente",
+  "demo": "Simulação · Texto de exemplo",
+  "next": "Próximo projeto",
+  "cta": "Pedir uma proposta",
+  "altDesk": "Página inicial num computador portátil",
+  "altPhone": "Página inicial num smartphone",
+  "kb": {
+    "heading": "Quem vai cuidar das contas da minha empresa?",
+    "history": "Em Ponta Grossa, no sul do Brasil, Kayron e Bruna acompanham momentos diferentes da vida de uma empresa. Kayron ajuda a decidir como abrir o negócio e a planear os impostos. Bruna acompanha a tesouraria e o processamento de salários.",
+    "challenge": "Para quem vai contratar um contabilista, saber quem responde às suas dúvidas faz parte da decisão. Foi por aí que começámos o site da KB. Antes de apresentar todos os serviços, demos um rosto à equipa.",
+    "designTitle": "Uma apresentação a dois.",
+    "design": "Na abertura, o retrato de Kayron e Bruna ocupa um lado do ecrã. Do outro, uma frase curta apresenta a promessa de acompanhamento. Escolhemos o fundo creme e o dourado escuro do monograma para aproximar a página da identidade da KB.",
+    "interaction": "Usámos Bodoni Moda no título e Manrope nos textos mais pequenos. Logo abaixo, três atalhos dão resposta às questões mais comuns de quem chega ao site. Como abrir uma empresa? Como tratar dos impostos? Quem processa os salários?",
+    "phoneTitle": "O primeiro contacto cabe no topo.",
+    "phone": "No telemóvel, o texto vem antes do retrato. Mantivemos o pedido de diagnóstico gratuito ao lado do logótipo, para quem já sabe o que procura. O formulário envia o pedido para o CRM da KB. Se faltar a confirmação de entrega, o visitante pode continuar por email ou WhatsApp."
+  },
+  "arbor": {
+    "heading": "Por onde se começa a cuidar de uma árvore?",
+    "history": "Em Umag, na costa da Ístria, a equipa da Arboristra Riki cuida de árvores em jardins, junto a casas e à beira-mar. A equipa tem mais de dez anos de experiência. Antes de recomendar uma intervenção, observa a copa, o tronco e o espaço à volta.",
+    "challenge": "Quem vê um ramo junto ao telhado pode ter uma preocupação muito concreta sem saber o nome do serviço de que precisa. Criámos um percurso que começa com imagens de trabalhos no terreno e permite chegar ao serviço correspondente.",
+    "designTitle": "O trabalho à vista.",
+    "design": "A fotografia do arborista entre os troncos ocupa quase todo o ecrã. Colocámos o nome Arboristra junto às copas e reservámos o verde-lima para o pedido de orçamento. Um filme de vinte segundos acompanha a equipa da copa ao solo.",
+    "interaction": "Ligámos os exemplos da galeria às páginas de avaliação, poda, remoção e limpeza. Ao mudar de croata para inglês, o visitante continua a ler sobre o mesmo serviço.",
+    "phoneTitle": "Da árvore ao orçamento.",
+    "phone": "Criámos uma versão mais leve da fotografia de abertura para o telemóvel. Na página de cada serviço, o formulário já traz a opção escolhida. Para quem prefere mostrar o problema numa fotografia, colocámos o acesso ao WhatsApp antes dos campos."
+  }
+}

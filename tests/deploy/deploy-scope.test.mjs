@@ -132,10 +132,19 @@ test("falha fechada para qualquer symlink rastreado", async () => {
   });
 });
 
-test("mirror usa apenas staging e preserva sincronização", () => {
-  assert.match(workflow, /mirror --reverse --delete --verbose --parallel=5/);
-  assert.match(workflow, /"\$\{RUNNER_TEMP\}\/branct-publish\/" \/domains\/branct\.com\/public_html\//);
-  assert.doesNotMatch(workflow, /\s\.\/ \/domains\/branct\.com\/public_html\//);
+test("publicação versionada usa o staging fechado e preserva a versão anterior", async () => {
+  const script = await readFile(path.join(root, "scripts/deploy/publish-v2.py"), "utf8");
+  assert.match(workflow, /python3 scripts\/deploy\/publish-v2\.py "\$\{RUNNER_TEMP\}\/branct-publish\/site-v2"/);
+  assert.doesNotMatch(workflow, /mirror --reverse|--delete/);
+  assert.match(script, /previous\.htaccess/);
+  assert.match(script, /\/domains\/branct\.com/);
+  assert.doesNotMatch(script, /\.delete\(|\.rmd\(/);
+  for (const file of expected.filter(name => name.startsWith("site-v2/"))) {
+    assert.ok(automaticDeploy([file]) && pullRequestVerification([file]), file);
+  }
+  for (const file of ["site-v2/var/contact.key", "site-v2/tools/editor.php", "site-v2/.env"]) {
+    assert.equal(automaticDeploy([file]), false);
+  }
   assert.match(workflow, /github\.event_name == 'pull_request'/);
   assert.match(workflow, /github\.event_name == 'push' \|\|/);
 });

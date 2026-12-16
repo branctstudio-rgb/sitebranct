@@ -1,0 +1,33 @@
+{
+  "intro": "Upoznajte ljude koji stoje iza svakog posla i otkrijte kako smo oblikovali njihove web stranice.",
+  "read": "Pogledajte projekt",
+  "background": "Priča o klijentu",
+  "desktop": "Na računalu",
+  "mobile": "Na mobitelu",
+  "review": "Osvrt klijenta",
+  "demo": "Simulacija · Primjer teksta",
+  "next": "Sljedeći projekt",
+  "cta": "Zatražite ponudu",
+  "altDesk": "Naslovnica na prijenosnom računalu",
+  "altPhone": "Naslovnica na pametnom telefonu",
+  "kb": {
+    "heading": "Tko će voditi poslovne knjige moje tvrtke?",
+    "history": "U gradu Ponta Grossa na jugu Brazila Kayron i Bruna pomažu poduzetnicima u različitim fazama poslovanja. Kayron ih savjetuje o pokretanju tvrtke i poreznom planiranju. Bruna prati novčani tok i vodi obračun plaća.",
+    "challenge": "Kad birate računovođu, želite znati kome ćete se obratiti s pitanjima. Tako smo počeli oblikovati stranicu za KB. Prije pregleda usluga predstavili smo ljude.",
+    "designTitle": "Dvoje ljudi u prvom planu.",
+    "design": "Jednu stranu zaslona zauzima portret Kayrona i Brune. Na drugoj je kratka poruka o podršci koju pružaju klijentima. Krem pozadina i tamnozlatni ton monograma povezuju stranicu s vizualnim identitetom tvrtke KB.",
+    "interaction": "Za naslov smo odabrali pismo Bodoni Moda, a za kraće tekstove Manrope. Ispod naslova tri poveznice odgovaraju na prva pitanja poduzetnika. Kako otvoriti tvrtku? Što s porezima? Tko obračunava plaće?",
+    "phoneTitle": "Kontakt na vrhu stranice.",
+    "phone": "Na mobitelu se tekst prikazuje prije portreta. Uz logotip je gumb za besplatno savjetovanje. Obrazac šalje upit u CRM tvrtke KB. Ako potvrda o primitku izostane, posjetitelj se može javiti e-poštom ili putem WhatsAppa."
+  },
+  "arbor": {
+    "heading": "Kako započinje briga o stablu?",
+    "history": "Ekipa Arboristre Riki iz Umaga brine o stablima uz kuće, u vrtovima i uz more diljem Istre. Imaju više od deset godina iskustva. Prije preporuke pregledavaju krošnju, deblo i prostor oko stabla.",
+    "challenge": "Vlasnik kuće koji vidi granu uz krov zna što ga brine, ali možda ne zna koju uslugu treba. Zato smo fotografije radova povezali s opisima pojedinih usluga.",
+    "designTitle": "Rad na terenu u prvom planu.",
+    "design": "Fotografija arborista među deblima zauzima gotovo cijeli zaslon. Ime Arboristra postavili smo u visinu krošanja, a gumb za ponudu istaknuli žutozelenom bojom. Kratak film u dvadeset sekundi prati ekipu od krošnje do tla.",
+    "interaction": "Iz galerije se otvaraju stranice za procjenu stabla, rezidbu, uklanjanje i čišćenje. Nakon promjene jezika s hrvatskog na engleski posjetitelj ostaje na stranici iste usluge.",
+    "phoneTitle": "Od stabla do ponude.",
+    "phone": "Za mobitel smo pripremili manju datoteku naslovne fotografije. U obrascu je već odabrana usluga koju posjetitelj pregledava. Tko želi poslati fotografiju, pronaći će poveznicu za WhatsApp iznad obrasca."
+  }
+}

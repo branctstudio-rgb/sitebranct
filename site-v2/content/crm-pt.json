@@ -1,0 +1,159 @@
+{
+  "trial": "7 dias grátis sem cartão",
+  "see": "Ver demonstração",
+  "features": "Explorar funcionalidades",
+  "login": "Já tens conta? Entrar",
+  "demo": "Demonstração com dados fictícios",
+  "stages": [
+    [
+      "A Inês pede uma proposta.",
+      "Abre a ficha da Inês e encontra o histórico de contactos, os documentos e o nome de quem acompanha o pedido. Agenda uma chamada para amanhã. A tua equipa sabe quem vai ligar e porquê."
+    ],
+    [
+      "A proposta avança para venda.",
+      "Acompanha o negócio de 2 400 € no pipeline, desde o primeiro contacto até à aprovação. Quando a Inês aceita a proposta, marca a oportunidade como ganha e confirma o que ficou combinado."
+    ],
+    [
+      "A venda está ganha. E o dinheiro?",
+      "O pagamento vence daqui a cinco dias. No Financeiro, regista o valor a receber e associa-o à cliente. Quando entrar uma parte, regista o recebimento parcial e vê quanto fica em aberto."
+    ]
+  ],
+  "ui": {
+    "caption": "Projeto de interiores",
+    "company": "Estúdio Norte",
+    "owner": "Responsável",
+    "origin": "Origem",
+    "next": "Próxima ação",
+    "call": "Ligar amanhã às 10h",
+    "opportunity": "Oportunidade",
+    "proposal": "Proposta",
+    "won": "Ganho",
+    "value": "Valor do negócio",
+    "open": "Em aberto",
+    "due": "Vencimento",
+    "today": "Saldo hoje",
+    "collect": "A receber",
+    "pay": "A pagar",
+    "day": "Dia"
+  },
+  "money": {
+    "label": "Controlo financeiro",
+    "title": [
+      "E se o cliente",
+      "pagar mais tarde?"
+    ],
+    "lead": "Compara o saldo de hoje com a previsão dos próximos 30 dias. Experimenta atrasar o recebimento ou acrescentar uma despesa. A simulação deixa os lançamentos originais intactos.",
+    "example": "Simulação de tesouraria",
+    "delay": "Atraso no recebimento",
+    "options": [
+      "Sem atraso",
+      "7 dias",
+      "14 dias"
+    ],
+    "extra": "Despesa extra de 1 500 € hoje",
+    "min": "Saldo mínimo",
+    "final": "Saldo no dia 30",
+    "reset": "Repor cenário",
+    "summary": "Ver movimentos do exemplo",
+    "inputs": "Hoje tens 4 200 €. Esperas receber 2 400 € no dia 5. Tens pagamentos de 1 800 € no dia 8, 1 100 € no dia 15 e 900 € no dia 24.",
+    "explain": "Fora da simulação, gere contas a pagar e a receber, prestações, recorrências e atrasos. Compara o previsto com o realizado e analisa os movimentos por cliente, categoria ou centro de custo."
+  },
+  "explore": [
+    "O que a tua equipa",
+    "pode fazer."
+  ],
+  "groups": [
+    "Dia a dia",
+    "Inteligência artificial",
+    "Gestão",
+    "Marketing"
+  ],
+  "modules": {
+    "dashboard": [
+      "Dashboard",
+      "Personaliza o teu painel com as tarefas em atraso, a agenda de hoje e os resultados dos últimos 30 dias."
+    ],
+    "calendar": [
+      "Calendário",
+      "Marca reuniões, consulta a disponibilidade da equipa e planeia tarefas junto dos compromissos. Liga o Google Calendar quando precisares."
+    ],
+    "tasks": [
+      "Tarefas",
+      "Cria listas pessoais ou partilhadas, divide o trabalho em etapas e acompanha prazos e lembretes."
+    ],
+    "pipeline": [
+      "Pipeline",
+      "Cria funis de venda com etapas próprias. Filtra por responsável, valor ou próxima ação para encontrares negócios que precisam de atenção."
+    ],
+    "email": [
+      "E-mail",
+      "Consulta as caixas ligadas, pesquisa mensagens, prepara rascunhos e responde sem sair do CRM."
+    ],
+    "inbox": [
+      "Atendimento",
+      "Acompanha conversas de WhatsApp em equipa. Consulta o contexto do cliente, atribui um responsável e deixa notas internas."
+    ],
+    "ai": [
+      "Assistentes de IA",
+      "Ensina o assistente com informações do teu negócio, define o que pode fazer e testa respostas antes de ativar os canais."
+    ],
+    "clients": [
+      "Clientes",
+      "Importa contactos e mantém notas, ficheiros, reuniões, negócios e próximos passos na ficha de cada cliente."
+    ],
+    "finance": [
+      "Financeiro",
+      "Regista receitas, despesas e pagamentos parciais. Gere vencimentos, prestações e recorrências. Consulta relatórios de atrasos e compara o previsto com o realizado."
+    ],
+    "catalog": [
+      "Catálogo",
+      "Organiza produtos, serviços, imóveis ou projetos com imagens e preços de acordo com o segmento do teu negócio."
+    ],
+    "orders": [
+      "Pedidos",
+      "Acompanha os artigos, o estado e o próximo passo de cada encomenda de produtos ou pedido de serviços."
+    ],
+    "marketing": [
+      "Marketing",
+      "Seleciona o público, prepara a mensagem e agenda o envio através dos canais configurados."
+    ],
+    "ads": [
+      "Campanhas",
+      "Liga as contas de Meta e Google Ads. Compara investimento, contactos e custo por contacto entre períodos."
+    ],
+    "blog": [
+      "Blog & Conteúdo",
+      "Cria e edita artigos, escolhe a imagem de capa e organiza os conteúdos por categorias e etiquetas."
+    ]
+  },
+  "scope": "As funcionalidades disponíveis dependem do plano, das permissões e do tipo de negócio. O e-mail, o WhatsApp e as plataformas de anúncios precisam de uma ligação ativa.",
+  "closing": [
+    "Começa com",
+    "o teu primeiro cliente."
+  ],
+  "ai": {
+    "title": [
+      "Ensina a tua IA.",
+      "Testa a resposta."
+    ],
+    "intro": "Dá ao assistente as regras do teu negócio. No CRM, podes fazer perguntas como se fosses um cliente, rever o que a IA responde e corrigir as instruções antes de publicar. O ensaio fica entre ti e a IA.",
+    "choose": "Escolhe uma pergunta",
+    "example": "Exemplo ilustrativo com respostas preparadas",
+    "instruction": "Instrução da equipa",
+    "reply": "Resposta do assistente",
+    "samples": [
+      [
+        "Primeira reunião",
+        "Como funciona a primeira reunião?",
+        "Explicar a duração e pedir duas opções de horário.",
+        "A primeira reunião dura 20 minutos e é por videochamada. Podes indicar dois horários que te deem jeito?"
+      ],
+      [
+        "Orçamento",
+        "Quanto custa o projeto?",
+        "Pedir a área e o tipo de espaço antes de calcular o orçamento.",
+        "Para preparar a proposta, preciso de saber a área aproximada e que divisão queres renovar. Podes contar-me um pouco sobre o espaço?"
+      ]
+    ]
+  }
+}

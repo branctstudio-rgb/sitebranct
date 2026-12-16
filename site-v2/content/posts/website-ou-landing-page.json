@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-16",
+  "status": "published",
+  "service": "websites",
+  "translations": {
+    "pt": {
+      "title": "Site completo ou página de campanha?",
+      "summary": "Uma campanha com uma oferta e uma ação bem definidas pode começar com uma única página. Um site completo faz mais sentido quando o visitante precisa de comparar serviços ou conhecer a empresa antes de decidir.",
+      "sections": [
+        [
+          "Começa pela pesquisa do cliente",
+          "Imagina que anuncias cozinhas por medida. Quem clica no anúncio deve ver exemplos de cozinhas, perceber o que inclui o orçamento e saber como enviar as medidas. Uma página genérica com todos os móveis da loja obriga a procurar outra vez."
+        ],
+        [
+          "Quando alargar o site",
+          "Se as pessoas também procuram roupeiros, remodelações e assistência, dá a cada serviço um endereço próprio. Liga-os a partir da página inicial e deixa a campanha apontar diretamente à oferta anunciada."
+        ],
+        [
+          "Como avaliar a decisão",
+          "Regista os pedidos que chegam e quantos têm informação suficiente para preparar uma proposta. Compara campanhas semelhantes. Um aumento de cliques sem pedidos úteis é motivo para rever a promessa e o formulário."
+        ]
+      ]
+    },
+    "it": {
+      "title": "Sito completo o pagina per una campagna?",
+      "summary": "Per una campagna con una sola offerta e un obiettivo preciso può bastare una pagina. Un sito completo è più utile quando le persone devono confrontare servizi o conoscere l’azienda prima di decidere.",
+      "sections": [
+        [
+          "Parti dalla ricerca del cliente",
+          "Immagina di pubblicizzare cucine su misura. Chi arriva dall’annuncio vuole vedere esempi, capire cosa comprende il preventivo e sapere come inviare le misure. Una pagina con tutti i mobili costringe a ricominciare la ricerca."
+        ],
+        [
+          "Quando ampliare il sito",
+          "Se le persone cercano anche armadi, ristrutturazioni e assistenza, dedica una pagina a ogni servizio. Collegale dalla home e indirizza ogni campagna direttamente alla sua offerta."
+        ],
+        [
+          "Come valutare la scelta",
+          "Conta le richieste che contengono dati sufficienti per un preventivo. Confronta campagne simili. Se crescono i clic ma non le richieste utili, rivedi la promessa e il modulo."
+        ]
+      ]
+    },
+    "hr": {
+      "title": "Cijeli web ili stranica za kampanju?",
+      "summary": "Za kampanju s jednom ponudom i jasnim ciljem često je dovoljna jedna stranica. Cijeli web ima smisla kada posjetitelji žele usporediti usluge ili upoznati tvrtku prije odluke.",
+      "sections": [
+        [
+          "Kreni od pretrage kupca",
+          "Zamisli oglas za kuhinje po mjeri. Kupac želi vidjeti primjere, saznati što ponuda uključuje i kako poslati mjere. Na stranici sa svim namještajem morao bi tražiti ispočetka."
+        ],
+        [
+          "Kada proširiti web",
+          "Ako ljudi traže i ormare, obnovu ili održavanje, svakoj usluzi posveti zasebnu stranicu. Poveži ih s naslovnice, a oglase usmjeri na konkretnu ponudu."
+        ],
+        [
+          "Kako procijeniti odluku",
+          "Prebroji upite s dovoljno podataka za ponudu. Usporedi slične kampanje. Ako broj klikova raste bez korisnih upita, preispitaj poruku oglasa i obrazac."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Full website or campaign landing page?",
+      "summary": "A campaign with a single offer and a clear action can start with one page. A full website makes more sense when visitors need to compare services or understand the business before deciding.",
+      "sections": [
+        [
+          "Start with the customer’s search",
+          "Imagine advertising bespoke kitchens. Anyone following the ad wants to see examples, understand what a quote includes and know how to send measurements. A furniture catalogue makes them start searching again."
+        ],
+        [
+          "When to expand",
+          "If people also look for wardrobes, renovations and repairs, give each service its own address. Link them from the homepage and send each campaign straight to the offer in the ad."
+        ],
+        [
+          "How to judge the result",
+          "Count enquiries with enough detail to prepare a quote. Compare similar campaigns. If clicks rise without more useful enquiries, revisit the promise and the form."
+        ]
+      ]
+    }
+  }
+}

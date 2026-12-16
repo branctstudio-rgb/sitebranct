@@ -1,0 +1,33 @@
+{
+  "intro": "Meet the people behind each business and see how their work shaped the design of their website.",
+  "read": "Explore the project",
+  "background": "The client’s story",
+  "desktop": "On desktop",
+  "mobile": "On mobile",
+  "review": "Client review",
+  "demo": "Simulation · Sample text",
+  "next": "Next project",
+  "cta": "Request a proposal",
+  "altDesk": "Homepage on a laptop",
+  "altPhone": "Homepage on a smartphone",
+  "kb": {
+    "heading": "Who will look after my accounts?",
+    "history": "In Ponta Grossa, southern Brazil, Kayron and Bruna support businesses at different stages. Kayron guides owners through starting a company and planning for taxes. Bruna looks after cash flow and payroll.",
+    "challenge": "Choosing an accountant means knowing who will pick up the phone when a question comes up. That gave us a starting point for KB’s website. We introduced the people before listing the services.",
+    "designTitle": "A portrait of two people.",
+    "design": "Kayron and Bruna share one side of the screen. On the other, a short line tells visitors what they can expect from the team. A cream backdrop and the deep gold of the monogram carry KB’s colours across the page.",
+    "interaction": "We paired Bodoni Moda headlines with Manrope for smaller text. Three shortcuts below the portrait answer questions owners bring to KB. How do I set up a business? What about taxes? Who handles payroll?",
+    "phoneTitle": "A first step within reach.",
+    "phone": "On a phone, the introduction comes before the portrait. Visitors who already know what they need can request a free consultation right beside the logo. The form sends enquiries to KB’s CRM. If delivery goes unconfirmed, visitors can continue by email or WhatsApp."
+  },
+  "arbor": {
+    "heading": "Where does tree care begin?",
+    "history": "Based in Umag on the Istrian coast, Arboristra Riki cares for trees in gardens, beside homes and along the shore. The team brings over ten years of experience to each visit, examining the crown, trunk and surrounding space before recommending any work.",
+    "challenge": "A homeowner looking at a branch near the roof may know exactly what worries them without knowing which service to ask for. We built a path from photographs of similar jobs to the relevant service.",
+    "designTitle": "The work takes centre stage.",
+    "design": "A photograph of the arborist between the trunks fills almost the entire screen. We set the Arboristra name at canopy height and used lime green to draw attention to the quote button. A twenty-second film follows the team from the crown to the ground.",
+    "interaction": "The gallery links directly to assessment, pruning, removal and cleanup pages. Switching from Croatian to English keeps visitors on the same service.",
+    "phoneTitle": "From a tree to a quote.",
+    "phone": "We prepared a lighter version of the opening photograph for phones. The enquiry form already has the relevant service selected. For anyone who would rather send a photo, the WhatsApp link comes before the first field."
+  }
+}

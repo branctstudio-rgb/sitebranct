@@ -4,6 +4,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const EXPECTED_POLICY = Object.freeze([
+  "site-v2/app/*.php", "site-v2/content/*.json", "site-v2/content/posts/*.json",
+  "site-v2/www/.htaccess", "site-v2/www/index.php", "site-v2/www/assets/*",
   "*.html", ".htaccess", "robots.txt", "sitemap.xml",
   "src/css/**", "src/js/**", "src/fonts/**", "src/i18n/**",
   "src/img/**", "!src/img/video.mp4",

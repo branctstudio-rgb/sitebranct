@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-16",
+  "status": "published",
+  "service": "crm",
+  "translations": {
+    "pt": {
+      "title": "O que registar no CRM após o primeiro contacto?",
+      "summary": "Regista a origem, o pedido, a pessoa responsável e a próxima ação com data. Estes quatro elementos permitem a um colega retomar a conversa sem pedir ao cliente para repetir tudo.",
+      "sections": [
+        [
+          "O pedido nas palavras do cliente",
+          "Em vez de escrever apenas “interessado”, resume o que a pessoa procura. Por exemplo, quer renovar a cozinha até setembro e já enviou a planta. Liga o registo à campanha que trouxe o pedido."
+        ],
+        [
+          "Uma pessoa e uma data",
+          "Depois de enviar uma proposta na terça-feira, regista quem vai telefonar na quinta e o que deve confirmar. Se a resposta chegar antes, atualiza a tarefa para evitar um contacto repetido."
+        ],
+        [
+          "A revisão de sexta-feira",
+          "Filtra os negócios em aberto sem ação marcada. Decide quais precisam de acompanhamento e quais já terminaram. Uma proposta sem resposta e uma venda perdida merecem estados diferentes."
+        ]
+      ]
+    },
+    "it": {
+      "title": "Cosa registrare nel CRM dopo il primo contatto?",
+      "summary": "Registra la provenienza, la richiesta, il referente e la prossima azione con una data. Questi quattro elementi permettono a un collega di riprendere la conversazione senza chiedere tutto da capo.",
+      "sections": [
+        [
+          "Le parole del cliente",
+          "Invece di scrivere solo “interessato”, riassumi cosa cerca. Per esempio, vuole rifare la cucina entro settembre e ha già inviato la pianta. Collega il contatto alla campagna di provenienza."
+        ],
+        [
+          "Un referente e una data",
+          "Dopo un preventivo inviato martedì, indica chi chiamerà giovedì e cosa dovrà verificare. Se la risposta arriva prima, aggiorna l’attività per evitare un doppio contatto."
+        ],
+        [
+          "Il controllo del venerdì",
+          "Cerca le trattative aperte senza attività pianificata. Decidi quali seguire e quali chiudere. Un preventivo senza risposta e una trattativa persa meritano stati diversi."
+        ]
+      ]
+    },
+    "hr": {
+      "title": "Što upisati u CRM nakon prvog kontakta?",
+      "summary": "Zabilježi izvor, upit, odgovornu osobu i sljedeću radnju s datumom. Te četiri stavke omogućuju kolegi da nastavi razgovor bez ponavljanja istih pitanja.",
+      "sections": [
+        [
+          "Zahtjev riječima klijenta",
+          "Umjesto same oznake “zainteresiran”, opiši što osoba traži. Primjerice, želi obnoviti kuhinju do rujna i već je poslala tlocrt. Poveži kontakt s kampanjom iz koje je stigao."
+        ],
+        [
+          "Osoba i datum",
+          "Nakon slanja ponude u utorak zapiši tko će nazvati u četvrtak i što treba provjeriti. Ako odgovor stigne prije, ažuriraj zadatak kako bi se izbjegao dvostruki poziv."
+        ],
+        [
+          "Pregled petkom",
+          "Pronađi otvorene prilike bez zakazane radnje. Odluči koje pratiti, a koje zatvoriti. Ponuda bez odgovora i izgubljen posao trebaju različite statuse."
+        ]
+      ]
+    },
+    "en": {
+      "title": "What should you record in a CRM after first contact?",
+      "summary": "Record the source, the request, an owner and a dated next action. These four details let a colleague pick up the conversation without asking the customer to repeat everything.",
+      "sections": [
+        [
+          "Use the customer’s own words",
+          "Instead of simply writing “interested”, note what the person needs. For example, they want to renovate their kitchen by September and have sent a floor plan. Link the record to the campaign that brought them in."
+        ],
+        [
+          "A person and a date",
+          "After sending a quote on Tuesday, specify who will call on Thursday and what to confirm. If a reply comes in first, update the task to avoid a duplicate call."
+        ],
+        [
+          "A Friday review",
+          "Look for open deals without a scheduled action. Decide which need attention and which to close. An unanswered quote and a lost sale deserve distinct statuses."
+        ]
+      ]
+    }
+  }
+}

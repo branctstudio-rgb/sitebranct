@@ -1,0 +1,159 @@
+{
+  "trial": "7 giorni gratis senza carta",
+  "see": "Guarda la demo",
+  "features": "Esplora le funzioni",
+  "login": "Hai già un account? Accedi",
+  "demo": "Demo con dati di esempio",
+  "stages": [
+    [
+      "Inês chiede un preventivo.",
+      "Apri la sua scheda e trovi lo storico dei contatti, i documenti e il responsabile della richiesta. Fissa una chiamata per domani. Il team sa chi deve chiamare e perché."
+    ],
+    [
+      "La proposta diventa una vendita.",
+      "Segui la trattativa da 2.400 € nella pipeline, dal primo contatto all’approvazione. Quando Inês accetta, contrassegna la trattativa come vinta e conferma gli accordi."
+    ],
+    [
+      "La vendita è conclusa. E l’incasso?",
+      "Il pagamento scade tra cinque giorni. Registra il credito nella sezione Finanze e associalo alla cliente. Quando ricevi un acconto, registralo e controlla quanto resta da incassare."
+    ]
+  ],
+  "ui": {
+    "caption": "Progetto di interni",
+    "company": "Estúdio Norte",
+    "owner": "Responsabile",
+    "origin": "Origine",
+    "next": "Prossima azione",
+    "call": "Chiamare domani alle 10",
+    "opportunity": "Opportunità",
+    "proposal": "Proposta",
+    "won": "Vinta",
+    "value": "Valore della trattativa",
+    "open": "Da incassare",
+    "due": "Scadenza",
+    "today": "Saldo di oggi",
+    "collect": "Da incassare",
+    "pay": "Da pagare",
+    "day": "Giorno"
+  },
+  "money": {
+    "label": "Gestione finanziaria",
+    "title": [
+      "E se il cliente",
+      "pagasse in ritardo?"
+    ],
+    "lead": "Confronta il saldo di oggi con la previsione dei prossimi 30 giorni. Prova a ritardare un incasso o ad aggiungere una spesa. La simulazione lascia invariati i movimenti originali.",
+    "example": "Simulazione di cassa",
+    "delay": "Ritardo dell’incasso",
+    "options": [
+      "Puntuale",
+      "7 giorni",
+      "14 giorni"
+    ],
+    "extra": "Spesa extra di 1.500 € oggi",
+    "min": "Saldo minimo",
+    "final": "Saldo al giorno 30",
+    "reset": "Ripristina",
+    "summary": "Vedi i movimenti di esempio",
+    "inputs": "Oggi hai 4.200 €. Prevedi di incassare 2.400 € il giorno 5 e di pagare 1.800 € il giorno 8, 1.100 € il giorno 15 e 900 € il giorno 24.",
+    "explain": "Gestisci crediti, debiti, rate, ricorrenze e ritardi. Confronta le previsioni con i movimenti effettivi e filtra per cliente, categoria o centro di costo."
+  },
+  "explore": [
+    "Cosa può fare",
+    "il tuo team."
+  ],
+  "groups": [
+    "Attività quotidiane",
+    "Intelligenza artificiale",
+    "Gestione",
+    "Marketing"
+  ],
+  "modules": {
+    "dashboard": [
+      "Dashboard",
+      "Personalizza il pannello con attività scadute, agenda di oggi e risultati degli ultimi 30 giorni."
+    ],
+    "calendar": [
+      "Calendario",
+      "Fissa riunioni, controlla la disponibilità del team e organizza le attività insieme agli appuntamenti. Puoi collegare Google Calendar."
+    ],
+    "tasks": [
+      "Attività",
+      "Crea liste personali o condivise, suddividi il lavoro in fasi e tieni sotto controllo scadenze e promemoria."
+    ],
+    "pipeline": [
+      "Pipeline",
+      "Crea pipeline con fasi personalizzate. Filtra per responsabile, valore o prossima azione per trovare le trattative da seguire."
+    ],
+    "email": [
+      "E-mail",
+      "Consulta le caselle collegate, cerca messaggi, prepara bozze e rispondi dal CRM."
+    ],
+    "inbox": [
+      "Assistenza",
+      "Gestisci le conversazioni WhatsApp in squadra. Consulta la scheda del cliente, assegna un responsabile e lascia note interne."
+    ],
+    "ai": [
+      "Assistenti IA",
+      "Fornisci informazioni sulla tua impresa, definisci le azioni consentite e prova le risposte prima di attivare i canali."
+    ],
+    "clients": [
+      "Clienti",
+      "Importa contatti e raccogli note, file, riunioni, trattative e prossimi passi nella scheda di ogni cliente."
+    ],
+    "finance": [
+      "Finanze",
+      "Registra entrate, uscite e pagamenti parziali. Gestisci scadenze, rate e ricorrenze. Consulta gli insoluti e confronta previsioni e consuntivi."
+    ],
+    "catalog": [
+      "Catalogo",
+      "Organizza prodotti, servizi, immobili o progetti con foto e prezzi in base alla tua attività."
+    ],
+    "orders": [
+      "Ordini",
+      "Controlla articoli, stato e prossimi passi per gli ordini di prodotti e servizi."
+    ],
+    "marketing": [
+      "Marketing",
+      "Scegli il pubblico, prepara il messaggio e programma l’invio sui canali configurati."
+    ],
+    "ads": [
+      "Campagne",
+      "Collega gli account Meta e Google Ads. Confronta spese, contatti e costo per contatto tra periodi diversi."
+    ],
+    "blog": [
+      "Blog e contenuti",
+      "Scrivi e modifica articoli, scegli la copertina e organizza i contenuti per categorie e tag."
+    ]
+  },
+  "scope": "Le funzioni disponibili dipendono dal piano, dai permessi e dal tipo di attività. E-mail, WhatsApp e piattaforme pubblicitarie richiedono un collegamento attivo.",
+  "closing": [
+    "Inizia dal",
+    "tuo primo cliente."
+  ],
+  "ai": {
+    "title": [
+      "Istruisci la tua IA.",
+      "Prova le risposte."
+    ],
+    "intro": "Spiega all’assistente le regole della tua attività. Nel CRM puoi fare domande come un cliente, verificare le risposte e correggere le istruzioni prima di pubblicare. La prova resta tra te e l’IA.",
+    "choose": "Scegli una domanda",
+    "example": "Esempio illustrativo con risposte preparate",
+    "instruction": "Istruzione del team",
+    "reply": "Risposta dell’assistente",
+    "samples": [
+      [
+        "Primo incontro",
+        "Come funziona il primo incontro?",
+        "Spiegare la durata e chiedere due orari possibili.",
+        "Il primo incontro dura 20 minuti e si svolge in videochiamata. Puoi indicarmi due orari comodi per te?"
+      ],
+      [
+        "Preventivo",
+        "Quanto costa il progetto?",
+        "Chiedere la superficie e il tipo di ambiente prima di fare un preventivo.",
+        "Per preparare la proposta mi servono la superficie approssimativa e la stanza da rinnovare. Puoi parlarmi un po’ dello spazio?"
+      ]
+    ]
+  }
+}
