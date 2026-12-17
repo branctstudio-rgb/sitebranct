@@ -1070,7 +1070,7 @@ test("WEBSITE-15 admits only the exact reviewed manual workflow and rejects priv
 // Release scope is independent of the historical offline scope. Read the
 // authoritative Git tree, never the worktree or a manifest supplied by a caller.
 const v2Controls = Object.freeze({
-  ".github/workflows/deploy.yml": "bedaf27dc97188685885d312b4780e4f86a71e25",
+  ".github/workflows/deploy.yml": "50dbea1f0a49a882449977ab338e8f4570bd1b66",
   ".github/workflows/gate-integrity-sentinel.yml": "ff3e1434111005964fb33615392e5a857ad63e75",
   "deploy/publish-manifest.json": "de43a2f5fc3836600b62f2324a0d04e0b45c91fb",
   "scripts/deploy/build-publish-payload.mjs": "f7288973ce537204f414a72f9aa0bd060d4131eb",
