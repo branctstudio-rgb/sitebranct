@@ -12,11 +12,12 @@ release = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release)
 VERSION = "a" * 40 + "-42-1"
 SOURCE = ROOT / "site-v2"
+LEGACY = (ROOT / ".htaccess").read_bytes()
 
 
 class Storage:
     def __init__(self):
-        self.files = {release.ACTIVE: b"old"}
+        self.files = {release.ACTIVE: LEGACY}
         self.folders = {release.DOMAIN, release.WEB}
 
     def __enter__(self):
@@ -51,7 +52,7 @@ class ReleaseTest(TestCase):
         storage = Storage()
         self.run_release(storage, lambda *args: None)
         self.assertIn(VERSION.encode(), storage.files[release.ACTIVE])
-        self.assertEqual(storage.files[release.HISTORY + "/" + VERSION + "/previous.htaccess"], b"old")
+        self.assertEqual(storage.files[release.HISTORY + "/" + VERSION + "/previous.htaccess"], LEGACY)
         public = [path for path in storage.files if path.startswith(release.WEB + "/")]
         self.assertFalse(any("/app/" in path or "/content/" in path or "/var/" in path for path in public))
         self.assertEqual(len([p for p in public if p.endswith(".php")]), 1)
@@ -66,7 +67,36 @@ class ReleaseTest(TestCase):
 
         with self.assertRaisesRegex(RuntimeError, "simulated failure"):
             self.run_release(storage, verify)
-        self.assertEqual(storage.files[release.ACTIVE], b"old")
+        self.assertEqual(storage.files[release.ACTIVE], LEGACY)
+
+    def test_unknown_rules_abort_before_first_write(self):
+        storage = Storage()
+        storage.files[release.ACTIVE] = LEGACY + b"\n# hosting rule"
+        before = storage.files.copy(), storage.folders.copy()
+        with self.assertRaisesRegex(RuntimeError, "Unrecognised active rules"):
+            self.run_release(storage, lambda *args: None)
+        self.assertEqual((storage.files, storage.folders), before)
+
+    def test_recognise_only_exact_previous_release(self):
+        _, old = release.prepare(SOURCE, "b" * 40 + "-16-1")
+        _, routes = release.prepare(SOURCE, VERSION)
+        release.validate_previous(old, routes, VERSION)
+        with self.assertRaises(RuntimeError):
+            release.validate_previous(old + b"# changed", routes, VERSION)
+
+    def test_no_external_redirect_during_smoke_tests(self):
+        handler = release.InstitutionalRedirect()
+        for url in ["https://example.invalid/", "http://branct.com/", "https://app.branct.com/"]:
+            with self.assertRaisesRegex(RuntimeError, "Unexpected redirect"):
+                handler.redirect_request(None, None, 302, "", {}, url)
+
+    def test_concurrent_change_not_overwritten(self):
+        storage = Storage()
+        def verify(*args):
+            storage.files[release.ACTIVE] = b"concurrent"
+        with self.assertRaisesRegex(RuntimeError, "Concurrent change"):
+            self.run_release(storage, verify)
+        self.assertEqual(storage.files[release.ACTIVE], b"concurrent")
 
     def test_php_release(self):
         files, routes = release.prepare(SOURCE, VERSION)

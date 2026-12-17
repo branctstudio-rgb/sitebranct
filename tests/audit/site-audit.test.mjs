@@ -1067,6 +1067,87 @@ test("WEBSITE-15 admits only the exact reviewed manual workflow and rejects priv
   }
 });
 
+// Release scope is independent of the historical offline scope. Read the
+// authoritative Git tree, never the worktree or a manifest supplied by a caller.
+const v2Controls = Object.freeze({
+  ".github/workflows/deploy.yml": "bedaf27dc97188685885d312b4780e4f86a71e25",
+  ".github/workflows/gate-integrity-sentinel.yml": "ff3e1434111005964fb33615392e5a857ad63e75",
+  "deploy/publish-manifest.json": "de43a2f5fc3836600b62f2324a0d04e0b45c91fb",
+  "scripts/deploy/build-publish-payload.mjs": "f7288973ce537204f414a72f9aa0bd060d4131eb",
+  "scripts/deploy/publish-v2.py": "11b7d30fc77a22bbd8215fecb93aea955ce0739a",
+  "scripts/governance/classify-pr-paths.mjs": "7916292bd3e79f9c67cb413d3387948b0a9bd7be",
+  "site-v2/www/.htaccess": "42a7cd5ab9502d96e6249f5eb62d29ba0a9b71d8",
+  "tests/audit/f2-gov-02a.test.mjs": "c583ac22826572bea83ef7fddec31fe0ef9a9a1b",
+  "tests/audit/f2-gov-08.test.mjs": "c0f2837157dfc628335e32e677ed766969435c28",
+  "tests/deploy/deploy-scope.test.mjs": "79141a0943de16c1be343461544b5e806c17c531",
+  "tests/site-v2/crm-signup.cjs": "3a9940400f619813f96a4bd40bf672ab236a2692",
+  "tests/site-v2/site.cjs": "6d6ae99d7c11bb1bcd833070f962e1f8f3b518ad",
+  "tests/site-v2/test_release.py": "d29c8eaf95ee97413479f6a2c2351e9f550e9bd8"
+});
+const v2AuditPath = "tests/audit/site-audit.test.mjs";
+
+function verifyReleaseDiff(changed, entries, manifest, firstRelease) {
+  const tree = new Map(entries.map(({path, mode, oid}) => [path, {mode, oid}]));
+  assert.equal(tree.size, entries.length, "duplicate Git entry");
+  for (const [path, expected] of Object.entries(v2Controls)) {
+    assert.deepEqual(tree.get(path), {mode: "100644", oid: expected}, "release control changed: " + path);
+  }
+  assert.equal(tree.get(v2AuditPath)?.mode, "100644");
+  const release = manifest.files.filter(path => path.startsWith("site-v2/"));
+  assert.equal(release.length, 78);
+  assert.equal(manifest.files.length, 134);
+  assert.equal(new Set(manifest.files).size, 134);
+  assert.deepEqual(entries.filter(x => x.path.startsWith("site-v2/")).map(x => x.path).sort(), release,
+    "release tree differs from the reviewed manifest");
+  for (const path of manifest.files) assert.equal(tree.get(path)?.mode, "100644", "missing or irregular file: " + path);
+  const scope = new Set([...Object.keys(v2Controls), v2AuditPath, ...release]);
+  assert.ok(changed.length > 0);
+  assert.deepEqual(changed.filter(path => !scope.has(path)), [], "unexpected path in release diff");
+  if (firstRelease) {
+    assert.deepEqual(changed.filter(path => path.startsWith("site-v2/")).sort(), release,
+      "the first release must introduce the complete site");
+  }
+}
+
+function inspectRelease(repository, base, head, changed) {
+  const git = (...args) => execFileSync("git", args, {cwd: repository, encoding: "utf8"});
+  assert.match(base, shaPattern);
+  assert.match(head, shaPattern);
+  git("merge-base", "--is-ancestor", base, head);
+  const entries = git("ls-tree", "-r", "-z", head).split("\0").filter(Boolean).map(row => {
+    const [meta, ...name] = row.split("\t");
+    const [mode, , oid] = meta.split(" ");
+    return {path: name.join("\t"), mode, oid};
+  });
+  const firstRelease = !git("ls-tree", base, "--", "site-v2");
+  if (firstRelease) {
+    assert.equal(git("rev-parse", head + ":site-v2").trim(), "19b22f87e07d99f2a8a9798d7805dc2878c5abd6",
+      "initial site differs from the reviewed release");
+  }
+  const manifest = JSON.parse(git("cat-file", "blob", head + ":deploy/publish-manifest.json"));
+  verifyReleaseDiff(changed, entries, manifest, firstRelease);
+}
+
+test("v2 scope rejects unrelated files, missing assets, symlinks, and altered controls", async () => {
+  const manifest = await readJson(new URL("../../deploy/publish-manifest.json", import.meta.url));
+  const release = manifest.files.filter(path => path.startsWith("site-v2/"));
+  const files = [...new Set([...Object.keys(v2Controls), v2AuditPath, ...manifest.files])];
+  const tree = files.map(path => ({path, mode: "100644", oid: v2Controls[path] ?? "0".repeat(40)}));
+  const validate = (diff, entries = tree) => verifyReleaseDiff(diff, entries, manifest, true);
+  assert.doesNotThrow(() => validate(release));
+  for (const path of ["index.html", "src/js/trial.js", "site-v2/.env", "deploy/extra", "package.json",
+      ".github/workflows/audit-offline.yml", "tests/audit/other.mjs", "supabase/example.sql"]) {
+    assert.throws(() => validate([...release, path]), /unexpected path/);
+  }
+  assert.throws(() => validate(release.slice(1)), /complete site/);
+  assert.throws(() => validate(release, tree.filter(row => row.path !== release[0])), /manifest/);
+  assert.throws(() => validate(release, tree.map(row => row.path === release[0] ? {...row, mode:"120000"} : row)));
+  for (const path of Object.keys(v2Controls)) {
+    assert.throws(() => validate(release, tree.map(row => row.path === path ? {...row, oid: "0".repeat(40)} : row)),
+      /release control changed/);
+  }
+});
+
 test("the audited diff cannot mutate live pages or deployment", async () => {
   const contract = await readJson(contractPath);
   const transition = await readJson(f201TransitionPath);
@@ -1075,6 +1156,10 @@ test("the audited diff cannot mutate live pages or deployment", async () => {
   const repository = normalize(new URL("../../", import.meta.url).pathname.replace(/^\/(.:)/, "$1"));
   const raw = execFileSync("git", ["diff", "--name-only", "--no-renames", "-z", diffBase, authoritySha], { cwd: repository, encoding: null });
   const changed = new TextDecoder("utf-8", { fatal: true }).decode(raw).split("\0").filter(Boolean);
+  if (changed.some(path => path.startsWith("site-v2/") || path === "scripts/deploy/publish-v2.py")) {
+    inspectRelease(repository, diffBase, authoritySha, changed);
+    return;
+  }
   assertAuditedPaths(changed, path => {
     const tree = execFileSync("git", ["ls-tree", "-z", authoritySha, "--", path], { cwd: repository, encoding: null }).toString("utf8");
     assert.match(tree, /^100644 blob [0-9a-f]{40}\t/, "manual workflow must remain a regular Git blob");

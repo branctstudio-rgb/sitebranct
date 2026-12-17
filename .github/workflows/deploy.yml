@@ -46,6 +46,9 @@ on:
       - "tests/site-v2/**"
       - "docs/deploy-protection/**"
 
+permissions:
+  contents: read
+
 jobs:
   verify-scope:
     name: Verificar escopo do deploy
@@ -54,6 +57,8 @@ jobs:
     steps:
       - name: Checkout do codigo
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
       - name: Preparar Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -63,10 +68,10 @@ jobs:
 
       - name: Validar a nova versão sem chamadas externas
         run: |
-          find site-v2 -name '*.php' -print0 | xargs -0 -n1 php -l
-          python3 -m unittest discover -s tests/site-v2 -p 'test_*.py'
+          find site-v2 -name '*.php' -print0 | xargs -0 -n1 php8.4 -l
+          PHP_BIN=php8.4 python3 -m unittest discover -s tests/site-v2 -p 'test_*.py'
           npm ci --ignore-scripts
-          GEOIP_COUNTRY_CODE=IT php -S 127.0.0.1:4379 -t site-v2/www site-v2/www/index.php > "$RUNNER_TEMP/preview.log" 2>&1 &
+          GEOIP_COUNTRY_CODE=IT php8.4 -S 127.0.0.1:4379 -t site-v2/www site-v2/www/index.php > "$RUNNER_TEMP/preview.log" 2>&1 &
           preview=$!
           trap 'kill "$preview"' EXIT
           node tests/site-v2/site.cjs
@@ -83,6 +88,8 @@ jobs:
     steps:
       - name: Checkout do codigo
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
 
       - name: Preparar Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -91,7 +98,7 @@ jobs:
       - name: Validar e construir o manifesto fechado
         run: |
           node --test tests/deploy/deploy-scope.test.mjs
-          python3 -m unittest discover -s tests/site-v2 -p 'test_*.py'
+          PHP_BIN=php8.4 python3 -m unittest discover -s tests/site-v2 -p 'test_*.py'
           node scripts/deploy/build-publish-payload.mjs --source . --output "${RUNNER_TEMP}/branct-publish"
 
       - name: Publicar a versão e verificar o domínio

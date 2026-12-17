@@ -11,6 +11,7 @@ import ssl
 import sys
 import time
 import urllib.request
+from urllib.parse import urlsplit
 
 DOMAIN = "/domains/branct.com"
 WEB = DOMAIN + "/public_html"
@@ -49,7 +50,7 @@ def prepare(root, version):
 ini_set('display_errors','0');
 $base=dirname(__DIR__,3);
 define('BRANCT_VAR',$base.'/branct-var');
-if(PHP_VERSION_ID<80100 || !is_writable(BRANCT_VAR)){{http_response_code(503);exit;}}
+if(PHP_VERSION_ID<80400 || !is_writable(BRANCT_VAR)){{http_response_code(503);exit;}}
 if(str_starts_with($_SERVER['REQUEST_URI'],'/branct-static/')){{
     header('X-Robots-Tag: noindex');
     header('Cache-Control: no-store');
@@ -105,13 +106,32 @@ def check(url, *markers):
             time.sleep(2)
 
 
+class InstitutionalRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urlsplit(newurl)
+        if target.scheme != "https" or target.netloc not in ("branct.com", "www.branct.com"):
+            raise RuntimeError("Unexpected redirect outside the institutional site")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def check_once(url, *markers):
-    with urllib.request.urlopen(url, timeout=20) as response:
+    with urllib.request.build_opener(InstitutionalRedirect()).open(url, timeout=20) as response:
         body = response.read()
         if response.status != 200 or not response.url.startswith("https://branct.com/"):
             raise RuntimeError("Unexpected public destination")
         if any(m.encode() not in body for m in markers):
             raise RuntimeError("Unexpected response from " + url)
+
+
+def validate_previous(old, routes, version):
+    # Refuse to overwrite unknown hosting rules. Accept the tracked legacy rules
+    # or the same reviewed v2 template pinned to a different release.
+    legacy = (MANIFEST.parents[1] / ".htaccess").read_bytes()
+    if old and old.replace(b"\r\n", b"\n") == legacy.replace(b"\r\n", b"\n"):
+        return
+    match = re.search(rb"branct-static/([a-f0-9]{40}-[0-9]+-[0-9]+)/index\.php", old)
+    if not match or old != routes.replace(version.encode(), match[1]):
+        raise RuntimeError("Unrecognised active rules; review the hosting configuration first")
 
 
 def publish(root, version):
@@ -121,8 +141,7 @@ def publish(root, version):
     base = "https://branct.com"
     with connect() as ftp:
         old = read(ftp, ACTIVE)
-        if not old:
-            raise RuntimeError("No rules available for recovery")
+        validate_previous(old, routes, version)
         for path in (HISTORY, DOMAIN + "/branct-var", WEB + "/branct-static"):
             mkdir(ftp, path)
         ftp.mkd(folder)
@@ -145,11 +164,14 @@ def publish(root, version):
             ftp.rename(folder + "/next.htaccess", ACTIVE)
             if read(ftp, ACTIVE) != routes:
                 raise RuntimeError("Rules were not activated")
-            for path in ["/", "/pt/", "/it/", "/en/", "/hr/", "/pt/websites/",
+            for path in ["/", "/index.html", "/contactos.html", "/automacao-ia.html",
+                         "/politica-privacidade.html", "/blog.html", "/landing-page.html",
+                         "/servicos.html", "/processo.html", "/pt/", "/it/", "/en/", "/hr/", "/pt/websites/",
                          "/pt/crm/", "/pt/automacao/", "/pt/portfolio/", "/pt/blog/",
                          "/crm-gestao.html", "/website-premium.html"]:
                 check(base + path + "?release=" + version, active_path, 'data-preview="0"')
             check("https://www.branct.com/pt/?release=" + version, active_path)
+            check(base + "/robots.txt?release=" + version, "Sitemap: https://branct.com/sitemap.xml")
             check(base + "/sitemap.xml?release=" + version, "<loc>https://branct.com/hr/crm/</loc>")
         except BaseException:
             with connect() as recovery:
@@ -159,7 +181,8 @@ def publish(root, version):
                     recovery.rename(folder + "/restore.htaccess", ACTIVE)
                     if read(recovery, ACTIVE) != old:
                         raise RuntimeError("Restoration requires operator intervention")
-                    print("Previous rules restored and verified")
+                    check(base + "/?restored=" + version, "<html")
+                    print("Previous rules restored byte-for-byte; home responds over HTTPS")
                 elif live != old:
                     raise RuntimeError("Concurrent change detected, manual verification needed")
             raise
