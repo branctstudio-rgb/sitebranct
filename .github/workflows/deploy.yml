@@ -46,14 +46,19 @@ on:
       - "tests/site-v2/**"
       - "docs/deploy-protection/**"
 
+permissions:
+  contents: read
+
 jobs:
   verify-scope:
     name: Verificar escopo do deploy
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout do codigo
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
       - name: Preparar Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -61,8 +66,14 @@ jobs:
       - name: Executar matriz offline
         run: node --test tests/deploy/deploy-scope.test.mjs
 
+      - name: Preparar PHP 8.4 só no ambiente de testes
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.4'
+          coverage: none
       - name: Validar a nova versão sem chamadas externas
         run: |
+          php -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 4 ? 0 : 1);'
           find site-v2 -name '*.php' -print0 | xargs -0 -n1 php -l
           python3 -m unittest discover -s tests/site-v2 -p 'test_*.py'
           npm ci --ignore-scripts
@@ -73,6 +84,7 @@ jobs:
           node tests/site-v2/crm-signup.cjs
 
   deploy:
+    needs: verify-scope
     concurrency:
       group: branct-production
       cancel-in-progress: false
@@ -83,6 +95,8 @@ jobs:
     steps:
       - name: Checkout do codigo
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
 
       - name: Preparar Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -91,7 +105,6 @@ jobs:
       - name: Validar e construir o manifesto fechado
         run: |
           node --test tests/deploy/deploy-scope.test.mjs
-          python3 -m unittest discover -s tests/site-v2 -p 'test_*.py'
           node scripts/deploy/build-publish-payload.mjs --source . --output "${RUNNER_TEMP}/branct-publish"
 
       - name: Publicar a versão e verificar o domínio
