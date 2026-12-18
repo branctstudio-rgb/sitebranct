@@ -1,0 +1,159 @@
+{
+  "trial": "7 dana besplatno bez kartice",
+  "see": "Pogledaj primjer",
+  "features": "Istraži mogućnosti",
+  "login": "Već imaš račun? Prijavi se",
+  "demo": "Prikaz s oglednim podacima",
+  "stages": [
+    [
+      "Inês traži ponudu.",
+      "Otvori njezin profil i pogledaj povijest kontakata, dokumente i osobu zaduženu za upit. Zakaži poziv za sutra. Tim zna tko će nazvati i zašto."
+    ],
+    [
+      "Ponuda postaje prodaja.",
+      "Prati posao vrijedan 2.400 € kroz faze prodaje, od prvog kontakta do odobrenja. Kad Inês prihvati ponudu, označi posao kao dobiven i potvrdi dogovorene uvjete."
+    ],
+    [
+      "Posao je dogovoren. Je li plaćen?",
+      "Rok plaćanja je za pet dana. U Financijama evidentiraj potraživanje i poveži ga s klijenticom. Kad primiš dio iznosa, upiši uplatu i provjeri koliko je ostalo za naplatu."
+    ]
+  ],
+  "ui": {
+    "caption": "Uređenje interijera",
+    "company": "Estúdio Norte",
+    "owner": "Odgovorna osoba",
+    "origin": "Izvor",
+    "next": "Sljedeći korak",
+    "call": "Nazvati sutra u 10 h",
+    "opportunity": "Prilika",
+    "proposal": "Ponuda",
+    "won": "Dobiveno",
+    "value": "Vrijednost posla",
+    "open": "Otvoreno",
+    "due": "Dospijeće",
+    "today": "Današnji saldo",
+    "collect": "Potraživanja",
+    "pay": "Obveze",
+    "day": "Dan"
+  },
+  "money": {
+    "label": "Upravljanje financijama",
+    "title": [
+      "Što ako klijent",
+      "zakasni s uplatom?"
+    ],
+    "lead": "Usporedi današnji saldo s prognozom za sljedećih 30 dana. Isprobaj odgodu priljeva ili dodaj trošak. Simulacija ne mijenja izvorne stavke.",
+    "example": "Simulacija novčanog toka",
+    "delay": "Kašnjenje uplate",
+    "options": [
+      "Na vrijeme",
+      "7 dana",
+      "14 dana"
+    ],
+    "extra": "Dodatni trošak od 1.500 € danas",
+    "min": "Najniži saldo",
+    "final": "Saldo 30. dana",
+    "reset": "Vrati početne vrijednosti",
+    "summary": "Pogledaj stavke primjera",
+    "inputs": "Danas imaš 4.200 €. Petog dana očekuješ 2.400 €. Osmog dana plaćaš 1.800 €, petnaestog 1.100 €, a dvadeset četvrtog 900 €.",
+    "explain": "Upravljaj potraživanjima, obvezama, ratama, ponavljajućim stavkama i kašnjenjima. Usporedi planirane i ostvarene iznose te filtriraj stavke po klijentu, kategoriji ili mjestu troška."
+  },
+  "explore": [
+    "Što može",
+    "tvoj tim?"
+  ],
+  "groups": [
+    "Svakodnevni rad",
+    "Umjetna inteligencija",
+    "Upravljanje",
+    "Marketing"
+  ],
+  "modules": {
+    "dashboard": [
+      "Nadzorna ploča",
+      "Prilagodi prikaz zakašnjelih zadataka, današnjih sastanaka i rezultata u posljednjih 30 dana."
+    ],
+    "calendar": [
+      "Kalendar",
+      "Dogovori sastanke, provjeri dostupnost tima i planiraj zadatke uz zakazane termine. Po potrebi poveži Google kalendar."
+    ],
+    "tasks": [
+      "Zadaci",
+      "Izradi osobne ili zajedničke popise, podijeli posao na korake i prati rokove i podsjetnike."
+    ],
+    "pipeline": [
+      "Prodajni proces",
+      "Odredi faze prodajnog procesa. Filtriraj poslove po odgovornoj osobi, vrijednosti ili sljedećem koraku."
+    ],
+    "email": [
+      "E-pošta",
+      "Pregledaj povezane pretince, pretraži poruke, pripremi skice i odgovori iz CRM-a."
+    ],
+    "inbox": [
+      "Podrška",
+      "Zajedno s timom vodi razgovore na WhatsAppu. Provjeri podatke o klijentu, odredi odgovornu osobu i dodaj interne bilješke."
+    ],
+    "ai": [
+      "AI asistenti",
+      "Unesi podatke o poslovanju, odredi dopuštene radnje i testiraj odgovore prije aktivacije kanala."
+    ],
+    "clients": [
+      "Klijenti",
+      "Uvezi kontakte i čuvaj bilješke, dokumente, sastanke, poslove i sljedeće korake na profilu klijenta."
+    ],
+    "finance": [
+      "Financije",
+      "Bilježi prihode, rashode i djelomične uplate. Upravljaj rokovima, ratama i ponavljanjima. Provjeri kašnjenja te usporedi planirane i ostvarene iznose."
+    ],
+    "catalog": [
+      "Katalog",
+      "Organiziraj proizvode, usluge, nekretnine ili projekte sa slikama i cijenama prema vrsti poslovanja."
+    ],
+    "orders": [
+      "Narudžbe",
+      "Prati stavke, status i sljedeći korak narudžbi proizvoda i usluga."
+    ],
+    "marketing": [
+      "Marketing",
+      "Odaberi publiku, pripremi poruku i zakaži slanje putem povezanih kanala."
+    ],
+    "ads": [
+      "Kampanje",
+      "Poveži račune za oglase na platformama Meta i Google Ads. Usporedi potrošnju, kontakte i trošak po kontaktu kroz različita razdoblja."
+    ],
+    "blog": [
+      "Blog i sadržaj",
+      "Piši i uređuj članke, odaberi naslovnu sliku i organiziraj sadržaj po kategorijama i oznakama."
+    ]
+  },
+  "scope": "Dostupne funkcije ovise o paketu, ovlastima i vrsti poslovanja. E-pošta, WhatsApp i oglasne platforme zahtijevaju aktivnu vezu.",
+  "closing": [
+    "Počni s",
+    "prvim klijentom."
+  ],
+  "ai": {
+    "title": [
+      "Poduči AI asistenta.",
+      "Provjeri odgovor."
+    ],
+    "intro": "Objasni asistentu pravila poslovanja. U CRM-u možeš postavljati pitanja kao klijent, pregledati odgovore i doraditi upute prije objave. Testni razgovor ostaje između tebe i asistenta.",
+    "choose": "Odaberi pitanje",
+    "example": "Ilustrativni primjer s pripremljenim odgovorima",
+    "instruction": "Uputa tima",
+    "reply": "Odgovor asistenta",
+    "samples": [
+      [
+        "Prvi sastanak",
+        "Kako izgleda prvi sastanak?",
+        "Navedi trajanje i zatraži dva moguća termina.",
+        "Prvi sastanak traje 20 minuta i održava se videopozivom. Možeš li predložiti dva termina koja ti odgovaraju?"
+      ],
+      [
+        "Ponuda",
+        "Koliko košta projekt?",
+        "Prije izrade ponude pitaj za površinu i vrstu prostora.",
+        "Za ponudu mi trebaju približna površina i podatak o tome koju prostoriju želiš preurediti. Možeš li mi reći nešto više o prostoru?"
+      ]
+    ]
+  }
+}

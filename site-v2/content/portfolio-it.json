@@ -1,0 +1,33 @@
+{
+  "intro": "Scopri chi c’è dietro ogni attività e quali scelte hanno dato forma al suo sito.",
+  "read": "Scopri il progetto",
+  "background": "La storia",
+  "desktop": "Sul computer",
+  "mobile": "Sullo smartphone",
+  "review": "La recensione del cliente",
+  "demo": "Simulazione · Testo di esempio",
+  "next": "Progetto successivo",
+  "cta": "Richiedi un preventivo",
+  "altDesk": "Pagina iniziale su un portatile",
+  "altPhone": "Pagina iniziale su uno smartphone",
+  "kb": {
+    "heading": "Chi seguirà i conti della mia azienda?",
+    "history": "A Ponta Grossa, nel sud del Brasile, Kayron e Bruna affiancano le imprese in momenti diversi. Kayron segue l’avvio dell’attività e la pianificazione fiscale. Bruna si occupa dei flussi di cassa e delle buste paga.",
+    "challenge": "Chi sceglie un commercialista vuole sapere a chi potrà rivolgersi. Siamo partiti da qui per progettare il sito di KB. Prima dei servizi, abbiamo presentato le persone.",
+    "designTitle": "Un ritratto a due.",
+    "design": "Il ritratto di Kayron e Bruna occupa un lato dello schermo. Sull’altro, una breve frase racconta come affiancano i clienti. Il fondo crema e l’oro scuro del monogramma riprendono i colori di KB.",
+    "interaction": "Abbiamo scelto Bodoni Moda per il titolo e Manrope per i testi più piccoli. Subito sotto, tre collegamenti rispondono alle prime domande di un imprenditore. Come apro un’impresa? Come gestisco le imposte? Chi prepara le buste paga?",
+    "phoneTitle": "Il primo contatto è già in alto.",
+    "phone": "Sullo smartphone il testo precede il ritratto. Accanto al logo si può richiedere subito una consulenza gratuita. Il modulo invia la richiesta al CRM di KB. Se manca la conferma di ricezione, si può proseguire via email o WhatsApp."
+  },
+  "arbor": {
+    "heading": "Da dove inizia la cura di un albero?",
+    "history": "A Umago, sulla costa istriana, il team di Arboristra Riki cura alberi nei giardini, accanto alle case e sul mare. Con oltre dieci anni di esperienza, osserva la chioma, il tronco e lo spazio circostante prima di consigliare un intervento.",
+    "challenge": "Chi vede un ramo vicino al tetto conosce il problema, ma potrebbe non sapere quale servizio chiedere. Abbiamo creato un percorso che parte dalle immagini dei lavori e porta alla pagina del servizio corrispondente.",
+    "designTitle": "Il mestiere in primo piano.",
+    "design": "La foto dell’arboricoltore tra i tronchi occupa quasi tutto lo schermo. Abbiamo disposto il nome Arboristra all’altezza delle chiome e scelto il verde lime per la richiesta di preventivo. Un filmato di venti secondi segue la squadra dalla chioma al suolo.",
+    "interaction": "Dalla galleria si aprono le pagine dedicate a valutazione, potatura, abbattimento e pulizia. Passando dal croato all’inglese si rimane sulla pagina dello stesso servizio.",
+    "phoneTitle": "Dall’albero al preventivo.",
+    "phone": "Per lo smartphone abbiamo preparato una versione più leggera della foto iniziale. Il modulo riporta già il servizio scelto. Chi vuole mostrare il problema con una foto trova il collegamento a WhatsApp prima dei campi da compilare."
+  }
+}

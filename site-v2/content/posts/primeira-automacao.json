@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-16",
+  "status": "published",
+  "service": "automacao",
+  "translations": {
+    "pt": {
+      "title": "Que tarefa vale a pena automatizar primeiro?",
+      "summary": "Escolhe uma tarefa frequente, previsível e fácil de corrigir. Um lembrete interno após uma proposta é uma boa primeira experiência porque a equipa mantém a decisão de contactar o cliente.",
+      "sections": [
+        [
+          "Desenha a regra",
+          "Quando a proposta passar a enviada, aguarda dois dias úteis. Se continuar sem resposta, cria uma tarefa para o responsável. Se o estado mudar entretanto, cancela o lembrete."
+        ],
+        [
+          "Testa as exceções",
+          "Experimenta uma proposta sem responsável, um pedido duplicado e uma resposta recebida antes do prazo. Define quem verifica os casos incompletos e evita criar duas tarefas para a mesma proposta."
+        ],
+        [
+          "Compara o trabalho da equipa",
+          "Durante uma semana, conta quantos lembretes foram úteis e quantos exigiram correção. Ajusta a regra antes de a estender a mensagens para clientes."
+        ]
+      ]
+    },
+    "it": {
+      "title": "Quale attività conviene automatizzare per prima?",
+      "summary": "Scegli un’attività frequente, prevedibile e facile da correggere. Un promemoria interno dopo un preventivo è un buon inizio perché il team decide quando contattare il cliente.",
+      "sections": [
+        [
+          "Scrivi la regola",
+          "Quando il preventivo risulta inviato, attendi due giorni lavorativi. Se non arriva risposta, crea un’attività per il referente. Se lo stato cambia, annulla il promemoria."
+        ],
+        [
+          "Prova le eccezioni",
+          "Simula un preventivo senza referente, una richiesta duplicata e una risposta anticipata. Decidi chi verifica i dati incompleti ed evita di creare attività doppie."
+        ],
+        [
+          "Confronta il lavoro del team",
+          "Per una settimana conta i promemoria utili e quelli da correggere. Migliora la regola prima di estenderla ai messaggi destinati ai clienti."
+        ]
+      ]
+    },
+    "hr": {
+      "title": "Koji zadatak prvo automatizirati?",
+      "summary": "Odaberi čest i predvidljiv zadatak koji se lako ispravlja. Interni podsjetnik nakon slanja ponude dobar je početak jer tim odlučuje hoće li kontaktirati klijenta.",
+      "sections": [
+        [
+          "Napiši pravilo",
+          "Kada ponuda dobije status poslane ponude, pričekaj dva radna dana. Ako nema odgovora, otvori zadatak za odgovornu osobu. Ako se status promijeni, otkaži podsjetnik."
+        ],
+        [
+          "Ispitaj iznimke",
+          "Isprobaj ponudu bez odgovorne osobe, dvostruki upit i odgovor prije roka. Dogovori tko provjerava nepotpune podatke i izbjegni stvaranje dvaju zadataka za istu ponudu."
+        ],
+        [
+          "Usporedi rad tima",
+          "Tjedan dana bilježi korisne podsjetnike i one koje je trebalo ispraviti. Prilagodi pravilo prije primjene na poruke klijentima."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Which task should you automate first?",
+      "summary": "Choose a frequent, predictable task that is easy to correct. An internal reminder after a quote is a good starting point because the team still decides whether to contact the customer.",
+      "sections": [
+        [
+          "Write down the rule",
+          "When the quote is marked as sent, wait two working days. If there is no reply, create a task for the owner. If the status changes, cancel the reminder."
+        ],
+        [
+          "Try the exceptions",
+          "Test a quote without an owner, a duplicate enquiry and an early reply. Decide who checks incomplete records and prevent two tasks being created for the same quote."
+        ],
+        [
+          "Review the work",
+          "For a week, count useful reminders and those that needed correcting. Refine the rule before extending it to customer messages."
+        ]
+      ]
+    }
+  }
+}

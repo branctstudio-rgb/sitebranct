@@ -1,0 +1,314 @@
+{
+  "skip": "Saltar para o conteúdo",
+  "nav": [
+    "Serviços",
+    "Portefólio",
+    "Processo",
+    "Blog",
+    "Vamos falar"
+  ],
+  "menu": "Menu",
+  "lang": "Idioma",
+  "home": "Início",
+  "areas": [
+    "Websites",
+    "Branct CRM",
+    "Automação"
+  ],
+  "title": "Websites, CRM e automação para empresas",
+  "hero": [
+    "Do primeiro",
+    "clique à",
+    "próxima venda."
+  ],
+  "intro": "Criamos websites, organizamos os teus contactos no Branct CRM e automatizamos o acompanhamento de cada pedido.",
+  "see": "Ver portefólio",
+  "after": "Depois do clique",
+  "modes": [
+    "Manual",
+    "Com a Branct"
+  ],
+  "arrived": "O pedido chegou.",
+  "question": [
+    "Quem vai responder?",
+    "A equipa já sabe."
+  ],
+  "answers": [
+    "O email fica na caixa de entrada. Alguém tem de copiar os dados, avisar a equipa e lembrar-se de voltar a contactar o cliente.",
+    "O website envia o pedido para o CRM. Uma regra atribui o contacto e cria um lembrete para o próximo passo."
+  ],
+  "three": [
+    "Três formas de",
+    "crescer."
+  ],
+  "panels": [
+    "Da primeira impressão ao pedido de orçamento.",
+    "O histórico e o próximo passo de cada cliente.",
+    "Menos tarefas repetidas. Mais tempo para a equipa."
+  ],
+  "works": [
+    "Histórias de",
+    "clientes."
+  ],
+  "categories": [
+    "Contabilidade · Ponta Grossa, Brasil",
+    "Arboricultura · Ístria, Croácia"
+  ],
+  "visit": "Visitar site",
+  "journey": "O percurso de um pedido",
+  "how": [
+    "Como tudo",
+    "se liga."
+  ],
+  "step1": [
+    "Uma visita torna-se",
+    "um pedido."
+  ],
+  "step2": [
+    "O pedido ganha",
+    "um responsável."
+  ],
+  "step3": [
+    "O próximo passo fica",
+    "marcado."
+  ],
+  "story": [
+    "A Marta vê um projeto de cozinha à medida e pede um orçamento. Envia a planta sem sair da página.",
+    "A equipa abre a ficha da Marta e encontra o projeto, a planta e a origem do pedido. A Inês fica responsável pela proposta.",
+    "Se a proposta ainda estiver sem resposta ao fim de dois dias, a Inês recebe um lembrete para ligar à Marta."
+  ],
+  "example": "Exemplo ilustrativo de um processo comercial.",
+  "contact": "Contacto",
+  "closing": [
+    "O que vamos",
+    "criar juntos?"
+  ],
+  "top": "Voltar ao início",
+  "privacy": "Privacidade",
+  "pref": "Preferências de cookies",
+  "policy": [
+    "Usamos os dados do formulário para responder ao teu pedido ou encaminhar o teu registo para o CRM. O site guarda o idioma escolhido e a tua preferência de medição.",
+    "Se aceitares, podemos medir visitas e pedidos com identificadores da campanha. Podes mudar a tua escolha em qualquer altura. Para consultar ou remover os teus dados, escreve para"
+  ],
+  "consent": [
+    "Permites medir visitas e pedidos para melhorar as campanhas?",
+    "Recusar",
+    "Aceitar",
+    "Fechar"
+  ],
+  "blog": [
+    "Guias",
+    "práticos."
+  ],
+  "blogDesc": "Decisões sobre websites, vendas e automação explicadas com exemplos para a tua equipa.",
+  "related": "Leitura recomendada",
+  "more": "Ver todos os artigos",
+  "faq": [
+    "Perguntas",
+    "frequentes."
+  ],
+  "what": "O que inclui",
+  "missing": "Página não encontrada",
+  "author": "Equipa Branct",
+  "news": "Receber um contacto",
+  "form": [
+    "Nome",
+    "Email",
+    "Empresa (opcional)",
+    "O que precisas de resolver?",
+    "Li a informação de privacidade e quero prosseguir.",
+    "Privacidade",
+    "A enviar…",
+    "Recebemos o pedido. A equipa vai responder por email.",
+    "Não foi possível concluir. Tenta novamente ou escreve-nos por email.",
+    "Formulário de teste. Os dados não são enviados à equipa nem criam uma conta.",
+    "Teste concluído. Dados validados sem envio externo.",
+    "Campo obrigatório",
+    "Continuar"
+  ],
+  "formTitle": [
+    "Pede uma proposta",
+    "Cria a tua conta",
+    "Descreve uma tarefa"
+  ],
+  "cta": [
+    "Pedir proposta",
+    "Testar grátis",
+    "Pedir análise"
+  ],
+  "hint": [
+    "Deixa o teu contacto. Falamos por email sobre o projeto, o prazo e o investimento.",
+    "No próximo passo, indica o telemóvel e define a palavra-passe na aplicação.",
+    "Diz-nos o que repetes e quais as ferramentas que já usas."
+  ],
+  "seo": [
+    "Criação de websites premium e lojas online",
+    "Branct CRM para gestão de clientes, vendas e controlo financeiro",
+    "Automação de processos e integrações"
+  ],
+  "s0": [
+    "Do primeiro clique",
+    "ao contacto."
+  ],
+  "s1": [
+    "Dos clientes",
+    "à tesouraria."
+  ],
+  "s2": [
+    "Menos tarefas",
+    "repetitivas."
+  ],
+  "desc": [
+    "Criamos websites, lojas online e páginas de campanha. Depois do lançamento, analisamos o site todas as semanas e fazemos melhorias para transformar mais visitas em pedidos.",
+    "Vê quem precisa de resposta, que propostas estão por fechar e quanto falta receber. Gere clientes, vendas e finanças com a tua equipa no Branct CRM.",
+    "Ligamos as ferramentas que já usas para registar pedidos, avisar a equipa e agendar tarefas com regras que tu defines."
+  ],
+  "b0": [
+    "Estratégia",
+    "Definimos o público e a ação principal de cada página.",
+    "Design à medida",
+    "Desenhamos a navegação e os ecrãs para telemóvel e computador.",
+    "Desenvolvimento",
+    "Implementamos o site e testamos formulários, pesquisa e velocidade."
+  ],
+  "b1": [
+    "Contactos",
+    "Consulta notas e atividade sem procurar em mensagens dispersas.",
+    "Funil de vendas",
+    "Vê quais os negócios em aberto e o estado de cada proposta.",
+    "Acompanhamento",
+    "Regista a próxima ação e a data para retomar o contacto."
+  ],
+  "b2": [
+    "Análise",
+    "Identificamos onde se perde tempo e quais os dados necessários.",
+    "Integração",
+    "Verificamos o acesso e a compatibilidade das ferramentas antes de as ligar.",
+    "Controlo",
+    "Testamos os casos de exceção e definimos quando chamar uma pessoa."
+  ],
+  "q0": [
+    "Quanto custa um website?",
+    "O preço depende das páginas, conteúdos, idiomas e integrações. No pedido, indica o objetivo e o que já tens para prepararmos a proposta.",
+    "Posso começar só com uma página?",
+    "Sim. Para uma campanha específica podemos criar uma página com uma oferta e um formulário próprio.",
+    "Quanto tempo demora?",
+    "O prazo depende do conteúdo, das páginas e das integrações. Na proposta indicamos as etapas e o calendário previsto para o teu projeto.",
+    "Posso ligar o site ao meu CRM?",
+    "Sim. Revemos as integrações disponíveis e definimos que dados devem acompanhar cada pedido, incluindo a origem da campanha quando há consentimento.",
+    "O que acontece depois do lançamento?",
+    "A Branct acompanha o site semanalmente. Analisamos as pesquisas, o desempenho das páginas e os pedidos de contacto para decidir o que melhorar. A proposta identifica as ferramentas e integrações previstas para o teu negócio."
+  ],
+  "q1": [
+    "Preciso de cartão para experimentar?",
+    "Não. O teste gratuito dura sete dias. Começa nesta página e conclui a criação da conta na aplicação, onde indicas o telemóvel e defines a palavra-passe.",
+    "Já tenho clientes numa folha de cálculo. Posso importá-los?",
+    "Sim. Na área de Clientes, usa a opção de importação para trazer os contactos e rever os dados antes de os guardar.",
+    "O Financeiro permite gerir pagamentos em partes?",
+    "Sim. Podes dividir um lançamento em prestações, registar pagamentos parciais e consultar o valor que ainda está em aberto.",
+    "Posso trabalhar com a minha equipa?",
+    "Sim. Define permissões, atribui responsáveis e escolhe as listas e os registos a partilhar.",
+    "Como funcionam os assistentes de IA?",
+    "Configura as instruções e o conhecimento da empresa. Testa uma conversa antes de publicar. A ativação depende do plano e dos canais ligados."
+  ],
+  "q2": [
+    "O que posso automatizar primeiro?",
+    "Começa por uma tarefa frequente com regras claras, como criar um lembrete após o envio de uma proposta.",
+    "É preciso usar IA?",
+    "Não. Uma regra simples chega para muitos processos. Avaliamos a IA quando é preciso interpretar texto ou classificar pedidos."
+  ],
+  "premium": {
+    "name": "Websites Premium",
+    "kind": "Que tipo de site procuras?",
+    "options": [
+      "Website",
+      "Loja online",
+      "Landing page"
+    ],
+    "note": "Sobre o projeto (opcional)",
+    "see": "Ver como funciona",
+    "label": "O objetivo",
+    "steps": [
+      [
+        "O que queres que o visitante faça?",
+        "Antes de desenharmos a página, escolhemos contigo a ação mais importante. Num anúncio para captar pedidos, a pessoa encontra a oferta e o formulário logo à entrada. É o que acontece nesta página."
+      ],
+      [
+        "Quem está do outro lado?",
+        "Na KB, quem procura um contabilista conhece a equipa logo no primeiro ecrã. Três atalhos levam aos serviços e o pedido de diagnóstico segue diretamente para o CRM."
+      ],
+      [
+        "Do jardim ao orçamento.",
+        "Na Arboristra, basta escolher o serviço no telemóvel. O formulário já sabe qual é. Se for mais fácil mostrar a árvore numa fotografia, o WhatsApp está a um toque."
+      ]
+    ],
+    "closing": [
+      "Vamos criar",
+      "o teu website?"
+    ],
+    "delivery": {
+      "anchor": "O que está incluído",
+      "label": "Configuração e otimização",
+      "title": [
+        "Muito mais do que",
+        "um website."
+      ],
+      "intro": "Um cliente procura o teu serviço, compara opções e decide se te contacta. Na Branct, tratamos do design, dos conteúdos e da tecnologia que o ajudam em cada passo.",
+      "items": [
+        [
+          "Encontrar o teu negócio",
+          "Criamos uma página para cada serviço, com títulos e endereços claros. Configuramos o mapa do site, indicamos a versão principal de cada página e ligamos as traduções para facilitar a pesquisa em cada idioma."
+        ],
+        [
+          "Responder a quem pesquisa com IA",
+          "Com GEO, apresentamos a empresa, os serviços e exemplos reais de forma que as ferramentas de IA possam interpretar. Com AEO, damos respostas diretas às perguntas dos clientes sobre preços, prazos e o que está incluído."
+        ],
+        [
+          "Dar informação clara aos agentes de IA",
+          "Organizamos os serviços, as zonas de atendimento e os contactos em dados estruturados. Verificamos se um assistente consegue identificar o serviço certo e encontrar a forma de pedir uma proposta."
+        ],
+        [
+          "Transformar visitas em pedidos",
+          "Com SXO, alinhamos a página com o que a pessoa pesquisou ou viu no anúncio. Com CRO, testamos o texto dos botões, a posição da oferta e os campos do formulário para facilitar o pedido."
+        ],
+        [
+          "Abrir depressa, mesmo no telemóvel",
+          "Ajustamos o tamanho das imagens a cada ecrã, damos prioridade ao conteúdo visível e adiamos o carregamento do que está mais abaixo. Medimos quanto tempo a página demora a aparecer e a responder."
+        ],
+        [
+          "Facilitar o acesso a mais pessoas",
+          "Revemos o contraste, as descrições das imagens e os nomes dos campos. Testamos a navegação por teclado, as mensagens de erro e a versão com movimento reduzido."
+        ],
+        [
+          "Dar confiança e medir resultados",
+          "Mostramos quem está por detrás da empresa, os contactos e os projetos reais. Com consentimento, configuramos a medição da origem das visitas, dos cliques e dos pedidos confirmados. Assim, sabes que campanhas trouxeram contactos."
+        ]
+      ],
+      "weekLabel": "Acompanhamento semanal",
+      "weekTitle": [
+        "O lançamento é",
+        "só o início."
+      ],
+      "weekIntro": "Todas as semanas, a nossa equipa analisa o desempenho do teu website, faz melhorias e acompanha o efeito das alterações.",
+      "example": "Um exemplo na prática",
+      "problem": "Há visitas, mas chegam poucos pedidos.",
+      "cycle": [
+        [
+          "Analisar",
+          "Comparamos os cliques no anúncio, os formulários iniciados e os pedidos recebidos. Procuramos o ponto em que as pessoas desistem."
+        ],
+        [
+          "Melhorar",
+          "Se o abandono se concentra no telemóvel, testamos o formulário nesse ecrã. Podemos simplificar um campo ou tornar o botão mais visível."
+        ],
+        [
+          "Verificar",
+          "Na semana seguinte, comparamos a proporção de pedidos concluídos. Se ainda houver poucos dados, continuamos a medir antes de tirar conclusões."
+        ]
+      ],
+      "result": "Na página inicial da Arboristra, o maior elemento visível apareceu mais cedo no telemóvel depois de otimizarmos as imagens.",
+      "method": "LCP em laboratório · Lighthouse móvel · 13/12/2026. Teste inicial e mediana de três testes após a otimização.",
+      "weekly": "Ver o acompanhamento semanal"
+    }
+  }
+}

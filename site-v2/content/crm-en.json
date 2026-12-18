@@ -1,0 +1,159 @@
+{
+  "trial": "7 days free without a card",
+  "see": "See the demo",
+  "features": "Explore features",
+  "login": "Already registered? Sign in",
+  "demo": "Demo with sample data",
+  "stages": [
+    [
+      "Inês asks for a quote.",
+      "Open her record to see previous conversations, files and the person handling her request. Schedule a call for tomorrow so everyone knows who will follow up and why."
+    ],
+    [
+      "The proposal becomes a sale.",
+      "Follow the €2,400 deal through your pipeline from the first conversation to approval. When Inês accepts the proposal, mark the opportunity as won and confirm the terms."
+    ],
+    [
+      "The deal is won. Has it been paid?",
+      "Payment is due in five days. Record the receivable against the customer in Finance. When a partial payment arrives, record it and check the remaining balance."
+    ]
+  ],
+  "ui": {
+    "caption": "Interior design project",
+    "company": "Estúdio Norte",
+    "owner": "Owner",
+    "origin": "Source",
+    "next": "Next action",
+    "call": "Call tomorrow at 10 am",
+    "opportunity": "Opportunity",
+    "proposal": "Proposal",
+    "won": "Won",
+    "value": "Deal value",
+    "open": "Outstanding",
+    "due": "Due date",
+    "today": "Balance today",
+    "collect": "Receivables",
+    "pay": "Payables",
+    "day": "Day"
+  },
+  "money": {
+    "label": "Financial management",
+    "title": [
+      "What if a customer",
+      "pays late?"
+    ],
+    "lead": "Compare today’s balance with your 30-day forecast. Try delaying a payment or adding an expense. The simulation leaves the original entries untouched.",
+    "example": "Cash flow simulation",
+    "delay": "Payment delay",
+    "options": [
+      "On time",
+      "7 days",
+      "14 days"
+    ],
+    "extra": "Extra €1,500 expense today",
+    "min": "Lowest balance",
+    "final": "Day 30 balance",
+    "reset": "Reset scenario",
+    "summary": "See the sample transactions",
+    "inputs": "Your balance today is €4,200. You expect €2,400 on day 5. Payments of €1,800, €1,100 and €900 are due on days 8, 15 and 24 respectively.",
+    "explain": "Manage receivables, payables, instalments, recurring entries and overdue amounts. Compare actuals with forecasts and filter transactions by customer, category or cost centre."
+  },
+  "explore": [
+    "What your team",
+    "can do."
+  ],
+  "groups": [
+    "Day to day",
+    "Artificial intelligence",
+    "Management",
+    "Marketing"
+  ],
+  "modules": {
+    "dashboard": [
+      "Dashboard",
+      "Personalise your dashboard with overdue tasks, today’s schedule and results for the past 30 days."
+    ],
+    "calendar": [
+      "Calendar",
+      "Book meetings, check team availability and plan tasks alongside appointments. Connect Google Calendar when you need it."
+    ],
+    "tasks": [
+      "Tasks",
+      "Create private or shared lists, break work into steps and track deadlines and reminders."
+    ],
+    "pipeline": [
+      "Pipeline",
+      "Build sales pipelines with your own stages. Filter by owner, value or next action to spot deals that need attention."
+    ],
+    "email": [
+      "Email",
+      "Search your connected inboxes, draft messages and reply without leaving the CRM."
+    ],
+    "inbox": [
+      "Team inbox",
+      "Handle WhatsApp conversations together. Check the customer’s history, assign an owner and leave internal notes."
+    ],
+    "ai": [
+      "AI assistants",
+      "Give assistants information about your business, define permitted actions and test replies before enabling channels."
+    ],
+    "clients": [
+      "Customers",
+      "Import contacts and keep notes, files, meetings, deals and next steps in each customer record."
+    ],
+    "finance": [
+      "Finance",
+      "Record income, expenses and partial payments. Manage due dates, instalments and recurring entries. Check overdue balances and compare forecasts with actuals."
+    ],
+    "catalog": [
+      "Catalogue",
+      "Organise products, services, properties or projects with images and prices suited to your business."
+    ],
+    "orders": [
+      "Orders",
+      "Track items, status and next steps for product and service orders."
+    ],
+    "marketing": [
+      "Marketing",
+      "Choose an audience, prepare a message and schedule delivery through connected channels."
+    ],
+    "ads": [
+      "Campaigns",
+      "Connect Meta and Google Ads accounts. Compare spend, leads and cost per lead across periods."
+    ],
+    "blog": [
+      "Blog & Content",
+      "Write and edit posts, choose cover images and organise content by category and tag."
+    ]
+  },
+  "scope": "Available features depend on your plan, permissions and business type. Email, WhatsApp and ad platforms require an active connection.",
+  "closing": [
+    "Start with",
+    "your first customer."
+  ],
+  "ai": {
+    "title": [
+      "Teach your AI.",
+      "Test its replies."
+    ],
+    "intro": "Give your assistant your business rules. In the CRM, ask questions as a customer, review the answers and adjust your instructions before publishing. The test conversation stays between you and the assistant.",
+    "choose": "Choose a question",
+    "example": "Illustration with prewritten replies",
+    "instruction": "Team instruction",
+    "reply": "Assistant reply",
+    "samples": [
+      [
+        "First meeting",
+        "How does the first meeting work?",
+        "Explain how long it takes and ask for two possible times.",
+        "Our first meeting is a 20-minute video call. Could you suggest two times that work for you?"
+      ],
+      [
+        "Quote",
+        "How much will the project cost?",
+        "Ask about the floor area and type of room before quoting.",
+        "To put together a quote, I’ll need the approximate floor area and the room you want to renovate. Could you tell me a bit about the space?"
+      ]
+    ]
+  }
+}

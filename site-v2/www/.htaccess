@@ -1,0 +1,21 @@
+Options -Indexes -MultiViews
+<IfModule mod_geoip.c>
+GeoIPEnable On
+</IfModule>
+RewriteEngine On
+RewriteRule ^(APP|n8n|testecliente|\.well-known)(/|$) - [L,NC]
+RewriteCond %{HTTP_HOST} ^www\.branct\.com$ [NC]
+RewriteRule ^ https://branct.com%{REQUEST_URI} [R=308,L]
+RewriteRule ^branct-static/ - [L]
+RewriteRule ^(?:|index\.php|index\.html|website-premium\.html|landing-page\.html|crm-gestao\.html|automacao-ia\.html|blog\.html|portfolio\.html|politica-privacidade\.html|servicos\.html|contactos\.html|processo\.html|robots\.txt|sitemap\.xml)$ index.php [END]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [END]
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|svg|woff2|css|js|png)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+ AddOutputFilterByType DEFLATE text/html text/css application/javascript application/xml text/javascript
+</IfModule>

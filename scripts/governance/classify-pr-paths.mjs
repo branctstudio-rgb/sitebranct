@@ -12,6 +12,7 @@ function assertSafePath(path) {
 }
 
 function categoryOf(path) {
+  if (/^site-v2\/(?:app\/[\w-]+\.php|content\/(?:posts\/)?[\w-]+\.json|www\/(?:\.htaccess|index\.php|assets\/[\w.-]+\.(?:js|css|webp|png|woff2|svg|txt)))$/.test(path)) return "root-published";
   if (/^(?:\.htaccess|robots\.txt|sitemap\.xml)$/.test(path)) return "root-published";
   if (/^docs\//.test(path) || /^(CLAUDE|AUDIT)\.md$/.test(path)) return "documentation";
   if (/^tests\//.test(path)) return "tests";

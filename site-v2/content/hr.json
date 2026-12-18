@@ -1,0 +1,314 @@
+{
+  "skip": "Preskoči na sadržaj",
+  "nav": [
+    "Usluge",
+    "Projekti",
+    "Proces",
+    "Blog",
+    "Kontakt"
+  ],
+  "menu": "Izbornik",
+  "lang": "Jezik",
+  "home": "Naslovnica",
+  "areas": [
+    "Web stranice",
+    "Branct CRM",
+    "Automatizacija"
+  ],
+  "title": "Web stranice, CRM i automatizacija za tvrtke",
+  "hero": [
+    "Od prvog",
+    "klika do",
+    "nove prodaje."
+  ],
+  "intro": "Izrađujemo web stranice, organiziramo kontakte u sustavu Branct CRM i automatiziramo praćenje svakog upita.",
+  "see": "Pogledaj projekte",
+  "after": "Nakon klika",
+  "modes": [
+    "Ručno",
+    "Uz Branct"
+  ],
+  "arrived": "Stigao je upit.",
+  "question": [
+    "Tko će odgovoriti?",
+    "Tim već zna."
+  ],
+  "answers": [
+    "Poruka ostaje u ulaznoj pošti. Netko mora prepisati podatke, obavijestiti tim i sjetiti se ponovno kontaktirati klijenta.",
+    "Web stranica šalje upit u CRM. Pravilo dodjeljuje kontakt članu tima i stvara podsjetnik za sljedeći korak."
+  ],
+  "three": [
+    "Tri načina za",
+    "rast."
+  ],
+  "panels": [
+    "Od prvog dojma do zahtjeva za ponudu.",
+    "Povijest i sljedeći korak za svakog klijenta.",
+    "Manje ponavljanja. Više vremena za tim."
+  ],
+  "works": [
+    "Priče naših",
+    "klijenata."
+  ],
+  "categories": [
+    "Računovodstvo · Ponta Grossa, Brazil",
+    "Arborikultura · Istra, Hrvatska"
+  ],
+  "visit": "Otvori stranicu",
+  "journey": "Put jednog upita",
+  "how": [
+    "Kako se sve",
+    "povezuje."
+  ],
+  "step1": [
+    "Posjet postaje",
+    "upit."
+  ],
+  "step2": [
+    "Upit dobiva",
+    "odgovornu osobu."
+  ],
+  "step3": [
+    "Sljedeći je korak",
+    "zakazan."
+  ],
+  "story": [
+    "Marta vidi kuhinju po mjeri i traži ponudu. Prilaže tlocrt bez napuštanja stranice.",
+    "U zapisu o Marti tim vidi projekt, tlocrt i izvor upita. Iva preuzima izradu ponude.",
+    "Ako nema odgovora na ponudu nakon dva dana, Iva prima podsjetnik da nazove Martu."
+  ],
+  "example": "Primjer prodajnog procesa.",
+  "contact": "Kontakt",
+  "closing": [
+    "Što ćemo",
+    "stvoriti zajedno?"
+  ],
+  "top": "Povratak na vrh",
+  "privacy": "Privatnost",
+  "pref": "Postavke kolačića",
+  "policy": [
+    "Podatke iz obrasca upotrebljavamo za odgovor na upit ili nastavak registracije u CRM-u. Stranica pamti odabrani jezik i postavke mjerenja.",
+    "Uz tvoju privolu možemo mjeriti posjete i upite s pomoću oznaka kampanje. Odabir možeš promijeniti u svakom trenutku. Za pristup podacima ili njihovo brisanje javi se na"
+  ],
+  "consent": [
+    "Dopuštaš li mjerenje posjeta i upita radi poboljšanja kampanja?",
+    "Odbij",
+    "Prihvati",
+    "Zatvori"
+  ],
+  "blog": [
+    "Praktični",
+    "vodiči."
+  ],
+  "blogDesc": "Odluke o web stranicama, prodaji i automatizaciji uz primjere za tvoj tim.",
+  "related": "Preporučeno čitanje",
+  "more": "Svi članci",
+  "faq": [
+    "Česta",
+    "pitanja."
+  ],
+  "what": "Što uključuje",
+  "missing": "Stranica nije pronađena",
+  "author": "Tim Branct",
+  "news": "Zatraži kontakt",
+  "form": [
+    "Ime",
+    "E-pošta",
+    "Tvrtka (neobavezno)",
+    "Što želiš riješiti?",
+    "Pročitao/la sam obavijest o privatnosti i želim nastaviti.",
+    "Privatnost",
+    "Slanje…",
+    "Primili smo upit. Tim će odgovoriti e-poštom.",
+    "Pokušaj ponovno ili nam se javi e-poštom.",
+    "Probni obrazac. Podaci se ne šalju timu i račun se ne izrađuje.",
+    "Provjera je uspjela. Podaci nisu poslani izvan ovog uređaja.",
+    "Obavezno polje",
+    "Nastavi"
+  ],
+  "formTitle": [
+    "Zatraži ponudu",
+    "Izradi račun",
+    "Opiši zadatak"
+  ],
+  "cta": [
+    "Zatraži ponudu",
+    "Isprobaj besplatno",
+    "Zatraži analizu"
+  ],
+  "hint": [
+    "Ostavi nam kontakt. Javit ćemo ti se e-poštom kako bismo dogovorili opseg projekta, rok i cijenu.",
+    "U sljedećem koraku upiši broj mobitela i postavi lozinku u aplikaciji.",
+    "Opiši što ponavljaš i koje alate koristiš."
+  ],
+  "seo": [
+    "Izrada premium web stranica i internetskih trgovina",
+    "Branct CRM za upravljanje klijentima, prodajom i financijama",
+    "Automatizacija procesa i integracije"
+  ],
+  "s0": [
+    "Od prvog klika",
+    "do upita za ponudu."
+  ],
+  "s1": [
+    "Od prvog upita",
+    "do naplate."
+  ],
+  "s2": [
+    "Manje zadataka",
+    "koji se ponavljaju."
+  ],
+  "desc": [
+    "Izrađujemo web stranice, internetske trgovine i odredišne stranice za kampanje. Nakon objave svaki tjedan analiziramo i poboljšavamo stranicu kako bi više posjetitelja poslalo upit.",
+    "Pogledaj tko čeka odgovor, koji su poslovi u tijeku i koliko još trebaš naplatiti. U sustavu Branct CRM tvoj tim zajedno upravlja klijentima, prodajom i financijama.",
+    "Povezujemo tvoje alate za bilježenje upita, obavještavanje tima i zakazivanje zadataka prema tvojim pravilima."
+  ],
+  "b0": [
+    "Strategija",
+    "Određujemo publiku i glavnu radnju svake stranice.",
+    "Dizajn po mjeri",
+    "Oblikujemo navigaciju i prikaz za mobitel i računalo.",
+    "Razvoj",
+    "Izrađujemo web i provjeravamo obrasce, pretraživanje i brzinu."
+  ],
+  "b1": [
+    "Kontakti",
+    "Pregledaj bilješke i aktivnosti bez traženja po porukama.",
+    "Prodajni proces",
+    "Prati otvorene prilike i status svake ponude.",
+    "Praćenje",
+    "Zabilježi sljedeću radnju i datum ponovnog kontakta."
+  ],
+  "b2": [
+    "Analiza",
+    "Utvrđujemo gdje se gubi vrijeme i koji su podaci potrebni.",
+    "Integracija",
+    "Provjeravamo pristup i kompatibilnost alata prije povezivanja.",
+    "Kontrola",
+    "Ispitujemo iznimke i definiramo kada se uključuje osoba."
+  ],
+  "q0": [
+    "Koliko stoji web stranica?",
+    "Cijena ovisi o broju stranica, sadržaju, jezicima i integracijama. Za ponudu navedi cilj i dostupne materijale.",
+    "Mogu li početi s jednom stranicom?",
+    "Da. Za kampanju možemo izraditi jednu stranicu s ponudom i obrascem.",
+    "Koliko traje izrada?",
+    "Rok ovisi o sadržaju, broju stranica i integracijama. U ponudi navodimo faze i predviđeni raspored izrade.",
+    "Mogu li povezati stranicu sa svojim CRM-om?",
+    "Da. Provjeravamo dostupne integracije i dogovaramo koje podatke šaljemo uz svaki upit, uključujući izvor kampanje kad imamo privolu.",
+    "Što slijedi nakon objave?",
+    "Branct svaki tjedan prati tvoju stranicu. Analiziramo pretraživanja, rad pojedinih stranica i primljene upite kako bismo odabrali sljedeće poboljšanje. U ponudi navodimo predviđene alate i integracije."
+  ],
+  "q1": [
+    "Trebam li kreditnu karticu?",
+    "Ne. Besplatno probno razdoblje traje sedam dana. Počni ovdje i dovrši registraciju u aplikaciji unosom broja mobitela i lozinke.",
+    "Mogu li uvesti klijente iz proračunske tablice?",
+    "Da. U odjeljku Klijenti odaberi uvoz kontakata i provjeri podatke prije spremanja.",
+    "Mogu li bilježiti djelomične uplate?",
+    "Da. Podijeli stavku na rate, zabilježi djelomične uplate i provjeri preostali iznos.",
+    "Mogu li raditi zajedno sa svojim timom?",
+    "Da. Dodijeli ovlasti, odredi odgovorne osobe i odaberi popise i zapise za dijeljenje.",
+    "Kako rade AI asistenti?",
+    "Dodaj upute i informacije o poslovanju. Isprobaj razgovor prije objave. Aktivacija ovisi o paketu i povezanim kanalima."
+  ],
+  "q2": [
+    "Što prvo automatizirati?",
+    "Kreni od čestog zadatka s jasnim pravilima, poput podsjetnika nakon slanja ponude.",
+    "Je li potrebna umjetna inteligencija?",
+    "Ne. Za mnoge procese dovoljno je pravilo. Umjetnu inteligenciju razmatramo za tumačenje teksta ili razvrstavanje upita."
+  ],
+  "premium": {
+    "name": "Premium web stranice",
+    "kind": "Što ti treba?",
+    "options": [
+      "Web stranica",
+      "Web trgovina",
+      "Odredišna stranica"
+    ],
+    "note": "O projektu (neobavezno)",
+    "see": "Kako to funkcionira",
+    "label": "Cilj",
+    "steps": [
+      [
+        "Što želiš da posjetitelj učini?",
+        "Prije dizajna zajedno biramo glavnu radnju. Ako je cilj oglasa prikupljanje upita, posjetitelj odmah vidi ponudu i obrazac. Tako smo osmislili i ovu stranicu."
+      ],
+      [
+        "Tko će voditi moje poslovne knjige?",
+        "Na stranici tvrtke KB posjetitelj odmah upoznaje tim. Tri poveznice vode do usluga, a zahtjev za savjetovanje stiže izravno u CRM."
+      ],
+      [
+        "Od vrta do ponude.",
+        "Na stranici Arboristre uslugu možeš odabrati na mobitelu. Obrazac već pamti odabir. Ako želiš poslati fotografiju stabla, WhatsApp je udaljen samo jedan dodir."
+      ]
+    ],
+    "closing": [
+      "Krenimo s izradom",
+      "tvoje web stranice."
+    ],
+    "delivery": {
+      "anchor": "Što je uključeno",
+      "label": "Postavke i optimizacija",
+      "title": [
+        "Više od",
+        "web stranice."
+      ],
+      "intro": "Kupac traži tvoju uslugu, uspoređuje ponude i odlučuje hoće li ti se javiti. U Branctu oblikujemo dizajn, sadržaj i tehnička rješenja koja mu pomažu na svakom koraku.",
+      "items": [
+        [
+          "Da te kupci lakše pronađu",
+          "Za svaku uslugu izrađujemo stranicu s jasnim naslovom i adresom. Postavljamo kartu web mjesta, označavamo glavnu verziju svake stranice i povezujemo prijevode radi lakšeg pretraživanja na svakom jeziku."
+        ],
+        [
+          "Odgovori za pretraživanje uz pomoć umjetne inteligencije",
+          "GEO pomaže alatima umjetne inteligencije razumjeti čime se baviš, koje usluge nudiš i kako izgledaju tvoji projekti. Uz AEO dajemo izravne odgovore na pitanja o cijenama, rokovima i sadržaju ponude."
+        ],
+        [
+          "Jasni podaci za AI agente",
+          "Usluge, područje rada i kontakte bilježimo u strukturiranom obliku. Provjeravamo može li digitalni asistent pronaći odgovarajuću uslugu i način slanja upita."
+        ],
+        [
+          "Od posjeta do upita",
+          "Uz SXO usklađujemo stranicu s onim što je posjetitelj tražio ili vidio u oglasu. Uz CRO testiramo tekst gumba, položaj ponude i polja obrasca kako bismo olakšali slanje upita."
+        ],
+        [
+          "Brzo učitavanje i na mobitelu",
+          "Prilagođavamo veličinu slika zaslonu, prvo učitavamo vidljivi sadržaj i odgađamo učitavanje onoga što je niže. Mjerimo koliko je vremena potrebno da se stranica prikaže i reagira."
+        ],
+        [
+          "Pristupačnija stranica",
+          "Provjeravamo kontrast, opise slika i oznake polja. Testiramo kretanje tipkovnicom, poruke o pogreškama i prikaz sa smanjenim animacijama."
+        ],
+        [
+          "Povjerenje i mjerenje rezultata",
+          "Predstavljamo tim, kontakte i stvarne projekte. Uz privolu posjetitelja pratimo izvore posjeta, klikove i potvrđene upite. Tako vidiš koje kampanje donose kontakte."
+        ]
+      ],
+      "weekLabel": "Tjedno praćenje",
+      "weekTitle": [
+        "Objava je",
+        "tek početak."
+      ],
+      "weekIntro": "Naš tim svaki tjedan analizira rezultate tvoje web stranice, uvodi poboljšanja i prati njihov učinak.",
+      "example": "Primjer iz prakse",
+      "problem": "Posjeta ima, ali upita je malo.",
+      "cycle": [
+        [
+          "Analiza",
+          "Uspoređujemo klikove na oglas, započete obrasce i primljene upite. Tražimo korak na kojem posjetitelji odustaju."
+        ],
+        [
+          "Poboljšanje",
+          "Ako najčešće odustaju na mobitelu, ondje testiramo obrazac. Možemo pojednostavniti polje ili istaknuti gumb za slanje."
+        ],
+        [
+          "Provjera",
+          "Sljedeći tjedan uspoređujemo udio dovršenih upita. Ako još nema dovoljno podataka, nastavljamo pratiti rezultate prije nego što donesemo zaključak."
+        ]
+      ],
+      "result": "Nakon optimizacije slika najveći vidljivi element naslovnice Arboristre brže se prikazao na mobitelu.",
+      "method": "Laboratorijsko mjerenje LCP-a · Lighthouse za mobitele · 13. 12. 2026. Početno mjerenje i medijan triju testova nakon optimizacije.",
+      "weekly": "Kako pratimo stranicu svaki tjedan"
+    }
+  }
+}
