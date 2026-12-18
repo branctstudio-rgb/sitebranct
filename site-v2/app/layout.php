@@ -19,12 +19,16 @@
 <script type="application/ld+json"><?=jsonText(['@context'=>'https://schema.org','@graph'=>$schema])?></script>
 <?php endif ?>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/news.woff2">
-<link rel="stylesheet" href="/assets/styles.css?v=4">
-<link rel="stylesheet" href="/assets/portfolio.css?v=3">
-<script src="/assets/app.js?v=5" defer></script>
+<?php if($route==='portfolio'): ?>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/news-i.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/manrope-latin.woff2">
+<?php endif ?>
+<link rel="stylesheet" href="/assets/styles.css?v=5">
+<link rel="stylesheet" href="/assets/portfolio.css?v=4">
+<script src="/assets/app.js?v=6" defer></script>
 <?php if($svc===0): ?><link rel="stylesheet" href="/assets/websites.css?v=2"><?php endif ?>
 <?php if($project||$svc===0): ?><script src="/assets/story.js?v=3" defer></script><?php endif ?>
-<?php if($crm): ?><link rel="stylesheet" href="/assets/crm.css?v=1"><script src="/assets/crm.js?v=1" defer></script><?php endif ?>
+<?php if($crm): ?><link rel="stylesheet" href="/assets/crm.css?v=2"><script src="/assets/crm.js?v=1" defer></script><?php endif ?>
 </head>
 <body class="<?=$route===''?'front':($svc!==false?'campaign':'reader')?>" data-page="<?=h($route?:'home')?>" data-lang="<?=$lang?>" data-preview="<?=PREVIEW?'1':'0'?>" data-pixel="<?=PREVIEW?'':h(getenv('BRANCT_META_PIXEL_ID')?:'')?>" data-ga="<?=PREVIEW?'':h(getenv('BRANCT_GA4_ID')?:'')?>">
 <a class="skip" href="#main"><?=h($t['skip'])?></a>

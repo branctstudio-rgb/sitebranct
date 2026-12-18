@@ -79,7 +79,7 @@
 .cash-controls input:checked+span{background:#074c49;color:white}
 .cash-controls input:focus-visible+span{outline:3px solid #08788b;outline-offset:2px}
 .expense,.cash-graph div,.forecast{display:flex;align-items:center;gap:9px}
-.expense{cursor:pointer;min-height:42px}
+.expense{cursor:pointer;min-height:44px}
 .expense input{width:20px;height:20px;accent-color:#075b50;margin:0}
 .cash-graph svg{display:block;width:100%;height:clamp(120px,11vw,230px)}
 .cash-graph div{justify-content:space-between;font-size:12px;color:#405860}

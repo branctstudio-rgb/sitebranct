@@ -1,6 +1,12 @@
 #projetos.collection{--tone:var(--paper);padding-top:clamp(54px,6.8vw,130px)}
 .project-heading,.project-end{display:flex;align-items:flex-end;justify-content:space-between;gap:3vw}
 .project-heading h1{font-size:clamp(52px,7vw,138px);line-height:1}
+/* Keep the italic face in the same line box even while only one News file is ready. */
+.collection .project-heading h1 em{vertical-align:top}
+@media(min-width:1151px){
+ .collection .project-heading>div{flex:none}
+ .collection .project-heading h1{white-space:nowrap}
+}
 .project-heading>p{max-width:37ch;width:32%;padding-bottom:.55em;color:#304e59}
 .project-heading .visit{flex-shrink:0;margin-bottom:1em}
 .project-heading .label{margin-bottom:20px}
