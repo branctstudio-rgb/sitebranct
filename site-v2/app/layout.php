@@ -23,12 +23,12 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/news-i.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/manrope-latin.woff2">
 <?php endif ?>
-<link rel="stylesheet" href="/assets/styles.css?v=5">
+<link rel="stylesheet" href="/assets/styles.css?v=8">
 <link rel="stylesheet" href="/assets/portfolio.css?v=4">
-<script src="/assets/app.js?v=6" defer></script>
-<?php if($svc===0): ?><link rel="stylesheet" href="/assets/websites.css?v=2"><?php endif ?>
+<script src="/assets/app.js?v=7" defer></script>
+<?php if($svc===0): ?><link rel="stylesheet" href="/assets/websites.css?v=3"><?php endif ?>
 <?php if($project||$svc===0): ?><script src="/assets/story.js?v=3" defer></script><?php endif ?>
-<?php if($crm): ?><link rel="stylesheet" href="/assets/crm.css?v=2"><script src="/assets/crm.js?v=1" defer></script><?php endif ?>
+<?php if($crm): ?><link rel="stylesheet" href="/assets/crm.css?v=3"><script src="/assets/crm.js?v=1" defer></script><?php endif ?>
 </head>
 <body class="<?=$route===''?'front':($svc!==false?'campaign':'reader')?>" data-page="<?=h($route?:'home')?>" data-lang="<?=$lang?>" data-preview="<?=PREVIEW?'1':'0'?>" data-pixel="<?=PREVIEW?'':h(getenv('BRANCT_META_PIXEL_ID')?:'')?>" data-ga="<?=PREVIEW?'':h(getenv('BRANCT_GA4_ID')?:'')?>">
 <a class="skip" href="#main"><?=h($t['skip'])?></a>
@@ -67,15 +67,53 @@ elseif($project) require __DIR__.'/project.php';
 else require __DIR__.'/reader.php';
 ?>
 </main>
+<?php $contact=$t['enquiry']; $fields=$t['form']; ?>
 <footer id="contacto">
 <div class="footbg"></div>
-<div class="reveal"><p class="label"><?=h($t['contact'])?></p><h2><?=titlePair($crm['closing']??($svc===0?$t['premium']['closing']:$t['closing']))?></h2>
-<?php if($svc===0||$crm): ?><a class="pill" href="#registo"><?=h($t['cta'][$svc])?> <i class="arrow up"></i></a><a href="mailto:contacto@branct.com" class="lead-mail">contacto@branct.com</a>
-<?php else: ?><a class="pill" href="mailto:contacto@branct.com">contacto@branct.com <i class="arrow"></i></a><?php endif ?></div>
+<div class="contact-grid">
+<div class="contact-copy reveal"><p class="label"><?=h($t['contact'])?></p>
+<h2 id="contact-title"><?=titlePair($crm['closing']??($svc===0?$t['premium']['closing']:$t['closing']))?></h2>
+<p><?=h($contact['intro'])?></p>
+<div class="contact-actions">
+<button type="button" class="pill edi-open" aria-haspopup="dialog">
+<span class="edi-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="25" height="25" fill="currentColor"><path d="M14 4Q15.5 15 26 16Q15.5 17 14 29Q12.5 17 2 16Q12.5 15 14 4ZM25 1Q25.6 6 31 7Q25.6 8 25 13Q24.3 8 19 7Q24.3 6 25 1Z"/></svg></span>
+<span><?=h($contact['edi'])?><span class="edi-note"><?=h($contact['soon'])?></span></span><i class="arrow" aria-hidden="true"></i></button>
+<?php if($svc===0||$crm): ?><a class="visit" href="#registo"><?=h($t['cta'][$svc])?> <i class="arrow up"></i></a><?php endif ?>
+</div></div>
+<form id="contact-form" method="post" action="/api/leads" aria-labelledby="contact-title" data-error="<?=h($contact['error'])?>" data-ok="<?=h($fields[7])?>" data-pending="<?=h($fields[6])?>" data-test="<?=h($fields[10])?>">
+<input type="hidden" name="intent" value="contact">
+<input type="hidden" name="locale" value="<?=$lang?>">
+<input type="text" name="website_url" tabindex="-1" hidden autocomplete="off">
+<fieldset><legend><?=h($contact['topic'])?></legend><div class="contact-topics">
+<?php foreach(SERVICES as $i=>$item): ?>
+<label><input type="radio" name="service" value="<?=$item?>" required <?=$svc===$i?'checked':''?>><span><?=h($t['areas'][$i])?></span></label>
+<?php endforeach ?></div></fieldset>
+<div class="contact-fields">
+<label><?=h($fields[0])?><input name="name" autocomplete="name" minlength="2" maxlength="100" required></label>
+<label><?=h($fields[1])?><input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+</div>
+<label><?=h($contact['message'])?><textarea name="message" rows="3" minlength="5" maxlength="1800" required placeholder="<?=h($contact['hint'])?>"></textarea></label>
+<div class="permission"><label for="contact-agree"><input id="contact-agree" type="checkbox" name="consent" required><?=h($fields[4])?></label>
+<a href="<?=$home?>privacy/" target="_blank" rel="noopener"><?=h($t['privacy'])?></a></div>
+<button class="pill" type="submit"><?=h($contact['send'])?> <i class="arrow" aria-hidden="true"></i></button>
+<?php if(PREVIEW): ?><p class="contact-preview"><?=h($fields[9])?></p><?php endif ?>
+<p role="status" aria-live="polite"></p>
+</form></div>
 <div class="footlinks"><?php foreach(SERVICES as $i=>$item): ?><a href="<?=$home.$item?>/"><?=h($t['areas'][$i])?></a><?php endforeach ?>
 <a href="<?=$home?>portfolio/"><?=h($t['nav'][1])?></a><a href="<?=$home?>blog/">Blog</a><a href="<?=$home?>privacy/"><?=h($t['privacy'])?></a><button type="button" class="preferences"><?=h($t['pref'])?></button></div>
 <div class="footline row"><a class="brand" href="<?=$home?>">BRANCT<span>.Tech</span></a><span>Guimarães, Portugal &nbsp; · &nbsp; © <?=date('Y')?></span><a class="round" href="#main" aria-label="<?=h($t['top'])?>"><i class="arrow up"></i></a></div>
 </footer>
+<dialog id="edi-info" aria-labelledby="edi-title" aria-describedby="edi-state">
+<button type="button" class="close" aria-label="<?=h($t['consent'][3])?>" autofocus>×</button>
+<h2 id="edi-title"><?=h($contact['assistant'])?></h2>
+<p id="edi-state"><?=h($contact['offline'])?></p>
+<?php foreach(SERVICES as $i=>$item): ?>
+<details><summary><?=h($t['areas'][$i])?></summary>
+<p><strong><?=h($t['q'.$i][0])?></strong></p><p><?=h($t['q'.$i][1])?></p>
+<a href="<?=$home.$item?>/" class="visit"><?=h($contact['more'])?> <i class="arrow" aria-hidden="true"></i></a></details>
+<?php endforeach ?>
+<button type="button" class="pill edi-contact"><?=h($contact['team'])?> <i class="arrow down" aria-hidden="true"></i></button>
+</dialog>
 <aside id="consent" hidden aria-label="<?=h($t['pref'])?>">
 <button class="dismiss" aria-label="<?=h($t['consent'][3])?>">×</button>
 <p><?=h($t['consent'][0])?> <a href="<?=$home?>privacy/"><?=h($t['privacy'])?></a></p>

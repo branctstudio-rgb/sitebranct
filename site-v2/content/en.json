@@ -79,6 +79,20 @@
   ],
   "example": "Illustrative sales process.",
   "contact": "Contact",
+  "enquiry": {
+    "intro": "Tell us what you have in mind. Our team will reply by email.",
+    "edi": "Talk to Edi",
+    "soon": "Coming soon",
+    "topic": "What are you interested in?",
+    "message": "Message",
+    "hint": "How can we help?",
+    "send": "Send message",
+    "error": "We couldn’t send your message. Please try again.",
+    "assistant": "Edi, Branct’s assistant",
+    "offline": "Chat with Edi isn’t available yet. Browse answers by service or leave our team a message.",
+    "more": "View service",
+    "team": "Message the team"
+  },
   "closing": [
     "What shall we",
     "build together?"

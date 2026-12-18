@@ -1,19 +1,10 @@
-.theme-crm{overflow:clip;--theme:#022529;--glow:#a5f8e6;gap:5vw;padding-block:clamp(110px,8.5vw,160px) clamp(44px,5vw,96px)}
-.theme-crm>img{width:72%;object-position:55% 40%;scale:1.04;transform:translateY(var(--shiftCRM,0))}
-.theme-crm:before{width:100%;background:linear-gradient(90deg,transparent 11%,#05282a33 39%,#022529 72%),linear-gradient(0deg,#001f25 1%,transparent 84%),linear-gradient(180deg,#001a20cf,transparent 48%),#011b2594}
-.pitch .label,.trial-label{display:flex;align-items:center;gap:10px}
-.pitch .label:before{content:"";width:32px;height:1px;background:currentColor}
-.pitch h1{font-size:clamp(52px,6.6vw,126px);line-height:1}
-.pitch p:not(.label){max-width:39ch}
+.trial-label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#055a4e}
 .lead-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px}
 .lead-actions .visit{color:var(--glow);gap:10px}
-.trial-label{font-size:13px;font-weight:800;color:#055a4e}
 .trial-label span{height:8px;width:8px;border-radius:50%;background:#14866f;box-shadow:0 0 0 4px #d1efe7}
 #registo h2{line-height:1.04}
 #registo p{line-height:1.5}
-#registo .pill{background:#053d3e}
 .crm-login{text-decoration:underline;text-underline-offset:3px;text-align:center;color:#075c54;font-weight:700;line-height:2}
-.lead-mail{display:block;width:fit-content;margin-top:24px;border-bottom:1px solid}
 .crm-journey{--forest:#096450;margin:clamp(62px,8vw,144px) var(--g)}
 .crm-pin{display:none}
 .crm-journey.is-telling{display:grid;grid-template-columns:55fr 39fr;gap:6vw;align-items:start;--window:min(49vw,72svh)}
@@ -103,13 +94,8 @@
 .module-section [open] summary:after{content:'−'}
 .module-section p{padding:0 12px 22px 0;color:#305062;max-width:52ch}
 .module-guide .pill{margin:4vw auto 0}
-.faq{background:#e8f2f1}
+.faq{background:var(--mist)}
 @media(max-width:860px){
- .theme-crm{padding:0 0 52px}
- .theme-crm>img,.theme-crm:before{width:100%;height:62svh}
- .theme-crm:before{background:linear-gradient(0deg,#022529,transparent 90%),#01191d94}
- .pitch{padding:118px var(--g) 34px;min-height:0}
- .pitch h1{font-size:clamp(49px,12vw,80px)}
  .lead-actions .visit{font-size:10px;letter-spacing:.08em}
  .lead-actions a[href="#funcionalidades"]{display:none}
  .crm-journey.is-telling{display:block;--window:min(39svh,78vw)}

@@ -167,10 +167,10 @@ function updateLanguageLinks(){
 }
 updateLanguageLinks()
 window.addEventListener('hashchange',updateLanguageLinks)
-const form=$('#registo')
-if(form){
+for(const form of all('#registo,#contact-form')){
+ const contact=form.id==='contact-form'
  let eventId=null
- if(info.page==='crm'){
+ if(!contact&&info.page==='crm'){
    let started=false,simulated=false
    form.addEventListener('input',()=>{
      if(!started&&choice==='yes'){started=true;measure('TrialFormStart')}
@@ -184,7 +184,7 @@ if(form){
      form.focus({preventScroll:true})
    })
  }
- if(info.page==='websites'){
+ if(!contact&&info.page==='websites'){
    let started=false
    form.addEventListener('input',()=>{
      if(!started&&choice==='yes'){started=true;measure('EnquiryStart')}
@@ -211,8 +211,8 @@ if(form){
    const res=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(18000)})
    const answer=await res.json()
    if(!res.ok||!answer.success)throw Error()
-   if(!answer.duplicate)measure('Lead',eventId)
-   if(!isTest&&info.page==='crm'){
+   if(!answer.duplicate)measure('Lead',eventId,contact?'footer':'')
+   if(!contact&&!isTest&&info.page==='crm'){
     const url=new URL('https://app.branct.com/signup')
     url.search=new URLSearchParams({trial:'true',lang:info.lang==='pt'?'pt-PT':info.lang,name:body.name.trim(),email:body.email.trim(),company:body.company.trim()||body.name.trim(),...source})
     if(choice==='yes'){
@@ -224,12 +224,34 @@ if(form){
    }
    status.textContent=isTest?form.dataset.test:form.dataset.ok
    form.reset();eventId=null
-  }catch{status.classList.add('error');status.textContent=form.dataset.error+' '
+  }catch{status.classList.add('error');status.textContent=form.dataset.error
+    if(contact)return
     const email=document.createElement('a')
     email.href='mailto:contacto@branct.com'
     email.textContent='contacto@branct.com'
-    status.append(email)
+    status.append(' ',email)
   }
   finally{button.disabled=false;button.innerHTML=label}
  })
 }
+const ediInfo=$('#edi-info')
+$('.edi-open').addEventListener('click',()=>{
+ const launcher=$('[data-chat-root] [data-chat-open]')
+ if(launcher?.getAttribute('aria-expanded')==='true'){
+  $('[data-chat-root] [data-chat-input]')?.focus()
+  return
+ }
+ if(launcher&&!launcher.disabled&&launcher.getClientRects().length){
+  launcher.click()
+  return
+ }
+ ediInfo.showModal()
+})
+ediInfo.querySelector('.close').addEventListener('click',()=>ediInfo.close())
+ediInfo.querySelector('.edi-contact').addEventListener('click',()=>{
+ ediInfo.close()
+ const contact=$('#contact-form')
+ contact.scrollIntoView({block:'center'})
+ const target=contact.elements.service.value?contact.elements.namedItem('name'):contact.querySelector('[name=service]')
+ target.focus({preventScroll:true})
+})

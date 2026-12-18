@@ -22,11 +22,14 @@ function field(array $input,string $name,int $limit,int $min=0):string{
 }
 $event=field($raw,'event_id',36);
 $service=field($raw,'service',20);
+$intent=field($raw,'intent',20);
+if(!in_array($intent,['','contact'],true))reply(422);
+$contact=$intent==='contact';
 $lang=field($raw,'locale',2);
 $name=field($raw,'name',100,2);
 $email=field($raw,'email',254,3);
 $company=field($raw,'company',100);
-$message=field($raw,'message',1800,$service==='automacao'?5:0);
+$message=field($raw,'message',1800,($contact||$service==='automacao')?5:0);
 if($service==='websites'){
     $type=field($raw,'project_type',20);
     $types=['site'=>'Website','shop'=>'Loja online','landing'=>'Landing page',''=>'Websites Premium'];
@@ -47,7 +50,7 @@ $payload=$attr+['nome'=>$name,'email'=>$email,'empresa'=>$company,'interesse'=>$
  'source'=>'branct-'.$service,'mensagem'=>$message,'event_id'=>$event,'locale'=>TAGS[$lang],
  'consent'=>true,'marketing_consent'=>($raw['tracking']??false)===true];
 if(PREVIEW)reply(200);
-if($service==='crm')reply(200);
+if($service==='crm'&&!$contact)reply(200);
 $token=getenv('BRANCT_SITE_LEAD_TOKEN');
 $folder=defined('BRANCT_VAR')?BRANCT_VAR:ROOT.'/var';
 if(!is_dir($folder)||!is_writable($folder))reply(503);
