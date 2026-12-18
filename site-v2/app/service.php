@@ -31,7 +31,10 @@
 <?php endforeach ?>
 <?php if($web): ?></div><label><?=h($premium['note'])?><textarea name="message" maxlength="1800" rows="2"></textarea></label>
 <?php elseif($svc!==1): ?><label><?=h($f[3])?><textarea rows="2" required name="message" minlength="5" maxlength="1800"></textarea></label><?php endif ?>
-<div class="permission"><input type="checkbox" name="consent" id="agree" required><div><label for="agree"><?=h($f[4])?></label> <a href="<?=$home?>privacy/" target="_blank" rel="noopener"><?=h($t['privacy'])?></a></div></div>
+<div class="permission">
+<label for="agree"><input type="checkbox" name="consent" id="agree" required><?=h($f[4])?></label>
+<a href="<?=$home?>privacy/" target="_blank" rel="noopener"><?=h($t['privacy'])?></a>
+</div>
 <button class="pill" type="submit"><?=h($t['cta'][$svc])?> <i class="arrow"></i></button>
 <?php if($crm): ?><a class="crm-login" href="https://app.branct.com/"><?=h($crm['login'])?></a><?php endif ?>
 <?php if(PREVIEW): ?><small><?=h($f[9])?></small><?php endif ?>

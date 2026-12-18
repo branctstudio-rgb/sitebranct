@@ -12,7 +12,7 @@ h1,h2,h3,.stitle{font:400 6.4vw/.98 News,Georgia,serif;letter-spacing:-.03em}
 em{color:var(--sea);letter-spacing:-.018em}
 a,button{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
 button{border:none;background:none;padding:0;font:inherit}
-:focus-visible{outline:3px solid #23c0dc;outline-offset:4px}
+:focus-visible{outline:3px solid #02778e;outline-offset:2px;box-shadow:0 0 0 6px white}
 .skip{position:fixed;left:8px;top:-150px;background:white;padding:13px;z-index:99}
 .skip:focus{top:12px}
 [hidden]{display:none!important}
@@ -26,7 +26,7 @@ header.scrolled,header.open{background:rgba(248,249,247,.96);color:var(--ink);bo
 .scrolled .brand span,.open .brand span{color:var(--sea)}
 nav{gap:clamp(26px,3.8vw,80px)}
 nav a,.label,.pill,.visit,small,.controls,.note{text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:clamp(11px,.82vw,15px);line-height:1.35}
-nav a:not(.pill){min-height:44px;display:grid;align-content:center;position:relative}
+nav a:not(.pill){min-width:44px;min-height:44px;display:grid;align-content:center;position:relative}
 nav a:not(.pill):after{content:'';position:absolute;bottom:6px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 nav a:hover:after{transform:scaleX(1)}
 .pill,.round,.scrollcue{border-radius:100px;justify-content:center;transition:color .35s,background .35s,transform .35s}
@@ -126,6 +126,7 @@ dialog img{width:100%;margin-top:20px}
 dialog .pill{margin-top:26px}
 .js .reveal:not(.in){opacity:0;transform:translateY(42px)}
 .js .reveal{transition:opacity .85s var(--ease),transform 1s var(--ease)}
+.js .reveal:focus-within{opacity:1;transform:none;transition:none}
 .panels .service:nth-child(2){transition-delay:.09s}
 .panels .service:nth-child(3){transition-delay:.18s}
 
@@ -252,9 +253,13 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 #registo input:not([type=checkbox],[hidden]),textarea{font:500 16px Manrope;color:var(--ink);margin-top:4px;padding:8px 12px;min-height:44px;display:block;width:100%;background:#fff;border:1px solid #71838a;border-radius:7px;resize:vertical}
 #registo .pill{width:100%;min-height:50px;background:var(--accent);color:white}
 #registo .pill:hover,.entry .pill:hover,.faq .pill:hover{background:#193149;color:white}
-.permission{display:flex;align-items:center;gap:10px;font-size:13px;min-height:44px}
+.permission{display:flex;align-items:center;gap:10px;font-size:13px}
 .permission input{flex-shrink:0;width:21px;height:21px;margin:0;accent-color:var(--accent)}
-.permission label{display:inline!important;cursor:pointer}
+#registo .permission label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.permission a,.entry p a,#consent a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;vertical-align:middle}
+.permission a{flex:none}
+#registo .crm-login{display:grid;place-items:center;min-height:44px}
+footer .lead-mail{display:flex;align-items:center;min-height:44px;width:fit-content}
 .permission a,.entry p a,#consent a{text-decoration:underline;text-underline-offset:2px;color:var(--accent)}
 #registo small{font-size:12px;letter-spacing:0;text-transform:none;margin:0;font-weight:600;color:#3e5863}
 #registo [role=status]:empty{display:none}
@@ -302,7 +307,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 footer h2{max-width:15ch}
 footer h2 em{display:block}
 .footlinks{display:flex;gap:5px 26px;flex-wrap:wrap;margin-top:6vw;font-size:15px}
-.footlinks>*{min-height:44px;display:flex;align-items:center}
+.footlinks>*{min-width:44px;min-height:44px;display:flex;align-items:center}
 .footlinks>*:hover{text-decoration:underline}
 .footline{margin-top:3vw}
 #consent{position:fixed;z-index:20;right:22px;bottom:18px;width:min(335px,92vw);padding:18px 24px 12px;background:white;color:var(--ink);box-shadow:0 5px 38px #03172c26;border-radius:12px;border:1px solid #cedbdd;font-size:14px;font-weight:600}
@@ -359,7 +364,6 @@ footer h2 em{display:block}
 .bridge-copy #consent.inline{margin-top:42px}
 .opening:has(.bridge.active) .bridge em{color:var(--sea)}
 #consent.inline a{color:#085972}
-:focus-visible{outline:3px solid #02778e;box-shadow:0 0 0 4px white}
 @media(max-width:860px){.form-wrap{max-width:none}.form-wrap #consent.inline{width:90%;max-width:none}.pitch h1{font-size:clamp(44px,11vw,86px)}}
 @media(max-width:1100px){#consent.inline{display:block;padding:18px}#consent.inline p{padding-right:23px;margin-bottom:12px}}
 @media(max-width:680px){:lang(hr) header .brand{font-size:20px}:lang(hr) #menu{padding-inline:10px;gap:8px}}

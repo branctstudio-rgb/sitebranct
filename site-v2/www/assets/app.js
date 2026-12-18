@@ -157,11 +157,16 @@ else if(choice!=='no'&&!store.read('declinedForSession')){
  slot.append(cookieBox)
  cookieBox.classList.add('inline');cookieBox.hidden=false
 }
-if(choice!=='yes'&&choice!=='no')for(const el of all('.lang a')){
- const target=new URL(el.href)
- for(const [k,v] of Object.entries(originalKeys))target.searchParams.set(k,v)
- el.href=target.href
+function updateLanguageLinks(){
+ for(const el of all('.lang a')){
+  const target=new URL(el.href)
+  for(const key of keys)if(qs.has(key))target.searchParams.set(key,qs.get(key))
+  target.hash=location.hash
+  el.href=target.href
+ }
 }
+updateLanguageLinks()
+window.addEventListener('hashchange',updateLanguageLinks)
 const form=$('#registo')
 if(form){
  let eventId=null
