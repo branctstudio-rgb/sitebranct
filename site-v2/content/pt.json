@@ -333,5 +333,31 @@
       "method": "LCP em laboratório · Lighthouse móvel · 13/12/2026. Teste inicial e mediana de três testes após a otimização.",
       "weekly": "Ver o acompanhamento semanal"
     }
+  },
+  "edi": {
+    "role": "Assistente comercial",
+    "demo": "Simulação · usa dados fictícios",
+    "privacy": "Aceito guardar esta conversa nesta sessão durante 30 minutos de inatividade. Não incluas dados sensíveis.",
+    "input": "Escreve a tua mensagem",
+    "send": "Enviar",
+    "busy": "A Edi está a escrever…",
+    "check": "Conferir resposta",
+    "clear": "Apagar conversa",
+    "confirm": "Apagar o histórico desta sessão?",
+    "offline": "A Edi está indisponível. Vê as perguntas frequentes ou usa o formulário.",
+    "pending": "Resposta por confirmar. A consulta não repete o envio.",
+    "limit": "Aguarda um pouco antes de continuar.",
+    "handoff": "Rever pedido de contacto",
+    "summary": "Levar apenas o resumo para o formulário? Podes editá-lo antes de enviar.",
+    "faq": "Perguntas frequentes",
+    "welcome": {
+      "home": "Olá, sou a Edi. O que gostarias de melhorar na tua empresa?",
+      "websites": "Queres criar um site ou melhorar o que já tens? Conta-me o que queres que os visitantes façam.",
+      "crm": "Como acompanhas os clientes, as vendas e as finanças da tua empresa hoje?",
+      "automacao": "Qual é a tarefa repetitiva que mais tempo ocupa à tua equipa?",
+      "portfolio": "Algum projeto te chamou a atenção? Podemos explorar uma ideia para a tua empresa.",
+      "blog": "Que ideia gostarias de aplicar na tua empresa?",
+      "privacy": "Tens dúvidas sobre a conversa? Não incluas dados sensíveis."
+    }
   }
 }

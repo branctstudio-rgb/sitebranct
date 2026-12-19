@@ -333,5 +333,31 @@
       "method": "Lab LCP · Lighthouse mobile · 13 Dec 2026. Initial test compared with the median of three tests after optimisation.",
       "weekly": "See our weekly process"
     }
+  },
+  "edi": {
+    "role": "Sales assistant",
+    "demo": "Simulation · use fictional data",
+    "privacy": "I agree to keep this chat in this session for 30 minutes of inactivity. Leave out sensitive details.",
+    "input": "Write your message",
+    "send": "Send",
+    "busy": "Edi is typing…",
+    "check": "Check reply",
+    "clear": "Delete chat",
+    "confirm": "Delete this session’s chat history?",
+    "offline": "Edi is unavailable. Try the FAQs or the contact form.",
+    "pending": "Reply not confirmed. Checking will not send your message again.",
+    "limit": "Please wait a moment before continuing.",
+    "handoff": "Review contact request",
+    "summary": "Copy just the summary to the form? You can edit it before sending.",
+    "faq": "Common questions",
+    "welcome": {
+      "home": "Hi, I’m Edi. What would you like to improve in your business?",
+      "websites": "Starting a new website or improving an existing one? What should visitors do when they get there?",
+      "crm": "How do you keep track of customers, sales and finances today?",
+      "automacao": "Which routine task takes up the most time for your team?",
+      "portfolio": "Did a project catch your eye? Let’s explore an idea for your business.",
+      "blog": "Which idea would you like to try in your business?",
+      "privacy": "Questions about the chat? Please leave out sensitive details."
+    }
   }
 }

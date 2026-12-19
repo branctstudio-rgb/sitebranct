@@ -28,10 +28,10 @@
 <?php endif ?>
 <link rel="stylesheet" href="/assets/styles.css?v=9">
 <link rel="stylesheet" href="/assets/portfolio.css?v=4">
-<script src="/assets/app.js?v=7" defer></script>
+<script src="/assets/app.js?v=8" defer></script>
 <?php if($svc===0): ?><link rel="stylesheet" href="/assets/websites.css?v=3"><?php endif ?>
 <?php if($project||$svc===0): ?><script src="/assets/story.js?v=3" defer></script><?php endif ?>
-<?php if($crm): ?><link rel="stylesheet" href="/assets/crm.css?v=3"><script src="/assets/crm.js?v=1" defer></script><?php endif ?>
+<?php if($crm): ?><link rel="stylesheet" href="/assets/crm.css?v=4"><script src="/assets/crm.js?v=1" defer></script><?php endif ?>
 </head>
 <body class="<?=$route===''?'front':($svc!==false?'campaign':'reader')?>" data-page="<?=h($route?:'home')?>" data-lang="<?=$lang?>" data-preview="<?=PREVIEW?'1':'0'?>" data-pixel="<?=PREVIEW?'':h(getenv('BRANCT_META_PIXEL_ID')?:'')?>" data-ga="<?=PREVIEW?'':h(getenv('BRANCT_GA4_ID')?:'')?>">
 <a class="skip" href="#main"><?=h($t['skip'])?></a>
@@ -115,6 +115,46 @@ else require __DIR__.'/reader.php';
 <span>© <?=date('Y')?> <?=h(BRAND)?></span>
 <a class="round" href="#main" aria-label="<?=h($t['top'])?>"><i class="arrow up"></i></a></div>
 </footer>
+<?php if($valid && defined('BRANCT_EDI_PREVIEW') && PREVIEW):
+  $chat=$t['edi'];
+  $context=explode('/',$route)[0]?:'home';
+  $hello=$chat['welcome'][$context]??$chat['welcome']['home'];
+?>
+<div data-chat-root hidden <?=defined('BRANCT_EDI_PORTRAIT')?'data-portrait':''?>>
+<button type="button" data-chat-open aria-label="<?=h($contact['edi'])?>" aria-controls="edi-panel" aria-expanded="false" aria-haspopup="dialog">
+  <span class="edi-orb" aria-hidden="true"></span><span>Edi</span>
+</button>
+<dialog id="edi-panel" data-chat-dialog aria-labelledby="edi-name" aria-describedby="edi-demo">
+ <div class="edi-top">
+  <span class="edi-orb" aria-hidden="true"></span>
+  <div><h2 id="edi-name">Edi</h2><span><?=h($chat['role'])?></span></div>
+  <button type="button" data-edi-close aria-label="<?=h($t['consent'][3])?>" autofocus>×</button>
+ </div>
+ <div class="edi-scroll">
+  <p id="edi-demo"><?=h($chat['demo'])?></p>
+  <div role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="<?=h($contact['edi'])?>"></div>
+  <p class="edi-hello"><?=h($hello)?></p>
+  <div class="edi-suggest"><?php foreach($t['areas'] as $i=>$area): ?>
+   <button type="button" data-service="<?=SERVICES[$i]?>"><?=h($area)?></button>
+  <?php endforeach ?></div>
+  <label class="edi-permit"><input type="checkbox" data-edi-allow><span><?=h($chat['privacy'])?> <a href="<?=$home?>privacy/" target="_blank" rel="noopener"><?=h($t['privacy'])?></a></span></label>
+ </div>
+ <div class="edi-bottom">
+  <p role="status" aria-live="polite" data-busy="<?=h($chat['busy'])?>" data-pending="<?=h($chat['pending'])?>" data-limit="<?=h($chat['limit'])?>" data-offline="<?=h($chat['offline'])?>"></p>
+  <button type="button" data-edi-read hidden><?=h($chat['check'])?></button>
+  <div class="edi-input">
+   <textarea rows="1" data-chat-input maxlength="600" placeholder="<?=h($chat['input'])?>" aria-label="<?=h($chat['input'])?>"></textarea>
+   <button type="button" data-edi-send aria-label="<?=h($chat['send'])?>" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+  </div>
+  <div class="edi-options">
+   <button type="button" data-edi-human data-prompt="<?=h($chat['summary'])?>"><?=h($chat['handoff'])?></button>
+   <button type="button" data-edi-faq><?=h($chat['faq'])?></button>
+   <button type="button" data-edi-clear data-prompt="<?=h($chat['confirm'])?>" hidden><?=h($chat['clear'])?></button>
+  </div>
+ </div>
+</dialog>
+</div>
+<?php endif ?>
 <dialog id="edi-info" aria-labelledby="edi-title" aria-describedby="edi-state">
 <button type="button" class="close" aria-label="<?=h($t['consent'][3])?>" autofocus>×</button>
 <h2 id="edi-title"><?=h($contact['assistant'])?></h2>

@@ -333,5 +333,31 @@
       "method": "Laboratorijsko mjerenje LCP-a · Lighthouse za mobitele · 13. 12. 2026. Početno mjerenje i medijan triju testova nakon optimizacije.",
       "weekly": "Kako pratimo stranicu svaki tjedan"
     }
+  },
+  "edi": {
+    "role": "Prodajna asistentica",
+    "demo": "Simulacija · koristi izmišljene podatke",
+    "privacy": "Pristajem na čuvanje razgovora u ovoj sesiji do 30 minuta neaktivnosti. Nemoj unositi osjetljive podatke.",
+    "input": "Napiši poruku",
+    "send": "Pošalji",
+    "busy": "Edi piše…",
+    "check": "Provjeri odgovor",
+    "clear": "Izbriši razgovor",
+    "confirm": "Izbrisati povijest razgovora ove sesije?",
+    "offline": "Edi trenutačno nije dostupna. Pogledaj česta pitanja ili obrazac za kontakt.",
+    "pending": "Odgovor još nije potvrđen. Provjera neće ponovno poslati poruku.",
+    "limit": "Pričekaj trenutak prije nastavka.",
+    "handoff": "Pregledaj zahtjev za kontakt",
+    "summary": "Prenijeti samo sažetak u obrazac? Možeš ga urediti prije slanja.",
+    "faq": "Česta pitanja",
+    "welcome": {
+      "home": "Bok, ja sam Edi. Što želiš poboljšati u poslovanju?",
+      "websites": "Želiš novu web stranicu ili poboljšati postojeću? Što želiš da posjetitelji učine?",
+      "crm": "Kako danas pratiš klijente, prodaju i financije?",
+      "automacao": "Koji zadatak koji se ponavlja oduzima najviše vremena tvom timu?",
+      "portfolio": "Je li ti neki projekt privukao pažnju? Istražimo ideju za tvoju tvrtku.",
+      "blog": "Koju ideju želiš primijeniti u poslovanju?",
+      "privacy": "Imaš pitanja o razgovoru? Nemoj unositi osjetljive podatke."
+    }
   }
 }
