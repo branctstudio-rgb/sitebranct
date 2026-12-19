@@ -516,6 +516,11 @@ footer h2 em{display:block}
 .edi-permit input{width:20px;height:20px;margin:2px 0;flex:none;accent-color:var(--glow)}
 .edi-permit a{color:var(--glow);text-decoration:underline;text-underline-offset:2px}
 .edi-message,.edi-reply{padding:12px 15px;margin-bottom:12px;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere}
+.edi-message[data-delivery]{border:1px solid currentColor}
+.edi-message[data-delivery=uncertain],.edi-message[data-delivery=failed]{border-style:dashed}
+.edi-message small{display:block;margin-top:8px;font-size:13px;font-weight:600}
+.edi-reply strong{color:var(--glow);font-weight:650}
+.edi-bottom [aria-busy=true]:not(:empty)::before{content:"";display:inline-block;background:currentColor;width:6px;height:6px;border-radius:50%;margin:0 25px 2px 3px;box-shadow:8px 0,16px 0}
 .edi-reply{background:#eef9ff10;border:1px solid #f1faff20;border-radius:18px 18px 18px 4px}
 .edi-message{background:var(--glow);color:#03091d;border-radius:18px 18px 4px 18px;width:fit-content;margin-left:auto}
 .edi-bottom{padding:8px 16px max(6px,env(safe-area-inset-bottom))}
@@ -551,7 +556,7 @@ footer h2 em{display:block}
  [data-chat-open]{transition:box-shadow .25s}
  [data-chat-open]:hover{box-shadow:0 0 24px #97d8ff6b,0 10px 35px #03091d52}
  #edi-panel[open]{animation:edi-show .22s var(--ease)}
- #edi-panel [aria-busy=true]{animation:edi-pulse 1.2s ease-in-out infinite alternate}
+ #edi-panel [aria-busy=true]::before{animation:edi-pulse .8s ease-in-out infinite alternate}
  @keyframes edi-pulse{to{opacity:.65}}
  @keyframes edi-show{from{opacity:0;transform:translateY(12px)}}
 }

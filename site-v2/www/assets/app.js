@@ -273,7 +273,13 @@ function initEdi(root){
  const obstacles=all('header,main a,main button,main summary,footer a,footer button,form,#consent,.lang[open],#links').filter(el=>!root.contains(el))
  let frame,invoker,waiting=false,ready=false,summary='',service='',revision='',timer
  const key='branct_edi_pending_v1'
- let pending=store.read(key)||''
+ let pending=store.read(key)||'',outgoing=null
+ const labels={
+  pt:['Enviando…','Não enviada. Copie a mensagem para tentar de novo.'],
+  en:['Sending…','Not sent. Copy the message to try again.'],
+  it:['Invio in corso…','Non inviato. Copia il messaggio per riprovare.'],
+  hr:['Slanje…','Nije poslano. Kopirajte poruku i pokušajte ponovno.']
+ }[info.lang]
  function place(){
   frame=0
   if(dialog.open)return
@@ -302,8 +308,9 @@ function initEdi(root){
  }
  function controls(){
   const blocked=waiting||!ready||!!pending
-  send.disabled=blocked||!allow.checked||!input.value.trim()
-  input.readOnly=blocked
+  send.disabled=blocked||!!send.dataset.pausa||!allow.checked||!input.value.trim()
+  // The next draft stays local. Enter never queues a second request.
+  input.readOnly=blocked&&!(ready&&outgoing)
   allow.disabled=blocked
   read.hidden=ready&&!pending
   read.disabled=waiting
@@ -311,7 +318,34 @@ function initEdi(root){
   human.disabled=waiting||!!pending
   status.setAttribute('aria-busy',String(waiting))
  }
+ function bubble(role,text,lang){
+  const node=document.createElement('p')
+  node.className='edi-'+role
+  node.dir='auto'
+  if(role==='reply'){
+   node.lang=lang
+   const parts=text.split(/\*\*([^*\n]{1,140})\*\*/g)
+   for(const [i,part] of parts.entries()){
+    if(i%2===0)node.append(document.createTextNode(part))
+    else{
+     const emphasis=document.createElement('strong')
+     emphasis.textContent=part
+     node.append(emphasis)
+    }
+   }
+  }else node.textContent=text
+  return node
+ }
+ function showOutgoing(message){
+  outgoing=bubble('message',message,info.lang)
+  outgoing.dataset.delivery='sending'
+  log.append(outgoing)
+  input.value=''
+  for(const s of ['.edi-hello','.edi-suggest','.edi-permit'])find(s).hidden=true
+  scroll.scrollTop=scroll.scrollHeight
+ }
  function purge(){
+  outgoing=null
   log.replaceChildren()
   find('.edi-hello').hidden=false
   find('.edi-suggest').hidden=false
@@ -327,14 +361,10 @@ function initEdi(root){
   const nodes=[]
   for(const turn of doc.history){
    for(const role of ['message','reply']){
-    const p=document.createElement('p')
-    p.className='edi-'+role
-    p.textContent=turn[role]
-    p.dir='auto'
-    if(role==='reply')p.lang=turn.lang
-    nodes.push(p)
+    nodes.push(bubble(role,turn[role],turn.lang))
    }
   }
+  outgoing=null
   log.replaceChildren(...nodes)
   const started=doc.history.length>0
   find('.edi-hello').hidden=started
@@ -375,8 +405,9 @@ function initEdi(root){
   waiting=true
   const write=action==='mensagem',reading=action==='ler_resposta_ia'
   const body={acao_widget:action,lang:info.lang,page:info.page,revision}
+  if(write)showOutgoing(message)
+  status.textContent=write?labels[0]:''
   controls()
-  status.textContent=write?status.dataset.busy:''
   try{
    if(write){
     // Establish the HttpOnly cookie before sending even the first message.
@@ -389,14 +420,14 @@ function initEdi(root){
     pending=id()
     store.put(key,pending)
     Object.assign(body,{message,consent:true})
-    input.value=''
+    status.textContent=status.dataset.busy
    }
    if(write||reading)body.message_id=pending
    const {response,doc}=await exchange(body)
    if(started!==epoch)return
    if(!response.ok||doc.ok!==true){
     if(write&&doc.accepted===false&&[409,422,429].includes(response.status)){
-     pending='';store.forget(key);input.value=message
+     pending='';store.forget(key)
     }
     if(response.status===429)status.textContent=status.dataset.limit
     throw Error()
@@ -421,13 +452,31 @@ function initEdi(root){
   }catch{
    if(started!==epoch)return
    summary=service=''
-   if(!pending){ready=false;log.replaceChildren()}
+   if(outgoing&&pending)outgoing.dataset.delivery='uncertain'
+   if(!pending){
+    ready=false
+    log.replaceChildren()
+    if(write){
+     if(!input.value)input.value=message
+     else if(outgoing){
+      outgoing.dataset.delivery='failed'
+      const note=document.createElement('small')
+      note.textContent=labels[1]
+      outgoing.append(note)
+      log.append(outgoing)
+     }
+    }
+    outgoing=null
+   }
    if(status.textContent!==status.dataset.limit)status.textContent=pending?status.dataset.pending:status.dataset.offline
    clear.hidden=!pending&&!revision
   }finally{
    waiting=false
    controls()
-   if(dialog.open&&(write||reading)) (pending?read:input).focus({preventScroll:true})
+   if(dialog.open&&(write||reading)){
+    scroll.scrollTop=scroll.scrollHeight
+    if(document.activeElement!==input||input.readOnly)(pending||!ready?read:input).focus({preventScroll:true})
+   }
   }
  }
  function open(from){
