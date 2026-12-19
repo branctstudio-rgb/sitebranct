@@ -10,6 +10,12 @@
   "menu": "Izbornik",
   "lang": "Jezik",
   "home": "Naslovnica",
+  "office": {
+    "location": "Lokacija",
+    "online": "Radimo isključivo online",
+    "days": "Od ponedjeljka do petka",
+    "zone": "Vrijeme u kontinentalnom Portugalu"
+  },
   "areas": [
     "Web stranice",
     "Branct CRM",
@@ -99,6 +105,9 @@
   ],
   "top": "Povratak na vrh",
   "privacy": "Privatnost",
+  "privacyTitle": "Pravila o privatnosti i kolačićima",
+  "homeDescription": "Branct Tech izrađuje web stranice i internetske trgovine, povezuje klijente i prodaju u sustavu Branct CRM te automatizira zadatke uz pomoć umjetne inteligencije.",
+  "blogTitle": "Vodiči za web stranice, CRM i automatizaciju",
   "pref": "Postavke kolačića",
   "policy": [
     "Podatke iz obrasca upotrebljavamo za odgovor na upit ili nastavak registracije u CRM-u. Stranica pamti odabrani jezik i postavke mjerenja.",

@@ -9,7 +9,7 @@
 </div>
 <div class="cases"><?php foreach($works as $idx=>$work): ?>
 <a class="case <?=$listing?'':'reveal'?>" href="<?=linkTo($lang,$workRoutes[$idx])?>">
-<div class="frame"><?=cover($work,'pair','',!$listing)?></div>
+<div class="frame"><?=cover($work,'pair',$port[$work['image']]['altPair'],!$listing)?></div>
 <div class="caption"><<?=$tag?>><?=h($work['name'])?></<?=$tag?>><p><?=h($t['categories'][$idx])?></p>
 <span class="visit"><?=h($port['read'])?> <i class="arrow"></i></span></div>
 </a>

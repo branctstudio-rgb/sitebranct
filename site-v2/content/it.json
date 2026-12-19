@@ -10,6 +10,12 @@
   "menu": "Menu",
   "lang": "Lingua",
   "home": "Home",
+  "office": {
+    "location": "Sede",
+    "online": "Assistenza esclusivamente online",
+    "days": "Dal lunedì al venerdì",
+    "zone": "Ora del Portogallo continentale"
+  },
   "areas": [
     "Siti web",
     "Branct CRM",
@@ -99,6 +105,9 @@
   ],
   "top": "Torna in alto",
   "privacy": "Privacy",
+  "privacyTitle": "Informativa sulla privacy e sui cookie",
+  "homeDescription": "Branct Tech realizza siti web ed e-commerce, organizza contatti e vendite con Branct CRM e automatizza le attività ripetitive con l’IA.",
+  "blogTitle": "Guide su siti web, CRM e automazione",
   "pref": "Preferenze cookie",
   "policy": [
     "Usiamo i dati del modulo per rispondere alla richiesta o proseguire la registrazione nel CRM. Il sito memorizza la lingua scelta e le preferenze di misurazione.",
