@@ -11,6 +11,7 @@
   "altDesk": "Homepage on a laptop",
   "altPhone": "Homepage on a smartphone",
   "kb": {
+    "altPair": "The team photo sits beside the introduction on desktop and below it on mobile.",
     "heading": "Who will look after my accounts?",
     "history": "In Ponta Grossa, southern Brazil, Kayron and Bruna support businesses at different stages. Kayron guides owners through starting a company and planning for taxes. Bruna looks after cash flow and payroll.",
     "challenge": "Choosing an accountant means knowing who will pick up the phone when a question comes up. That gave us a starting point for KB’s website. We introduced the people before listing the services.",
@@ -21,6 +22,7 @@
     "phone": "On a phone, the introduction comes before the portrait. Visitors who already know what they need can request a free consultation right beside the logo. The form sends enquiries to KB’s CRM. If delivery goes unconfirmed, visitors can continue by email or WhatsApp."
   },
   "arbor": {
+    "altPair": "An arborist between two trees fills the homepage background on both desktop and mobile.",
     "heading": "Where does tree care begin?",
     "history": "Based in Umag on the Istrian coast, Arboristra Riki cares for trees in gardens, beside homes and along the shore. The team brings over ten years of experience to each visit, examining the crown, trunk and surrounding space before recommending any work.",
     "challenge": "A homeowner looking at a branch near the roof may know exactly what worries them without knowing which service to ask for. We built a path from photographs of similar jobs to the relevant service.",
