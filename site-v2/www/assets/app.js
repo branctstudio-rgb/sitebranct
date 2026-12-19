@@ -87,7 +87,32 @@ const originalKeys=Object.fromEntries(keys.filter(k=>qs.has(k)).map(k=>[k,qs.get
 let choice
 try{choice=localStorage.getItem('branct_measure_v2')}catch{}
 const trials=all('a[href^="https://app.branct.com/signup?"]')
+const trialDestinations=new Map(trials.map(link=>[link,link.href]))
 let source={},opener=null
+function withdrawMeasurement(){
+ choice='no'
+ source={}
+ store.forget('branct_source')
+ for(const [link,href] of trialDestinations)link.href=href
+ window.fbq?.('consent','revoke')
+ if(trials.length)window.gtag?.('consent','update',{analytics_storage:'denied'})
+}
+// A restored or background tab can still hold attributed links after withdrawal.
+function checkTrialConsent(){
+ if(choice!=='yes')return
+ try{if(localStorage.getItem('branct_measure_v2')==='yes')return}catch{}
+ withdrawMeasurement()
+}
+if(trials.length){
+ addEventListener('storage',e=>{
+  if(e.key===null||e.key==='branct_measure_v2')checkTrialConsent()
+ })
+ addEventListener('pageshow',checkTrialConsent)
+ addEventListener('focus',checkTrialConsent)
+ for(const link of trials)for(const event of ['click','auxclick','contextmenu']){
+  link.addEventListener(event,checkTrialConsent,true)
+ }
+}
 function dismiss(){
  cookieBox.hidden=true
  store.put('declinedForSession','yes')
@@ -100,9 +125,7 @@ function selectConsent(value){
  dismiss()
  if(value==='yes'){activate()}
  else{
-  source={}
-  store.forget('branct_source')
-  window.fbq?.('consent','revoke')
+  withdrawMeasurement()
   if(revoke)location.reload()
  }
 }
@@ -128,16 +151,25 @@ function measure(event,eventId=id(),placement=''){
 }
 let active=false
 function activate(){
- if(active)return
- active=true
+ if(active&&!trials.length)return
+ if(trials.length){
+  checkTrialConsent()
+  if(choice!=='yes')return
+ }
  try{const saved=JSON.parse(store.read('branct_source')||'{}');source=Object.fromEntries(keys.filter(k=>typeof saved?.[k]==='string').map(k=>[k,saved[k]]))}catch{}
  if(Object.keys(originalKeys).length){source=originalKeys;store.put('branct_source',JSON.stringify(source))}
- for(const link of trials){
-  const destination=new URL(link.href)
+ for(const [link,href] of trialDestinations){
+  const destination=new URL(href)
   destination.searchParams.set('consent','1')
   for(const [key,value] of Object.entries(source))destination.searchParams.set(key,value)
   link.href=destination.href
  }
+ if(active){
+  window.fbq?.('consent','grant')
+  window.gtag?.('consent','update',{analytics_storage:'granted'})
+  return
+ }
+ active=true
  const script=url=>{const el=document.createElement('script');el.async=true;el.src=url;document.head.appendChild(el)}
  if(!isTest&&/^\d+$/.test(info.pixel)){
   window.fbq=function(){if(fbq.callMethod)fbq.callMethod.apply(fbq,arguments);else fbq.queue.push(arguments)}

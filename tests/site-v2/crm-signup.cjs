@@ -36,5 +36,41 @@ const campaign={utm_source:'demonstration',utm_campaign:'Summer & autumn',gclid:
   await page.close()
  }
  console.log('16 mocked direct signups, 112 trial links and consent OK')
+ for(const lang of ['pt','it','hr','en']){
+  const ctx=await b.newContext({reducedMotion:'reduce'})
+  try{
+   const page=await ctx.newPage(),other=await ctx.newPage()
+   const url=base+lang+'/crm/',links=page.locator('a[href^="'+signup+'?"]')
+   const clean=signup+'?trial=true&lang='+(lang==='pt'?'pt-PT':lang)
+   const posts=[],events=[]
+   await ctx.route('**/*',r=>{
+    const req=r.request()
+    if(req.method()==='POST')posts.push(req.url())
+    if(req.url().startsWith(base))return r.continue()
+    if(req.url().startsWith(signup+'?'))return r.fulfill({contentType:'text/html',body:'Mock signup'})
+    return r.abort()
+   })
+   await page.exposeFunction('onMeasure',event=>events.push(event))
+   await page.addInitScript(()=>document.addEventListener('branct:measure',e=>window.onMeasure(e.detail.event)))
+   await page.goto(url+'?'+new URLSearchParams(campaign))
+   await page.click('[data-consent=yes]')
+   await page.fill('#contact-form textarea','Local draft')
+   assert.equal(await links.count(),7)
+   assert.equal(await page.locator('a[href*="consent=1"]').count(),7)
+   await other.goto(url)
+   await other.click('button.preferences')
+   await Promise.all([other.waitForEvent('load'),other.click('[data-consent=no]')])
+   await page.bringToFront()
+   await page.waitForFunction(()=>[...document.querySelectorAll('a[href*="/signup?"]')].every(a=>!a.href.includes('consent=')),null,{timeout:5000})
+   assert.deepEqual(await links.evaluateAll(els=>els.map(e=>e.href)),Array(7).fill(clean))
+   assert.equal(await page.locator('#contact-form textarea').inputValue(),'Local draft')
+   await page.click('.crm-access .pill')
+   await page.waitForURL(signup+'?*')
+   assert.equal(page.url(),clean)
+   assert.deepEqual(posts,[])
+   assert(!events.includes('TrialClick'))
+  }finally{await ctx.close()}
+ }
+ console.log('4 cross-tab withdrawals, 28 clean links and preserved drafts OK')
  }finally{await b.close()}
 })()
