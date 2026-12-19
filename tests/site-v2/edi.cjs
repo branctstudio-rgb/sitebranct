@@ -249,9 +249,26 @@ async function recovery(b){
  report.recovery={writes:1,reads:2,unique:1,isolation:true,staleDeleteRejected:true,offlineFallback:true}
  console.log('recovery, access, change of language, consent and fallback OK')
 }
+async function motion(b){
+ // Focus must not move the click target between pointerdown and pointerup.
+ const p=await prepare(b)
+ await p.emulateMedia({reducedMotion:'no-preference'})
+ await p.goto(host+'/pt/')
+ await open(p)
+ await p.keyboard.press('Escape')
+ await p.locator('#edi-panel').waitFor({state:'hidden'})
+ await open(p,true)
+ await p.click('[data-edi-faq]')
+ await p.waitForSelector('#edi-info[open]')
+ await p.click('.edi-contact')
+ assert(await p.evaluate(()=>document.querySelector('#contact-form').contains(document.activeElement)))
+ await p.close()
+ report.motion=true
+}
 async function main(){
  const b=await chromium.launch(process.env.ATENDIMENTO_QA_CHROMIUM?{executablePath:process.env.ATENDIMENTO_QA_CHROMIUM}:{channel:'chrome'})
  try{
+  await motion(b)
   await recovery(b)
   await journeys(b)
   await matrix(b)

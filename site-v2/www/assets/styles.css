@@ -189,6 +189,8 @@ dialog .pill{margin-top:26px}
 .js .reveal:not(.in){opacity:0;transform:translateY(42px)}
 .js .reveal{transition:opacity .85s var(--ease),transform 1s var(--ease)}
 .js .reveal:focus-within{opacity:1;transform:none;transition:none}
+/* Keep the footer target still as focus arrives during the reveal. */
+.js .contact-copy.reveal:not(.in){transform:none}
 .panels .service:nth-child(2){transition-delay:.09s}
 .panels .service:nth-child(3){transition-delay:.18s}
 
