@@ -1,7 +1,18 @@
 <?php $f=$t['form'];$web=$svc===0;$premium=$t['premium']; ?>
 <section class="offer theme-<?=$route?>">
-<?=picture($route,'',false,'(max-width:760px) 100vw,57vw')?>
 <div class="pitch">
+<div class="pitch-art" aria-hidden="true">
+<svg viewBox="0 0 640 240" fill="none" focusable="false">
+<defs><linearGradient id="arc"><stop stop-color="currentColor" stop-opacity="0"/><stop offset=".46" stop-color="currentColor"/><stop offset=".94" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+<g stroke="url(#arc)" stroke-width=".9">
+<path d="M-180 217C80 270 575 -63 795 58"/>
+<path d="M-194 233C80 294 575 -80 810 70" opacity=".42"/>
+<ellipse cx="288" cy="117" rx="291" ry="70" transform="rotate(-13 288 117)" opacity=".48"/>
+</g>
+<g fill="currentColor"><circle cx="92" cy="212" r="2.6"/><circle cx="509" cy="21" r="2.8"/></g>
+</svg>
+<img src="/assets/<?=$route?>-sm.webp" width="512" height="1024" alt="" fetchpriority="high">
+</div>
 <p class="label"><?=h($web?$premium['name']:$t['areas'][$svc])?></p>
 <h1><?=titlePair($t['s'.$svc])?></h1>
 <p><?=h($description)?></p>
@@ -48,7 +59,9 @@
 <?php endforeach ?></div></section>
 
 <section class="product block"><p class="label"><?=h($t['example'])?></p><h2><?=titlePair($t['how'])?></h2>
-<div class="features"><?php foreach($t['story'] as $i=>$example): ?><div class="reveal"><h3><?=h($t['areas'][$i])?></h3><p><?=h($example)?></p></div><?php endforeach ?></div></section>
+<div class="features"><?php foreach($t['story'] as $i=>$example): ?><div class="reveal">
+<div class="flow-art"><img src="/assets/<?=SERVICES[$i]?>-sm.webp" alt="" width="512" height="1024" loading="lazy" decoding="async"></div>
+<h3><?=h($t['areas'][$i])?></h3><p><?=h($example)?></p></div><?php endforeach ?></div></section>
 <?php endif ?>
 <section class="block faq"><h2><?=titlePair($t['faq'])?></h2><div><?php foreach(range(0,count($q)-2,2) as $j): ?><details><summary><?=h($q[$j])?></summary><p><?=h($q[$j+1])?></p></details><?php endforeach ?><a class="pill" href="#registo"><?=h($t['cta'][$svc])?> <i class="arrow up"></i></a></div></section>
 <?php if(!$web&&!$crm): $feed=array_slice(array_filter($posts,fn($p)=>$p['service']===$route),0,1,true);require __DIR__.'/feed.php';endif ?>

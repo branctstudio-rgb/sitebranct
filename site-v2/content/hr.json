@@ -79,6 +79,20 @@
   ],
   "example": "Primjer prodajnog procesa.",
   "contact": "Kontakt",
+  "enquiry": {
+    "intro": "Reci nam što imaš na umu. Naš će ti tim odgovoriti e-poštom.",
+    "edi": "Razgovaraj s Edi",
+    "soon": "Uskoro",
+    "topic": "Što te zanima?",
+    "message": "Poruka",
+    "hint": "Kako ti možemo pomoći?",
+    "send": "Pošalji poruku",
+    "error": "Slanje poruke nije uspjelo. Pokušaj ponovno.",
+    "assistant": "Edi, Branctova asistentica",
+    "offline": "Razgovor s Edi još nije dostupan. Pogledaj odgovore po uslugama ili ostavi poruku našem timu.",
+    "more": "Pogledaj uslugu",
+    "team": "Piši našem timu"
+  },
   "closing": [
     "Što ćemo",
     "stvoriti zajedno?"

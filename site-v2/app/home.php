@@ -24,8 +24,8 @@
 <div class="panels">
 <?php foreach(SERVICES as $i=>$item): ?>
 <a class="service reveal" href="<?=$home.$item?>/">
-<?=picture($item,'',true,'(max-width:680px) 92vw,30vw')?>
 <span class="stitle"><?=h($t['areas'][$i])?></span>
+<span class="service-art"><img src="/assets/<?=$item?>-sm.webp" width="512" height="1024" loading="lazy" decoding="async" alt=""></span>
 <span class="bottom"><span><?=h($t['panels'][$i])?></span><span class="round"><i class="arrow"></i></span></span></a>
 <?php endforeach ?>
 </div></section>

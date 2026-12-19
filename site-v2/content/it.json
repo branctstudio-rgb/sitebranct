@@ -79,6 +79,20 @@
   ],
   "example": "Esempio illustrativo di un processo commerciale.",
   "contact": "Contatti",
+  "enquiry": {
+    "intro": "Raccontaci il tuo progetto. Il nostro team ti risponderà via email.",
+    "edi": "Parla con Edi",
+    "soon": "In arrivo",
+    "topic": "Cosa ti interessa?",
+    "message": "Messaggio",
+    "hint": "Come possiamo aiutarti?",
+    "send": "Invia messaggio",
+    "error": "Non è stato possibile inviare il messaggio. Riprova.",
+    "assistant": "Edi, assistente di Branct",
+    "offline": "La chat con Edi non è ancora disponibile. Consulta le risposte per servizio o lascia un messaggio al team.",
+    "more": "Scopri il servizio",
+    "team": "Scrivi al team"
+  },
   "closing": [
     "Cosa creiamo",
     "insieme?"

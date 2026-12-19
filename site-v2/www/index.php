@@ -31,8 +31,13 @@ function jsonText($v){return json_encode($v,JSON_HEX_TAG|JSON_UNESCAPED_UNICODE|
 function titlePair($pair){return h($pair[0]).' <em>'.h($pair[1]).'</em>';}
 function picture($id,$alt='',$lazy=true,$sizes='100vw'){
     $s='/assets/'.h($id);
-    $w=match($id){'abertura'=>1672,'kb','arbor'=>1360,default=>1024};
-    return '<img src="'.$s.'.webp" srcset="'.$s.'-sm.webp 640w, '.$s.'.webp '.$w.'w" sizes="'.h($sizes).'" alt="'.h($alt).'" '.($lazy?'loading="lazy"':'fetchpriority="high"').' decoding="async">';
+    // The small service illustrations have a different composition from the editorial photos.
+    $responsive='';
+    if(!in_array($id,SERVICES,true)){
+        $w=match($id){'abertura'=>1672,'kb','arbor'=>1360,default=>1024};
+        $responsive=' srcset="'.$s.'-sm.webp 640w, '.$s.'.webp '.$w.'w" sizes="'.h($sizes).'"';
+    }
+    return '<img src="'.$s.'.webp"'.$responsive.' alt="'.h($alt).'" '.($lazy?'loading="lazy"':'fetchpriority="high"').' decoding="async">';
 }
 if($path==='/api/leads'){require ROOT.'/app/api.php';exit;}
 if($path==='/robots.txt'){header('Content-Type: text/plain');echo PREVIEW?"User-agent: *\nDisallow: /":"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ".SITE."/sitemap.xml\n";exit;}
