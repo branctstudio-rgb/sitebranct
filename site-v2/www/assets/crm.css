@@ -1,10 +1,27 @@
-.trial-label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#055a4e}
+.theme-crm.offer{display:block;align-content:center}
+.theme-crm .pitch{display:grid;grid-template-columns:1.12fr 1fr;gap:3vw;align-items:center}
+.theme-crm .pitch-art{grid-column:2;grid-row:1;height:min(36vw,60svh);margin:0}
+.theme-crm .pitch-art img{max-width:none}
+.crm-intro{grid-column:1;grid-row:1;min-width:0;position:relative}
+.trial-label{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--glow);margin:28px 4px 14px}
+.crm-access{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;margin-bottom:16px}
+.campaign .theme-crm .crm-access .pill{display:inline-flex;min-height:54px;padding-inline:28px}
+.crm-login{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:700}
+.crm-login:hover{color:var(--glow)}
+.crm-intro #consent.inline{margin:24px 0 0}
+@media(min-width:861px){
+ .theme-crm .pitch h1{font-size:clamp(54px,6.1vw,122px)}
+}
+@media(max-width:860px){
+ .theme-crm .pitch{display:block}
+ .theme-crm .pitch-art{height:clamp(120px,min(39vw,20svh),210px);margin-bottom:22px}
+ .theme-crm.offer{padding-bottom:10px}
+ .trial-label{margin-top:20px;font-size:14px}
+ .crm-access{gap:4px 18px;margin-bottom:6px}
+}
 .lead-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px}
 .lead-actions .visit{color:var(--glow);gap:10px}
-.trial-label span{height:8px;width:8px;border-radius:50%;background:#14866f;box-shadow:0 0 0 4px #d1efe7}
-#registo h2{line-height:1.04}
-#registo p{line-height:1.5}
-.crm-login{text-decoration:underline;text-underline-offset:3px;text-align:center;color:#075c54;font-weight:700;line-height:2}
+.trial-label span{height:8px;width:8px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 4px #83f4e722}
 .crm-journey{--forest:#096450;margin:clamp(62px,8vw,144px) var(--g)}
 .crm-pin{display:none}
 .crm-journey.is-telling{display:grid;grid-template-columns:55fr 39fr;gap:6vw;align-items:start;--window:min(49vw,72svh)}
@@ -116,8 +133,6 @@
  .module-grid{margin-top:46px}
 }
 @media(prefers-reduced-motion:no-preference){
- .theme-crm .form-wrap{animation:crm-form .8s var(--ease) both}
- @keyframes crm-form{from{transform:translateY(25px);opacity:0}}
  #cash-line,#cash-fill{transition:d .4s ease}
  #low-point{transition:cx .4s,cy .4s}
 }

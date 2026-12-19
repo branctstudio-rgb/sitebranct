@@ -89,11 +89,11 @@ try{
     await page.goto(host+'/'+lang+'/'+svc+'/')
     assert.equal(await page.evaluate(()=>document.querySelector('form').checkValidity()),false)
     await page.fill('input[name=name]','Test Example');await page.fill('input[name=email]','test@example.invalid')
-    if(svc!=='crm')await page.fill('textarea','Teste local de formulário')
+    await page.fill('textarea','Teste local de formulário')
     await page.check('[name=consent]')
     const received=page.waitForRequest('**/api/leads')
     await page.click('button[type=submit]')
-    const req=(await received).postDataJSON();assert.equal(req.service,svc);assert.equal(req.locale,lang);assert.equal(req.source.utm_source,'test');assert.equal(req.source.fbclid,'ex1')
+    const req=(await received).postDataJSON();assert.equal(req.service,svc);if(svc==='crm')assert.equal(req.intent,'contact');assert.equal(req.locale,lang);assert.equal(req.source.utm_source,'test');assert.equal(req.source.fbclid,'ex1')
     await page.waitForFunction(()=>document.querySelector('[role=status]').textContent===document.querySelector('form').dataset.test)
     const leads=await page.evaluate(()=>measured.filter(e=>e.event==='Lead'))
     assert.equal(leads.length,1);assert.equal(leads[0].event_id,req.event_id)
@@ -104,7 +104,7 @@ try{
  const missing=await fetch(host+'/missing')
  assert.equal(missing.status,404)
  await missing.arrayBuffer()
- console.log('12 forms + validation + language/consent/switch OK')
+ console.log('8 service forms + 4 CRM footer enquiries + validation + language/consent/switch OK')
  console.log('issues',fail.length,JSON.stringify(fail.slice(0,35)));if(fail.length)process.exitCode=1
 }finally{await browser.close()}}
 test().catch(err=>{console.error(err);process.exitCode=1})

@@ -110,7 +110,7 @@
   "blogTitle": "Guias de websites, CRM e automação",
   "pref": "Preferências de cookies",
   "policy": [
-    "Usamos os dados do formulário para responder ao teu pedido ou encaminhar o teu registo para o CRM. O site guarda o idioma escolhido e a tua preferência de medição.",
+    "Usamos os dados do formulário para responder ao teu pedido. O registo no Branct CRM é feito diretamente na aplicação. O site guarda o idioma escolhido e a tua preferência de medição.",
     "Se aceitares, podemos medir visitas e pedidos com identificadores da campanha. Podes mudar a tua escolha em qualquer altura. Para consultar ou remover os teus dados, escreve para"
   ],
   "consent": [
@@ -161,7 +161,7 @@
   ],
   "hint": [
     "Deixa o teu contacto. Falamos por email sobre o projeto, o prazo e o investimento.",
-    "No próximo passo, indica o telemóvel e define a palavra-passe na aplicação.",
+    "Cria a tua conta diretamente na aplicação.",
     "Escolhe uma tarefa. Respondemos por email com uma ideia de como a automatizar na tua empresa."
   ],
   "seo": [
@@ -224,7 +224,7 @@
   ],
   "q1": [
     "Preciso de cartão para experimentar?",
-    "Não. O teste gratuito dura sete dias. Começa nesta página e conclui a criação da conta na aplicação, onde indicas o telemóvel e defines a palavra-passe.",
+    "Não. Cria a tua conta diretamente na aplicação e experimenta o Branct CRM durante sete dias, sem cartão.",
     "Já tenho clientes numa folha de cálculo. Posso importá-los?",
     "Sim. Na área de Clientes, usa a opção de importação para trazer os contactos e rever os dados antes de os guardar.",
     "O Financeiro permite gerir pagamentos em partes?",

@@ -86,6 +86,7 @@ const keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','u
 const originalKeys=Object.fromEntries(keys.filter(k=>qs.has(k)).map(k=>[k,qs.get(k).slice(0,200)]))
 let choice
 try{choice=localStorage.getItem('branct_measure_v2')}catch{}
+const trials=all('a[href^="https://app.branct.com/signup?"]')
 let source={},opener=null
 function dismiss(){
  cookieBox.hidden=true
@@ -121,9 +122,9 @@ function measure(event,eventId=id(),placement=''){
  const data={event,event_id:eventId,page:info.page,locale:info.lang,source,placement}
  document.dispatchEvent(new CustomEvent('branct:measure',{detail:data}))
  if(isTest)return
- const type=['ProposalClick','EnquiryStart','TrialClick','TrialFormStart','SimulationUsed'].includes(event)?'trackCustom':'track'
+ const type=['ProposalClick','EnquiryStart','TrialClick','SimulationUsed'].includes(event)?'trackCustom':'track'
  window.fbq?.(type,event,{content_name:info.page,placement},{eventID:eventId})
- window.gtag?.('event',({PageView:'page_view',Lead:'generate_lead',ViewContent:'view_item',ProposalClick:'proposal_click',EnquiryStart:'enquiry_start',TrialClick:'trial_click',TrialFormStart:'trial_form_start',SimulationUsed:'simulation_used'})[event],{event_id:eventId,service:info.page,placement})
+ window.gtag?.('event',({PageView:'page_view',Lead:'generate_lead',ViewContent:'view_item',ProposalClick:'proposal_click',EnquiryStart:'enquiry_start',TrialClick:'trial_click',SimulationUsed:'simulation_used'})[event],{event_id:eventId,service:info.page,placement})
 }
 let active=false
 function activate(){
@@ -131,6 +132,12 @@ function activate(){
  active=true
  try{const saved=JSON.parse(store.read('branct_source')||'{}');source=Object.fromEntries(keys.filter(k=>typeof saved?.[k]==='string').map(k=>[k,saved[k]]))}catch{}
  if(Object.keys(originalKeys).length){source=originalKeys;store.put('branct_source',JSON.stringify(source))}
+ for(const link of trials){
+  const destination=new URL(link.href)
+  destination.searchParams.set('consent','1')
+  for(const [key,value] of Object.entries(source))destination.searchParams.set(key,value)
+  link.href=destination.href
+ }
  const script=url=>{const el=document.createElement('script');el.async=true;el.src=url;document.head.appendChild(el)}
  if(!isTest&&/^\d+$/.test(info.pixel)){
   window.fbq=function(){if(fbq.callMethod)fbq.callMethod.apply(fbq,arguments);else fbq.queue.push(arguments)}
@@ -145,7 +152,7 @@ function activate(){
   script('https://www.googletagmanager.com/gtag/js?id='+info.ga)
  }
  measure('PageView')
- const form=$('#registo')
+ const form=$('#registo')||$('.crm-access')
  if(form&&'IntersectionObserver' in window){
   const io=new IntersectionObserver(([e])=>{if(e.isIntersecting&&e.intersectionRatio>=.5){measure('ViewContent');io.disconnect()}},{threshold:.5})
   io.observe(form)
@@ -153,7 +160,7 @@ function activate(){
 }
 if(choice==='yes')activate()
 else if(choice!=='no'&&!store.read('declinedForSession')){
- const slot=$('.form-wrap')||$('.bridge-copy')||$('.entry')||$('.blog-title')||$('main')
+ const slot=$('.crm-intro')||$('.form-wrap')||$('.bridge-copy')||$('.entry')||$('.blog-title')||$('main')
  slot.append(cookieBox)
  cookieBox.classList.add('inline');cookieBox.hidden=false
 }
@@ -278,24 +285,20 @@ function updateLanguageLinks(){
 }
 updateLanguageLinks()
 window.addEventListener('hashchange',updateLanguageLinks)
+if(info.page==='crm'){
+ let simulated=false
+ $('.cash-controls').addEventListener('change',()=>{
+  if(!simulated&&choice==='yes'){simulated=true;measure('SimulationUsed')}
+ })
+ for(const link of trials)link.addEventListener('click',()=>{
+  const section=link.closest('header,footer,.pitch,.crm-journey,.crm-fin,.module-guide,.faq')
+  measure('TrialClick',id(),section?.id||section?.classList[0]||'header')
+ })
+}
 for(const form of all('#registo,#contact-form')){
  const contact=form.id==='contact-form'
  let eventId=null
  if(!contact&&info.page==='automacao')bindAutomation(form)
- if(!contact&&info.page==='crm'){
-   let started=false,simulated=false
-   form.addEventListener('input',()=>{
-     if(!started&&choice==='yes'){started=true;measure('TrialFormStart')}
-   })
-   $('.cash-controls').addEventListener('change',()=>{
-     if(!simulated&&choice==='yes'){simulated=true;measure('SimulationUsed')}
-   })
-   for(const link of all('a[href="#registo"]'))link.addEventListener('click',()=>{
-     const section=link.closest('header,footer,.pitch,.crm-journey,.crm-fin,.module-guide,.faq')
-     measure('TrialClick',id(),section?.id||section?.classList[0]||'header')
-     form.focus({preventScroll:true})
-   })
- }
  if(!contact&&info.page==='websites'){
    let started=false
    form.addEventListener('input',()=>{
@@ -324,16 +327,6 @@ for(const form of all('#registo,#contact-form')){
    const answer=await res.json()
    if(!res.ok||!answer.success)throw Error()
    if(!answer.duplicate)measure('Lead',eventId,contact?'footer':'')
-   if(!contact&&!isTest&&info.page==='crm'){
-    const url=new URL('https://app.branct.com/signup')
-    url.search=new URLSearchParams({trial:'true',lang:info.lang==='pt'?'pt-PT':info.lang,name:body.name.trim(),email:body.email.trim(),company:body.company.trim()||body.name.trim(),...source})
-    if(choice==='yes'){
-      url.searchParams.set('consent','1')
-      store.put('branct_lead_eventid',eventId)
-    }
-    location.assign(url.href)
-    return
-   }
    status.textContent=isTest?form.dataset.test:form.dataset.ok
    form.reset();eventId=null
   }catch{status.classList.add('error');status.textContent=form.dataset.error

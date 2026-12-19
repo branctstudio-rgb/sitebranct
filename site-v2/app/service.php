@@ -13,11 +13,19 @@
 </svg>
 <img src="/assets/<?=$route?>-sm.webp" width="512" height="1024" alt="" fetchpriority="high">
 </div>
+<?php if($crm): ?><div class="crm-intro"><?php endif ?>
 <p class="label"><?=h($web?$premium['name']:($a['name']??$t['areas'][$svc]))?></p>
 <h1><?=titlePair($t['s'.$svc])?></h1>
 <p><?=h($description)?></p>
+<?php if($crm): ?>
+<div class="trial-label"><span aria-hidden="true"></span><?=h($crm['trial'])?></div>
+<div class="crm-access">
+<a class="pill" href="<?=h($primaryHref)?>"><?=h($t['cta'][1])?> <i class="arrow"></i></a>
+<a class="crm-login" href="https://app.branct.com/"><?=h($crm['login'])?></a>
+</div>
+<?php endif ?>
 <div class="lead-actions">
-<a class="pill" href="#registo"><?=h($t['cta'][$svc])?> <i class="arrow down"></i></a>
+<?php if(!$crm): ?><a class="pill" href="#registo"><?=h($t['cta'][$svc])?> <i class="arrow down"></i></a><?php endif ?>
 <?php if($web): ?><a class="visit" href="#projetos-web"><?=h($premium['see'])?> <i class="arrow down"></i></a><a class="visit" href="#incluido"><?=h($premium['delivery']['anchor'])?> <i class="arrow down"></i></a>
 <?php elseif($crm): ?><a class="visit" href="#demonstracao"><?=h($crm['see'])?> <i class="arrow down"></i></a>
 <a class="visit" href="#funcionalidades"><?=h($crm['features'])?> <i class="arrow down"></i></a>
@@ -26,9 +34,10 @@
 <a class="visit" href="#exemplos"><?=h($a['examples'])?> <i class="arrow down"></i></a>
 <?php endif ?>
 </div>
+<?php if($crm): ?></div><?php endif ?>
 </div>
+<?php if(!$crm): ?>
 <div class="form-wrap"><form id="registo" tabindex="-1" aria-labelledby="form-title" method="post" action="/api/leads" data-error="<?=h($f[8])?>" data-ok="<?=h($f[7])?>" data-pending="<?=h($f[6])?>" data-test="<?=h($f[10])?>">
-<?php if($crm): ?><div class="trial-label"><span aria-hidden="true"></span><?=h($crm['trial'])?></div><?php endif ?>
 <h2 id="form-title"><?=h($t['formTitle'][$svc])?></h2>
 <p><?=h($t['hint'][$svc])?></p>
 <input type="hidden" name="service" value="<?=$route?>">
@@ -48,9 +57,9 @@
 </select></label>
 <div class="lead-fields">
 <?php endif ?>
-<?php foreach((($web||$a)?['name','email']:['name','email','company']) as $i=>$field): ?>
+<?php foreach(['name','email'] as $i=>$field): ?>
 <label><?=h($f[$i])?>
-<input name="<?=$field?>" type="<?=$field==='email'?'email':'text'?>" autocomplete="<?=$i===2?'organization':$field?>" maxlength="<?=$i===1?254:100?>" <?=$i!==2?'required':''?> <?=$i===0?'minlength="2"':''?>></label>
+<input name="<?=$field?>" type="<?=$field==='email'?'email':'text'?>" autocomplete="<?=$field?>" maxlength="<?=$i===1?254:100?>" required <?=$i===0?'minlength="2"':''?>></label>
 <?php endforeach ?>
 <?php if($web): ?></div><label><?=h($premium['note'])?><textarea name="message" maxlength="1800" rows="2"></textarea></label>
 <?php elseif($a): ?></div><label><span data-task-label data-optional="<?=h($a['note'])?>"><?=h($a['taskLabel'])?></span><textarea name="message" rows="2" required minlength="5" maxlength="1800" placeholder="<?=h($a['placeholder'])?>"></textarea></label><?php endif ?>
@@ -59,10 +68,10 @@
 <a href="<?=$home?>privacy/" target="_blank" rel="noopener"><?=h($t['privacy'])?></a>
 </div>
 <button class="pill" type="submit"><?=h($t['cta'][$svc])?> <i class="arrow"></i></button>
-<?php if($crm): ?><a class="crm-login" href="https://app.branct.com/"><?=h($crm['login'])?></a><?php endif ?>
 <?php if(PREVIEW): ?><small><?=h($f[9])?></small><?php endif ?>
 <p role="status" aria-live="polite"></p>
 </form></div>
+<?php endif ?>
 </section>
 <?php if($web): require __DIR__.'/websites.php';elseif($crm): require __DIR__.'/crm.php';else: ?>
 <?php $times=['23:47','23:49','23:52']; $ticket=$a['ticket']; ?>
@@ -156,5 +165,5 @@
 <?php endforeach ?></div></section>
 
 <?php endif ?>
-<section class="block faq"><h2><?=titlePair($t['faq'])?></h2><div><?php foreach(range(0,count($q)-2,2) as $j): ?><details><summary><?=h($q[$j])?></summary><p><?=h($q[$j+1])?></p></details><?php endforeach ?><a class="pill" href="#registo"><?=h($t['cta'][$svc])?> <i class="arrow up"></i></a></div></section>
+<section class="block faq"><h2><?=titlePair($t['faq'])?></h2><div><?php foreach(range(0,count($q)-2,2) as $j): ?><details><summary><?=h($q[$j])?></summary><p><?=h($q[$j+1])?></p></details><?php endforeach ?><a class="pill" href="<?=h($primaryHref)?>"><?=h($t['cta'][$svc])?> <i class="arrow<?=$crm?'':' up'?>"></i></a></div></section>
 <?php if(!$web&&!$crm): $feed=array_slice(array_filter($posts,fn($p)=>$p['service']===$route),0,1,true);require __DIR__.'/feed.php';endif ?>
