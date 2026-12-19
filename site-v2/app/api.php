@@ -11,6 +11,7 @@ if(($_SERVER['HTTP_SEC_FETCH_SITE']??'same-origin')!=='same-origin')reply(403);
 $input=file_get_contents('php://input',false,null,0,16385);
 if(strlen($input)>16384)reply(413);
 $raw=json_decode($input,true,12);
+if($path==='/api/edi')ediChat(is_array($raw)?$raw:[]);
 if(!is_array($raw)||($raw['consent']??null)!==true||!empty($raw['website_url']))reply(422);
 function field(array $input,string $name,int $limit,int $min=0):string{
     $value=$input[$name]??'';
@@ -49,9 +50,9 @@ if(($raw['tracking']??false)===true&&is_array($raw['source']??null)){
 $payload=$attr+['nome'=>$name,'email'=>$email,'empresa'=>$company,'interesse'=>$service,
  'source'=>'branct-'.$service,'mensagem'=>$message,'event_id'=>$event,'locale'=>TAGS[$lang],
  'consent'=>true,'marketing_consent'=>($raw['tracking']??false)===true];
-if(PREVIEW)reply(200);
+if(PREVIEW&&(!defined('BRANCT_EDI_PREVIEW')||!$contact))reply(200);
 if($service==='crm'&&!$contact)reply(200);
-$token=getenv('BRANCT_SITE_LEAD_TOKEN');
+$token=PREVIEW?false:getenv('BRANCT_SITE_LEAD_TOKEN');
 $folder=defined('BRANCT_VAR')?BRANCT_VAR:ROOT.'/var';
 if(!is_dir($folder)||!is_writable($folder))reply(503);
 if(!$token){
@@ -84,6 +85,13 @@ function saveAttempts($fp,$records){
     if(!ftruncate($fp,0)||fwrite($fp,$encoded)!==strlen($encoded)||!fflush($fp))reply(503);
 }
 saveAttempts($fp,$records);
+if(PREVIEW){
+    // The preview exercises the existing payload and lock. No external delivery.
+    $records[$key]['contact']=ediMockContact($payload);
+    $records[$key]['ok']=true;
+    saveAttempts($fp,$records);
+    reply(200);
+}
 if(!$token){
     $subject='BRANCT | '.$service.' | '.TAGS[$lang];
     $text=implode("\n",[$name,$email,$company,$message,'',$event,jsonText($attr)]);
@@ -105,3 +113,96 @@ if(!is_string($result)||$code<200||$code>=300||(json_decode($result,true)['succe
 $records[$key]['ok']=true;
 saveAttempts($fp,$records);
 reply(200);
+
+// Public deployment is off. Only the isolated preview router provides a Chat IA transport.
+function ediResult(int $code,array $value):never{
+    http_response_code($code);
+    echo jsonText($value);
+    exit;
+}
+function ediChat(array $body):never{
+    $reject=static fn(int $code)=>ediResult($code,['ok'=>false,'accepted'=>false]);
+    if(!PREVIEW||!defined('BRANCT_EDI_PREVIEW')||!function_exists('ediExchange')||
+       ($_SERVER['HTTP_ORIGIN']??'')!==BRANCT_EDI_PREVIEW||($_SERVER['HTTP_X_BRANCT_CHAT']??'')!=='1')$reject(403);
+    $op=$body['acao_widget']??'';
+    $lang=$body['lang']??'';
+    $page=$body['page']??'';
+    $id=$body['message_id']??'';
+    $uuid='/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/D';
+    if(array_diff(array_keys($body),['acao_widget','lang','page','message_id','consent','message','revision'])||
+       !in_array($op,['abrir','autorizar','apagar','mensagem','ler_resposta_ia'],true)||
+       !is_string($lang)||!isset(LANGS[$lang])||!is_string($page)||
+       !preg_match('~^(?:home|websites|crm|automacao|privacy|(?:portfolio|blog)(?:/[\w-]{1,140})?)$~D',$page))$reject(422);
+    if(in_array($op,['mensagem','ler_resposta_ia'],true)&&(!is_string($id)||!preg_match($uuid,$id)))$reject(422);
+    $text=$body['message']??'';
+    if($op==='mensagem'&&(($body['consent']??null)!==true||!is_string($text)||trim($text)===''||
+       preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/',$text)||preg_match_all('/./us',$text)>600))$reject(422);
+    $empty=['ok'=>true,'history'=>[],'revision'=>'','ttl'=>0];
+    session_name('branct_edi_preview_'.$_SERVER['SERVER_PORT']);
+    if($op==='autorizar'&&($body['consent']??null)!==true)$reject(422);
+    if(!isset($_COOKIE[session_name()])&&$op!=='autorizar'){
+        if($op==='mensagem')$reject(409);
+        ediResult(200,$empty);
+    }
+    if(!session_start(['use_only_cookies'=>1,'use_strict_mode'=>1,'cookie_httponly'=>1,
+        'cookie_samesite'=>'Strict','cookie_path'=>'/api/edi','gc_maxlifetime'=>1800]))$reject(503);
+    $now=time();
+    if($op==='apagar'&&$_SESSION&&($body['revision']??null)!==$_SESSION['revision'])$reject(409);
+    if($op==='apagar'||($_SESSION&&($_SESSION['expires']??0)<=$now)){
+        $_SESSION=[];
+        session_destroy();
+        setcookie(session_name(),'', ['expires'=>1,'path'=>'/api/edi','httponly'=>true,'samesite'=>'Strict']);
+        if($op==='mensagem')$reject(409);
+        ediResult(200,$empty);
+    }
+    if(!$_SESSION){
+        if($op==='mensagem')$reject(409);
+        if($op!=='autorizar')ediResult(200,$empty);
+        if(($body['revision']??null)!=='')$reject(409);
+        session_regenerate_id(true);
+        $_SESSION=['expires'=>$now+1800,'turns'=>[],'revision'=>bin2hex(random_bytes(16)),'attempts'=>[],
+                   'grant'=>ediGrant(),'context'=>[]];
+    }
+    $session=&$_SESSION;
+    $session['attempts']=array_values(array_filter($session['attempts'],fn($t)=>$t>$now-60));
+    if(count($session['attempts'])>=40){header('Retry-After: 60');$reject(429);}
+    $session['attempts'][]=$now;
+    $result=[];
+    $prior=is_string($id)?($session['turns'][$id]??null):null;
+    if($op==='mensagem'||$op==='ler_resposta_ia'){
+        $write=$op==='mensagem';
+        if($prior&&$write&&$prior['message']!==$text)$reject(409);
+        if(!$prior){
+            $pending=$session['pending']??null;
+            if($write){
+                if($pending||$session['revision']!==($body['revision']??null))$reject(409);
+                if(count($session['turns'])>=60)$reject(429);
+                $pending=$session['pending']=['message_id'=>$id,'message'=>$text];
+            }
+            if(!$pending||$pending['message_id']!==$id)ediResult(200,['ok'=>false,'estado'=>'pendente']);
+            $before=$session['context'];
+            // Browser input never selects an upstream, a tenant, a grant or a commercial action.
+            $request=$session['grant']+['acao_widget'=>$op,'message_id'=>$id];
+            if($write)$request['message']=$text;
+            $ack=ediExchange($request,$lang,$page,$session['context']);
+            if(($write?($ack['ok']??false)!==true:($ack['estado']??'')!=='recebida')||
+               ($ack['message_id']??null)!==$id||!is_string($ack['receipt']??null)||!preg_match($uuid,$ack['receipt'])||
+               !is_string($ack['reply']??null)||!trim($ack['reply'])||preg_match_all('/./us',$ack['reply'])>1600)
+               ediResult(503,['ok'=>false,'estado'=>'pendente']);
+            $prior=$session['turns'][$id]=$pending+['receipt'=>$ack['receipt'],'reply'=>$ack['reply'],
+                'lang'=>$session['context']['lang']??$lang,
+                'new_interest'=>($before['service']??'')!==($session['context']['service']??''),
+                'qualified_now'=>empty($before['qualified'])&&!empty($session['context']['qualified'])];
+            $session['revision']=$ack['receipt'];
+            $session['expires']=$now+1800;
+            unset($session['pending']);
+        }
+        $result=['message_id'=>$id,'estado'=>'recebida','receipt'=>$prior['receipt'],
+                 'new_interest'=>$prior['new_interest'],'qualified_now'=>$prior['qualified_now']];
+    }
+    $context=$session['context'];
+    ediResult(200,$result+['ok'=>true,'history'=>array_values($session['turns']),
+        'revision'=>$session['revision'],'service'=>$context['service']??'',
+        'pending'=>$session['pending']['message_id']??null,
+        'summary'=>$context['summary']??'','ttl'=>max(0,$session['expires']-$now)]);
+}

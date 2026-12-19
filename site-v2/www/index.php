@@ -39,7 +39,7 @@ function picture($id,$alt='',$lazy=true,$sizes='100vw'){
     }
     return '<img src="'.$s.'.webp"'.$responsive.' alt="'.h($alt).'" '.($lazy?'loading="lazy"':'fetchpriority="high"').' decoding="async">';
 }
-if($path==='/api/leads'){require ROOT.'/app/api.php';exit;}
+if($path==='/api/leads'||($path==='/api/edi'&&PREVIEW&&defined('BRANCT_EDI_PREVIEW'))){require ROOT.'/app/api.php';exit;}
 if($path==='/robots.txt'){header('Content-Type: text/plain');echo PREVIEW?"User-agent: *\nDisallow: /":"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ".SITE."/sitemap.xml\n";exit;}
 $posts=[];
 foreach(glob(ROOT.'/content/posts/*.json') as $file){

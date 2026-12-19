@@ -324,5 +324,31 @@
       "method": "LCP in laboratorio · Lighthouse mobile · 13/12/2026. Test iniziale e mediana di tre test dopo l’ottimizzazione.",
       "weekly": "Scopri il monitoraggio settimanale"
     }
+  },
+  "edi": {
+    "role": "Assistente commerciale",
+    "demo": "Simulazione · usa dati fittizi",
+    "privacy": "Acconsento a conservare la chat in questa sessione per 30 minuti di inattività. Non inserire dati sensibili.",
+    "input": "Scrivi il tuo messaggio",
+    "send": "Invia",
+    "busy": "Edi sta scrivendo…",
+    "check": "Verifica risposta",
+    "clear": "Elimina chat",
+    "confirm": "Eliminare la cronologia di questa sessione?",
+    "offline": "Edi non è disponibile. Consulta le domande frequenti o il modulo di contatto.",
+    "pending": "Risposta da verificare. La verifica non ripete l’invio.",
+    "limit": "Attendi un momento prima di continuare.",
+    "handoff": "Rivedi richiesta di contatto",
+    "summary": "Copiare solo il riepilogo nel modulo? Puoi modificarlo prima di inviarlo.",
+    "faq": "Domande frequenti",
+    "welcome": {
+      "home": "Ciao, sono Edi. Cosa vorresti migliorare nella tua azienda?",
+      "websites": "Vuoi creare un sito o migliorare quello che hai? Cosa vuoi che facciano i visitatori?",
+      "crm": "Come gestisci oggi clienti, vendite e finanze?",
+      "automacao": "Quale attività ripetitiva richiede più tempo al tuo team?",
+      "portfolio": "Ti ha colpito un progetto? Esploriamo un’idea per la tua azienda.",
+      "blog": "Quale idea vorresti mettere in pratica?",
+      "privacy": "Hai domande sulla chat? Non inserire dati sensibili."
+    }
   }
 }
