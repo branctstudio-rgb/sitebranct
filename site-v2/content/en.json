@@ -10,6 +10,12 @@
   "menu": "Menu",
   "lang": "Language",
   "home": "Home",
+  "office": {
+    "location": "Location",
+    "online": "Online enquiries only",
+    "days": "Monday to Friday",
+    "zone": "Mainland Portugal time"
+  },
   "areas": [
     "Websites",
     "Branct CRM",
@@ -99,6 +105,9 @@
   ],
   "top": "Back to top",
   "privacy": "Privacy",
+  "privacyTitle": "Privacy and cookie policy",
+  "homeDescription": "Branct Tech builds websites and online stores, helps teams manage customers and sales with Branct CRM and automates repetitive tasks with AI.",
+  "blogTitle": "Guides to websites, CRM and automation",
   "pref": "Cookie preferences",
   "policy": [
     "We use form details to answer your enquiry or continue your CRM registration. The site remembers your chosen language and measurement preferences.",
