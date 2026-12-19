@@ -28,7 +28,7 @@
 <?php endif ?>
 <link rel="stylesheet" href="/assets/styles.css?v=9">
 <link rel="stylesheet" href="/assets/portfolio.css?v=4">
-<script src="/assets/app.js?v=7" defer></script>
+<script src="/assets/app.js?v=8" defer></script>
 <?php if($svc===0): ?><link rel="stylesheet" href="/assets/websites.css?v=3"><?php endif ?>
 <?php if($project||$svc===0): ?><script src="/assets/story.js?v=3" defer></script><?php endif ?>
 <?php if($crm): ?><link rel="stylesheet" href="/assets/crm.css?v=3"><script src="/assets/crm.js?v=1" defer></script><?php endif ?>
@@ -52,7 +52,7 @@
 <?php foreach([1=>'portfolio/',2=>'#processo',3=>'blog/'] as $i=>$section): ?>
 <a href="<?=$home.$section?>" <?=$section==='portfolio/'&&$route==='portfolio'?'aria-current="page"':''?>><?=h($t['nav'][$i])?></a>
 <?php endforeach ?>
-<a class="pill" href="<?=$svc!==false?'#registo':'#contacto'?>"><?=h($svc===0||$crm?$t['cta'][$svc]:$t['nav'][4])?> <i class="arrow"></i></a>
+<a class="pill" href="<?=$svc!==false?'#registo':'#contacto'?>"><?=h($svc!==false?$t['cta'][$svc]:$t['nav'][4])?> <i class="arrow"></i></a>
 </nav>
 <details class="lang"><summary aria-label="<?=strtoupper($lang).' · '.h($t['lang']).' · '.LANGS[$lang]?>"><?=strtoupper($lang)?></summary>
 <div><?php foreach(LANGS as $code=>$name): ?>
@@ -75,13 +75,13 @@ else require __DIR__.'/reader.php';
 <div class="footbg"></div>
 <div class="contact-grid">
 <div class="contact-copy reveal"><p class="label"><?=h($t['contact'])?></p>
-<h2 id="contact-title"><?=titlePair($crm['closing']??($svc===0?$t['premium']['closing']:$t['closing']))?></h2>
+<h2 id="contact-title"><?=titlePair($crm['closing']??($svc===0?$t['premium']['closing']:($svc===2?$t['automation']['closing']:$t['closing'])))?></h2>
 <p><?=h($contact['intro'])?></p>
 <div class="contact-actions">
 <button type="button" class="pill edi-open" aria-haspopup="dialog">
 <span class="edi-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="25" height="25" fill="currentColor"><path d="M14 4Q15.5 15 26 16Q15.5 17 14 29Q12.5 17 2 16Q12.5 15 14 4ZM25 1Q25.6 6 31 7Q25.6 8 25 13Q24.3 8 19 7Q24.3 6 25 1Z"/></svg></span>
 <span><?=h($contact['edi'])?><span class="edi-note"><?=h($contact['soon'])?></span></span><i class="arrow" aria-hidden="true"></i></button>
-<?php if($svc===0||$crm): ?><a class="visit" href="#registo"><?=h($t['cta'][$svc])?> <i class="arrow up"></i></a><?php endif ?>
+<?php if($svc!==false): ?><a class="visit" href="#registo"><?=h($t['cta'][$svc])?> <i class="arrow up"></i></a><?php endif ?>
 </div></div>
 <form id="contact-form" method="post" action="/api/leads" aria-labelledby="contact-title" data-error="<?=h($contact['error'])?>" data-ok="<?=h($fields[7])?>" data-pending="<?=h($fields[6])?>" data-test="<?=h($fields[10])?>">
 <input type="hidden" name="intent" value="contact">

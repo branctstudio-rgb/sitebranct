@@ -29,7 +29,8 @@ $lang=field($raw,'locale',2);
 $name=field($raw,'name',100,2);
 $email=field($raw,'email',254,3);
 $company=field($raw,'company',100);
-$message=field($raw,'message',1800,($contact||$service==='automacao')?5:0);
+$task=$service==='automacao'&&!$contact?field($raw,'process',2):'';
+$message=field($raw,'message',1800,($contact||($service==='automacao'&&$task===''))?5:0);
 if($service==='websites'){
     $type=field($raw,'project_type',20);
     $types=['site'=>'Website','shop'=>'Loja online','landing'=>'Landing page',''=>'Websites Premium'];
@@ -39,6 +40,11 @@ if($service==='websites'){
 if(!preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/D',$event)
    ||!isset(LANGS[$lang])||!in_array($service,SERVICES,true)||!filter_var($email,FILTER_VALIDATE_EMAIL)
    ||preg_match('/[\r\n]/',$name.$company.$email))reply(422);
+if($task!==''){
+    $flows=data($lang)['automation']['flows'];
+    if(!preg_match('/^[0-9]+$/D',$task)||!isset($flows[$task]))reply(422);
+    $message=$flows[$task][0].($message!==''?"\n".$message:'');
+}
 $attr=[];
 if(($raw['tracking']??false)===true&&is_array($raw['source']??null)){
     foreach(['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','gclid','fbclid','ref'] as $key){

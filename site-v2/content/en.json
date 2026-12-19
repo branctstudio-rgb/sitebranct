@@ -152,22 +152,22 @@
   "formTitle": [
     "Request a proposal",
     "Create your account",
-    "Describe a task"
+    "Request an assessment"
   ],
   "cta": [
     "Request a proposal",
     "Try for free",
-    "Request a review"
+    "Request an assessment"
   ],
   "hint": [
     "Leave your details. We’ll email you to discuss your project, timeline and budget.",
     "In the next step, enter your mobile number and set your password in the app.",
-    "Tell us what you repeat and which tools you use."
+    "Choose a task. We’ll email you a suggestion for automating it in your business."
   ],
   "seo": [
     "Premium website design and online stores",
     "Branct CRM for customer, sales and cash flow management",
-    "Process automation and integrations"
+    "Custom automation and 24/7 AI sales assistants"
   ],
   "s0": [
     "From first click",
@@ -178,13 +178,13 @@
     "to cash flow."
   ],
   "s2": [
-    "Less time on",
-    "repetitive work."
+    "AI that sells",
+    "for you, 24/7."
   ],
   "desc": [
     "We build custom websites, online shops and campaign pages. After launch, we review and improve your site every week to help turn more visits into enquiries.",
     "See who needs a reply, which deals are still open and how much you’re owed. Manage customers, sales and finances with your team in Branct CRM.",
-    "We connect the tools you use to log enquiries, notify the team and schedule tasks according to your rules."
+    "Your AI assistant answers questions on your website and WhatsApp, recommends products and guides customers through checkout. We tailor automation to your business, from sales to invoicing."
   ],
   "b0": [
     "Strategy",
@@ -203,12 +203,12 @@
     "Record the next action and the date to contact the customer."
   ],
   "b2": [
-    "Analysis",
-    "We identify where time is lost and which data is needed.",
-    "Integration",
-    "We check access and compatibility before connecting tools.",
-    "Control",
-    "We test exceptions and agree when a person should step in."
+    "Map the task",
+    "Walk us through a real request from start to finish. We identify repetitive steps, the tools involved and the decisions you want to keep.",
+    "Test the exceptions",
+    "We simulate duplicate orders, missing payments and scheduling changes. You review the results before anything goes live.",
+    "Launch in stages",
+    "We roll out the workflow in stages, set up alerts and show your team how to check the history and step in."
   ],
   "q0": [
     "What does a website cost?",
@@ -235,11 +235,136 @@
     "Add instructions and information about your business, then test a conversation before publishing. Activation depends on your plan and connected channels."
   ],
   "q2": [
-    "What should I automate first?",
-    "Start with a frequent task with clear rules, such as a reminder after sending a quote.",
-    "Do I need AI?",
-    "No. Many processes need only a rule. We assess AI when there is text to interpret or requests to classify."
+    "Can the assistant sell when my business is closed?",
+    "Yes. It can respond 24/7, answer questions and guide a purchase. When connected to your shop and payment system, it can send a payment link and track confirmation. Together we set the rules for involving your team.",
+    "Can I keep my CRM and invoicing software?",
+    "We start by checking how each tool reads and writes data. The proposal outlines possible integrations, required access and any limitations.",
+    "How do you prevent duplicate invoices?",
+    "We can link each request to an order ID and check for an existing document before requesting an invoice. We also test returns, incomplete data and connection failures.",
+    "Does every automation need AI?",
+    "No. A simple rule often handles creating a task or sending an invoice. AI helps interpret requests, answer questions and recommend options.",
+    "How much does custom automation cost?",
+    "It depends on your tools, volume and business rules. We review a specific task and separate implementation costs from any recurring fees."
   ],
+  "automation": {
+    "name": "Custom automation",
+    "see": "See a sale",
+    "examples": "Explore automations",
+    "interest": "Area of interest",
+    "other": "Something else or not sure yet",
+    "note": "How does it work today? (optional)",
+    "placeholder": "E.g. I copy every order into our billing software.",
+    "demo": "Simulated sale",
+    "shop": "Flora · AI assistant",
+    "story": [
+      [
+        "The shop closes.",
+        "A chat begins.",
+        "The florist has closed for the night. A customer needs flowers tomorrow. The assistant checks delivery areas and time slots before responding.",
+        "Can you still deliver flowers in Braga tomorrow morning?",
+        "Yes, between 9 and 11. What budget did you have in mind?"
+      ],
+      [
+        "A bouquet.",
+        "Under €50.",
+        "Using live prices and stock, the assistant finds a bouquet within budget. It confirms the total and sends a payment link.",
+        "Up to €50 including delivery. It’s for a birthday.",
+        "The Aurora bouquet is €48 delivered. Would you like a payment link?",
+        "Yes, please!"
+      ],
+      [
+        "Order paid.",
+        "Team in the loop.",
+        "Once the shop confirms payment, the automation records the sale in the CRM, requests an invoice and schedules the delivery. In the morning, the team can get straight to arranging the flowers."
+      ]
+    ],
+    "ticket": [
+      "Payment confirmed",
+      "Aurora bouquet",
+      "Delivery in Braga",
+      "Total paid",
+      "Invoice requested",
+      "Tomorrow · 9–11 am"
+    ],
+    "storyCta": "I want an assistant",
+    "catalogLabel": "Automation by task",
+    "catalogTitle": [
+      "What do you do",
+      "over and over?"
+    ],
+    "intro": "Choose a task to see how we could connect the tools you already use. You decide the rules, including when a person needs to approve a step.",
+    "pick": "Automate this task",
+    "steps": [
+      "When",
+      "What happens",
+      "When you step in"
+    ],
+    "flows": [
+      [
+        "Customer service and sales",
+        "A message arrives on your website or WhatsApp.",
+        "The assistant checks the catalogue, asks questions and guides the customer to checkout or your sales team.",
+        "If someone asks for a discount outside your rules, you get the conversation and make the call."
+      ],
+      [
+        "Invoices and credit notes",
+        "An order is paid or a return approved.",
+        "We connect your store to your billing software to issue and send invoices or prepare credit notes. For Brazil, we can integrate local electronic tax invoices.",
+        "If tax information is missing or amounts differ, the process waits for your confirmation."
+      ],
+      [
+        "Bookings and reminders",
+        "A customer requests an appointment.",
+        "The assistant checks the calendar, suggests times, confirms the booking and sends a reminder with a rescheduling option.",
+        "If all slots are taken, the team gets a request to find an alternative."
+      ],
+      [
+        "Unanswered quotes",
+        "A quote has gone unanswered for three days.",
+        "The CRM checks that the opportunity is open and sends a follow-up. The sequence stops as soon as the customer replies.",
+        "If the customer wants to negotiate, the salesperson receives the conversation history and a task."
+      ],
+      [
+        "Payments and collections",
+        "An invoice is coming due.",
+        "The system checks payment records and only sends a reminder if a balance remains.",
+        "Partial or disputed payments go to finance for review before any further reminder."
+      ],
+      [
+        "Orders and stock",
+        "Stock falls below a threshold you set.",
+        "The automation checks incoming orders and drafts a restocking request for the supplier.",
+        "Your team confirms quantities and prices before sending the request."
+      ],
+      [
+        "New client onboarding",
+        "A client accepts a proposal.",
+        "We create a CRM record, a project folder and a task list. The client receives a welcome message and next steps.",
+        "The account manager gets an alert if a required document is missing."
+      ]
+    ],
+    "calcLabel": "Time calculator",
+    "calcTitle": [
+      "How much time",
+      "does it take?"
+    ],
+    "times": "Times per week",
+    "minutes": "Minutes each time",
+    "hours": "Manual work over four weeks",
+    "estimate": "This is the time currently spent on the task. Savings depend on which steps can be automated.",
+    "calcCta": "Review my task",
+    "closing": [
+      "Which task should",
+      "we tackle first?"
+    ],
+    "taskLabel": "Describe the task",
+    "timeLink": "Estimate your time",
+    "processLabel": "How we work",
+    "processTitle": [
+      "From your rules",
+      "to a working process."
+    ]
+  },
   "premium": {
     "name": "Premium websites",
     "kind": "What do you need?",

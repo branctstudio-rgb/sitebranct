@@ -157,6 +157,117 @@ else if(choice!=='no'&&!store.read('declinedForSession')){
  slot.append(cookieBox)
  cookieBox.classList.add('inline');cookieBox.hidden=false
 }
+
+function bindAutomation(form){
+ const story=$('.night-sale'),stops=all('.night-stop'),scenes=all('.night-scene')
+ const stage=document.createElement('div')
+ stage.className='night-stage'
+ stage.setAttribute('aria-hidden','true')
+ stage.innerHTML=`<svg class="night-orbit" viewBox="0 0 640 640" fill="none" focusable="false">
+   <g stroke="currentColor"><circle cx="320" cy="320" r="290"/><circle cx="320" cy="320" r="264" stroke-dasharray="1 9" stroke-width="5"/><circle cx="320" cy="320" r="235"/></g>
+   <g class="night-hand"><circle cx="320" cy="30" r="25" fill="#ffffff1f"/><circle cx="320" cy="30" r="10" fill="#fff5c9"/></g>
+ </svg>`
+ for(const scene of scenes)stage.append(scene.cloneNode(true))
+ story.prepend(stage)
+ const panels=[...stage.querySelectorAll('.night-scene')]
+ let frame=0,needsMeasure=true
+ function paintNight(){
+   frame=0
+   if(needsMeasure){
+     needsMeasure=false
+     const tallest=Math.max(...panels.map(el=>el.querySelector('.night-panel').offsetHeight))
+     const fits=innerHeight>540 && tallest+(mobile.matches?54:76)<=stage.clientHeight
+     story.classList.toggle('pinned',!reduce.matches&&fits)
+   }
+   if(!story.classList.contains('pinned'))return
+   const rect=story.getBoundingClientRect()
+   if(rect.bottom<0||rect.top>innerHeight)return
+   const narrow=mobile.matches
+   const height=stage.offsetHeight
+   const top=head.offsetHeight
+   const focus=top+(innerHeight-top+(narrow?height:0))*.5
+   const positions=stops.map(s=>s.getBoundingClientRect())
+   const mids=positions.map(r=>r.top+r.height/2)
+   let pos=0
+   for(let i=1;i<mids.length;i++)pos+=limit((focus-mids[i-1])/(mids[i]-mids[i-1]))
+   const progress=limit((focus-positions[0].top)/(positions.at(-1).bottom-positions[0].top))
+   stage.style.setProperty('--journey',progress.toFixed(4))
+   const active=Math.round(pos)
+   panels.forEach((p,i)=>{
+     p.classList.toggle('past',i<active)
+     p.classList.toggle('on',i===active)
+   })
+ }
+ function queueNight(){
+    if(!frame)frame=requestAnimationFrame(paintNight)
+ }
+ function resizeStory(){
+   needsMeasure=true
+   queueNight()
+ }
+ const observer=new ResizeObserver(resizeStory)
+ for(const el of [stage,...all('.night-stage .night-panel')])observer.observe(el)
+ reduce.addEventListener('change',resizeStory)
+ for(const event of ['pageshow','resize'])addEventListener(event,resizeStory)
+ addEventListener('scroll',queueNight,{passive:true})
+ const choices=form.elements.process
+ const note=form.elements.message
+ const label=form.querySelector('[data-task-label]')
+ const requiredLabel=label.textContent
+ function syncChoice(){
+   note.required=choices.value===''
+   note.minLength=note.required?5:0
+   label.textContent=note.required?requiredLabel:label.dataset.optional
+ }
+ choices.addEventListener('change',syncChoice)
+ form.addEventListener('reset',()=>queueMicrotask(syncChoice))
+ addEventListener('pageshow',syncChoice)
+ syncChoice()
+ const menuItems=all('.auto-flows details')
+ for(const item of menuItems)item.addEventListener('toggle',()=>{
+   if(item.open && item.contains(document.activeElement) && item.getBoundingClientRect().top<head.offsetHeight)
+      item.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'})
+ })
+ const timer=$('.auto-time'),frequency=$('#auto-times'),duration=$('#auto-minutes'),result=timer.querySelector('output')
+ timer.hidden=false
+ $('.auto-intro a[href="#tempo"]').hidden=false
+ function calculate(){
+   for(const field of [frequency,duration]){
+     field.previousElementSibling.querySelector('b').textContent=field.value
+     field.style.setProperty('--fill',100*(field.value-1)/(field.max-1)+'%')
+   }
+   const total=4*frequency.valueAsNumber*duration.valueAsNumber
+   result.textContent=Math.floor(total/60)+' h'+(total%60?' '+total%60+' min':'')
+ }
+ timer.addEventListener('input',calculate)
+ calculate()
+ let started=false,simulated=false,lastEstimate=''
+ timer.addEventListener('change',()=>{
+   if(!simulated&&choice==='yes'){measure('SimulationUsed',id(),'time');simulated=true}
+ })
+ form.addEventListener('input',()=>{
+   if(!started&&choice==='yes'){measure('EnquiryStart');started=true}
+ })
+ for(const link of all('a[href="#registo"]'))link.addEventListener('click',()=>{
+   if(link.hasAttribute('data-task')){
+      choices.value=link.dataset.task
+      syncChoice()
+      choices.dispatchEvent(new Event('input',{bubbles:true}))
+   }
+   if(timer.contains(link)){
+     if(!note.value.trim()||note.value===lastEstimate){
+       lastEstimate=[frequency,duration].map(el=>el.labels[0].textContent).join(' · ')+'\n'+result.previousElementSibling.textContent+' — '+result.textContent
+       note.value=lastEstimate
+       note.dispatchEvent(new Event('input',{bubbles:true}))
+     }
+   }
+   const placement=link.closest('header,footer,.pitch,.night-sale,.auto-examples,.auto-time,.faq')
+   measure('ProposalClick',id(),placement?.id||placement?.classList[0]||'header')
+   form.focus({preventScroll:true})
+ })
+ form.addEventListener('submit',()=>{if(form.checkValidity())measure('ProposalClick',id(),'form')})
+}
+
 function updateLanguageLinks(){
  for(const el of all('.lang a')){
   const target=new URL(el.href)
@@ -170,6 +281,7 @@ window.addEventListener('hashchange',updateLanguageLinks)
 for(const form of all('#registo,#contact-form')){
  const contact=form.id==='contact-form'
  let eventId=null
+ if(!contact&&info.page==='automacao')bindAutomation(form)
  if(!contact&&info.page==='crm'){
    let started=false,simulated=false
    form.addEventListener('input',()=>{
