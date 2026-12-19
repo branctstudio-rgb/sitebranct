@@ -179,6 +179,9 @@ body:has([data-chat-root]:not([hidden]) [data-chat-open]:not([hidden])) .edi-not
  #contact-form .permission a{margin-left:31px}
 }
 .footline{border-top:1px solid #ffffff55;padding:32px 0;margin-top:10vw;font-size:14px;gap:18px}
+.office{display:flex;flex-wrap:wrap;gap:22px 6vw;margin-top:24px;font-size:15px;line-height:1.6}
+.office strong{display:block;color:var(--ice);margin-bottom:5px}
+.office address{font-style:normal}
 dialog{background:var(--paper);color:var(--ink);width:min(610px,92vw);max-height:88svh;border:0;padding:clamp(26px,4vw,60px)}
 dialog::backdrop{background:#031429ac;backdrop-filter:blur(6px)}
 dialog[open]{animation:rise .4s var(--ease)}
@@ -260,6 +263,7 @@ dialog .pill{margin-top:26px}
   .steps h3{font-size:10vw}.note{text-align:left}
   footer{padding-top:22vw}footer h2{font-size:12vw}.footline{margin-top:22vw;padding:25px 0}
   .footline>span{order:3;flex:0 0 100%;font-size:12px}
+  .office{flex-direction:column;margin:22px 0 30px;font-size:14px}
 }
 @media(max-height:550px) and (orientation:landscape){
  .hero,.stage{min-height:350px}.hero{margin-top:min(-100svh,-350px);grid-template-columns:57% 40%;align-content:end;padding-bottom:6svh}

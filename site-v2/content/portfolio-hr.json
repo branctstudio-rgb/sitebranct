@@ -11,6 +11,7 @@
   "altDesk": "Naslovnica na prijenosnom računalu",
   "altPhone": "Naslovnica na pametnom telefonu",
   "kb": {
+    "altPair": "Na računalu je fotografija tima uz uvodni tekst, a na mobitelu ispod njega.",
     "heading": "Tko će voditi poslovne knjige moje tvrtke?",
     "history": "U gradu Ponta Grossa na jugu Brazila Kayron i Bruna pomažu poduzetnicima u različitim fazama poslovanja. Kayron ih savjetuje o pokretanju tvrtke i poreznom planiranju. Bruna prati novčani tok i vodi obračun plaća.",
     "challenge": "Kad birate računovođu, želite znati kome ćete se obratiti s pitanjima. Tako smo počeli oblikovati stranicu za KB. Prije pregleda usluga predstavili smo ljude.",
@@ -21,6 +22,7 @@
     "phone": "Na mobitelu se tekst prikazuje prije portreta. Uz logotip je gumb za besplatno savjetovanje. Obrazac šalje upit u CRM tvrtke KB. Ako potvrda o primitku izostane, posjetitelj se može javiti e-poštom ili putem WhatsAppa."
   },
   "arbor": {
+    "altPair": "Arborist između dvaju stabala u pozadini je naslovnice na računalu i na mobitelu.",
     "heading": "Kako započinje briga o stablu?",
     "history": "Ekipa Arboristre Riki iz Umaga brine o stablima uz kuće, u vrtovima i uz more diljem Istre. Imaju više od deset godina iskustva. Prije preporuke pregledavaju krošnju, deblo i prostor oko stabla.",
     "challenge": "Vlasnik kuće koji vidi granu uz krov zna što ga brine, ali možda ne zna koju uslugu treba. Zato smo fotografije radova povezali s opisima pojedinih usluga.",

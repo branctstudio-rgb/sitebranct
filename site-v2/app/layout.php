@@ -11,7 +11,10 @@
 <?php foreach(LANGS as $code=>$name): ?>
 <link rel="alternate" hreflang="<?=$code?>" href="<?=SITE.linkTo($code,$route)?>">
 <?php endforeach ?>
-<link rel="alternate" hreflang="x-default" href="<?=SITE.($route?'/'.$route:'')?>/">
+<link rel="alternate" hreflang="x-default" href="<?=SITE.linkTo('en',$route)?>">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:locale" content="<?=str_replace('-','_',TAGS[$lang]==='en'?'en-GB':TAGS[$lang])?>">
+<?php if($post): ?><meta property="article:published_time" content="<?=h($post['date'])?>"><?php endif ?>
 <meta property="og:url" content="<?=h($url)?>"><meta property="og:type" content="<?=$post?'article':'website'?>">
 <meta property="og:site_name" content="BRANCT.Tech"><meta property="og:title" content="<?=h($title)?>">
 <meta property="og:description" content="<?=h($description)?>"><meta property="og:image" content="<?=SITE.'/assets/'.$image?>.webp">
@@ -101,7 +104,16 @@ else require __DIR__.'/reader.php';
 </form></div>
 <div class="footlinks"><?php foreach(SERVICES as $i=>$item): ?><a href="<?=$home.$item?>/"><?=h($t['areas'][$i])?></a><?php endforeach ?>
 <a href="<?=$home?>portfolio/"><?=h($t['nav'][1])?></a><a href="<?=$home?>blog/">Blog</a><a href="<?=$home?>privacy/"><?=h($t['privacy'])?></a><button type="button" class="preferences"><?=h($t['pref'])?></button></div>
-<div class="footline row"><a class="brand" href="<?=$home?>">BRANCT<span>.Tech</span></a><span>Guimarães, Portugal &nbsp; · &nbsp; © <?=date('Y')?></span><a class="round" href="#main" aria-label="<?=h($t['top'])?>"><i class="arrow up"></i></a></div>
+<div class="office">
+<div><strong><?=h($t['office']['location'])?></strong>
+<address lang="pt-PT"><?=h($address['addressLocality'].', '.$address['addressRegion'])?>, Portugal</address></div>
+<div><strong><?=h($t['office']['online'])?></strong>
+<p><?=h($t['office']['days'])?> · <time><?=h($hours['opens'])?></time>–<time><?=h($hours['closes'])?></time><br>
+<?=h($t['office']['zone'])?></p></div>
+</div>
+<div class="footline row"><a class="brand" href="<?=$home?>">BRANCT<span>.Tech</span></a>
+<span>© <?=date('Y')?> <?=h(BRAND)?></span>
+<a class="round" href="#main" aria-label="<?=h($t['top'])?>"><i class="arrow up"></i></a></div>
 </footer>
 <?php if($valid && defined('BRANCT_EDI_PREVIEW') && PREVIEW):
   $chat=$t['edi'];

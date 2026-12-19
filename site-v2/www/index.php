@@ -102,18 +102,42 @@ $svc=array_search($route,SERVICES,true);
 $crm=$svc===1?data('crm-'.$lang):null;
 $post=$posts[$route]??null;
 $article=$post['translations'][$lang]??null;
-$title=$t['title'];$description=$t['intro'];$image='abertura';
+$title=$t['title'];$description=$t['homeDescription'];$image='abertura';
 if($svc!==false){$title=$t['seo'][$svc];$description=$t['desc'][$svc];$image=$route;}
 if($article){$title=$article['title'];$description=$article['summary'];$image=$post['service'];}
-if($route==='blog'){$title='Blog · '.implode(' ',$t['blog']);$description=$t['blogDesc'];}
+if($route==='blog'){$title=$t['blogTitle'];$description=$t['blogDesc'];}
 if($route==='portfolio'){$title=$t['nav'][1].' · '.implode(' ',$t['works']);$description=$port['intro'];$image=$works[0]['image'].'-pair';}
 if($project){$title=$project['name'].' · '.$t['nav'][1];$description=$story['heading'].' '.$story['challenge'];$image=$project['image'].'-pair';}
-if($route==='privacy'){$title=$t['privacy'];$description=$t['policy'][0];}
+if($route==='privacy'){$title=$t['privacyTitle'];$description=$t['policy'][0];}
 if(!$valid)$title=$t['missing'];
-$org=['@type'=>'Organization','@id'=>SITE.'/#brand','name'=>BRAND,'url'=>SITE.'/','email'=>'contacto@branct.com','address'=>['@type'=>'PostalAddress','addressLocality'=>'Guimarães','addressCountry'=>'PT']];
+$address=['@type'=>'PostalAddress','addressLocality'=>'Rio Tinto','addressRegion'=>'Porto','addressCountry'=>'PT'];
+$hours=['@type'=>'OpeningHoursSpecification','opens'=>'08:00','closes'=>'18:00',
+    'dayOfWeek'=>['Monday','Tuesday','Wednesday','Thursday','Friday'],'description'=>$t['office']['zone']];
+$org=['@type'=>'Organization','@id'=>SITE.'/#brand','name'=>BRAND,'alternateName'=>'Branct Tech',
+    'url'=>SITE.'/','email'=>'contacto@branct.com','address'=>$address,
+    'contactPoint'=>['@type'=>'ContactPoint','contactType'=>'sales','url'=>SITE.$home.'#contacto',
+        'description'=>$t['office']['online'],'hoursAvailable'=>$hours]];
+if($route===''){
+    $org['description']=$description;
+    $org['hasOfferCatalog']=['@type'=>'OfferCatalog','name'=>$t['nav'][0],
+        'itemListElement'=>array_map(fn($i)=>['@type'=>'Offer','url'=>SITE.linkTo($lang,SERVICES[$i]),
+            'itemOffered'=>['@type'=>'Service','name'=>$t['areas'][$i],
+                'description'=>$t['seo'][$i]]],array_keys(SERVICES))];
+}
 $schema=[$org,['@type'=>'WebSite','url'=>SITE.'/','@id'=>SITE.'/#site','name'=>BRAND,'publisher'=>['@id'=>$org['@id']],'inLanguage'=>array_values(TAGS)]];
 $entity=['@type'=>$article?'BlogPosting':($route==='blog'?'Blog':'WebPage'),'url'=>$url,'name'=>$title,'description'=>$description,'image'=>SITE.'/assets/'.$image.'.webp','inLanguage'=>TAGS[$lang],'isPartOf'=>['@id'=>SITE.'/#site']];
-if($post)$entity+=['datePublished'=>$post['date'],'headline'=>$title,'author'=>['@id'=>$org['@id']],'publisher'=>['@id'=>$org['@id']],'mainEntityOfPage'=>$url];
+if($route==='')$entity['about']=['@id'=>$org['@id']];
+if($route==='blog'){
+    $entity['blogPost']=[];
+    foreach($posts as $pathKey=>$entry){
+        $entity['blogPost'][]=['@id'=>SITE.linkTo($lang,$pathKey).'#article','@type'=>'BlogPosting',
+            'url'=>SITE.linkTo($lang,$pathKey),'headline'=>$entry['translations'][$lang]['title'],
+            'datePublished'=>$entry['date'],'inLanguage'=>TAGS[$lang],'author'=>['@id'=>$org['@id']]];
+    }
+}
+if($post)$entity+=['@id'=>$url.'#article','datePublished'=>$post['date'],'headline'=>$title,
+    'articleSection'=>$t['areas'][array_search($post['service'],SERVICES,true)],
+    'author'=>['@id'=>$org['@id']],'publisher'=>['@id'=>$org['@id']],'mainEntityOfPage'=>$url];
 if($svc!==false){
     $entity['mainEntity']=['@type'=>'Service','name'=>$t['areas'][$svc],'serviceType'=>$title,'provider'=>['@id'=>$org['@id']],'description'=>$description];
     if($crm){
@@ -128,10 +152,16 @@ if($route==='portfolio'){
 }
 if($project){
     $entity['mainEntity']=['@type'=>'CreativeWork','name'=>$project['name'],'url'=>$project['url'],'creator'=>['@id'=>$org['@id']],'image'=>[SITE.'/assets/'.$project['image'].'-deskonly.webp',SITE.'/assets/'.$project['image'].'-phoneonly.webp']];
-    $schema[]=['@type'=>'BreadcrumbList','itemListElement'=>[
-        ['@type'=>'ListItem','position'=>1,'name'=>$t['nav'][1],'item'=>SITE.$home.'portfolio/'],
-        ['@type'=>'ListItem','position'=>2,'name'=>$project['name'],'item'=>$url]
-    ]];
+}
+if($valid && $route!==''){
+    $trail=[['@type'=>'ListItem','position'=>1,'name'=>$t['home'],'item'=>SITE.$home]];
+    if($project||$post){
+        $trail[]=['@type'=>'ListItem','position'=>2,'name'=>$project?$t['nav'][1]:'Blog',
+            'item'=>SITE.$home.($project?'portfolio/':'blog/')];
+    }
+    $trail[]=['@type'=>'ListItem','position'=>count($trail)+1,'name'=>$project['name']??$title,'item'=>$url];
+    $schema[]=['@type'=>'BreadcrumbList','@id'=>$url.'#breadcrumb','itemListElement'=>$trail];
+    $entity['breadcrumb']=['@id'=>$url.'#breadcrumb'];
 }
 $schema[]=$entity;
 require ROOT.'/app/layout.php';
