@@ -152,7 +152,7 @@
   "formTitle": [
     "Zatraži ponudu",
     "Izradi račun",
-    "Opiši zadatak"
+    "Zatraži analizu"
   ],
   "cta": [
     "Zatraži ponudu",
@@ -162,12 +162,12 @@
   "hint": [
     "Ostavi nam kontakt. Javit ćemo ti se e-poštom kako bismo dogovorili opseg projekta, rok i cijenu.",
     "U sljedećem koraku upiši broj mobitela i postavi lozinku u aplikaciji.",
-    "Opiši što ponavljaš i koje alate koristiš."
+    "Odaberi zadatak. E-poštom ćemo ti predložiti kako ga automatizirati u tvojoj tvrtki."
   ],
   "seo": [
     "Izrada premium web stranica i internetskih trgovina",
     "Branct CRM za upravljanje klijentima, prodajom i financijama",
-    "Automatizacija procesa i integracije"
+    "Automatizacija po mjeri i AI asistentica za prodaju 24 sata dnevno"
   ],
   "s0": [
     "Od prvog klika",
@@ -178,13 +178,13 @@
     "do naplate."
   ],
   "s2": [
-    "Manje zadataka",
-    "koji se ponavljaju."
+    "AI prodaje",
+    "za tebe, 24/7."
   ],
   "desc": [
     "Izrađujemo web stranice, internetske trgovine i odredišne stranice za kampanje. Nakon objave svaki tjedan analiziramo i poboljšavamo stranicu kako bi više posjetitelja poslalo upit.",
     "Pogledaj tko čeka odgovor, koji su poslovi u tijeku i koliko još trebaš naplatiti. U sustavu Branct CRM tvoj tim zajedno upravlja klijentima, prodajom i financijama.",
-    "Povezujemo tvoje alate za bilježenje upita, obavještavanje tima i zakazivanje zadataka prema tvojim pravilima."
+    "Tvoja AI asistentica odgovara na webu i WhatsAppu, preporučuje proizvode i vodi kupca do kupnje. Izrađujemo automatizacije po mjeri tvoje tvrtke, od prodaje do izdavanja računa."
   ],
   "b0": [
     "Strategija",
@@ -203,12 +203,12 @@
     "Zabilježi sljedeću radnju i datum ponovnog kontakta."
   ],
   "b2": [
-    "Analiza",
-    "Utvrđujemo gdje se gubi vrijeme i koji su podaci potrebni.",
-    "Integracija",
-    "Provjeravamo pristup i kompatibilnost alata prije povezivanja.",
-    "Kontrola",
-    "Ispitujemo iznimke i definiramo kada se uključuje osoba."
+    "Analiza zadatka",
+    "Pokaži nam stvarni upit od početka do kraja. Utvrđujemo što se ponavlja, koje alate koristiš i koje odluke želiš zadržati.",
+    "Testiranje iznimki",
+    "Simuliramo dvostruku narudžbu, izostanak uplate ili promjenu termina. Prije pokretanja provjeravaš rezultate.",
+    "Postupno pokretanje",
+    "Uvodimo automatizaciju u fazama. Postavljamo obavijesti i pokazujemo timu kako pregledati povijest i kada intervenirati."
   ],
   "q0": [
     "Koliko stoji web stranica?",
@@ -235,11 +235,136 @@
     "Dodaj upute i informacije o poslovanju. Isprobaj razgovor prije objave. Aktivacija ovisi o paketu i povezanim kanalima."
   ],
   "q2": [
-    "Što prvo automatizirati?",
-    "Kreni od čestog zadatka s jasnim pravilima, poput podsjetnika nakon slanja ponude.",
-    "Je li potrebna umjetna inteligencija?",
-    "Ne. Za mnoge procese dovoljno je pravilo. Umjetnu inteligenciju razmatramo za tumačenje teksta ili razvrstavanje upita."
+    "Može li asistentica prodavati izvan radnog vremena?",
+    "Da. Može odgovarati na pitanja i voditi kupca do kupnje 24 sata dnevno. Kad je povezana s trgovinom i sustavom plaćanja, može poslati poveznicu i pratiti potvrdu plaćanja. Zajedno određujemo kada uključiti tim.",
+    "Mogu li zadržati svoj CRM i program za izdavanje računa?",
+    "Provjeravamo kako svaki alat omogućuje čitanje i unos podataka. U ponudi navodimo dostupne integracije, potrebne ovlasti i moguća ograničenja.",
+    "Kako sprječavate dvostruko izdavanje računa?",
+    "Svaki zahtjev možemo povezati s brojem narudžbe i provjeriti postoji li račun prije izdavanja. Testiramo i povrate, nepotpune podatke i prekide veze.",
+    "Treba li svakoj automatizaciji umjetna inteligencija?",
+    "Ne. Za otvaranje zadatka ili slanje računa često je dovoljno pravilo. AI koristimo za razumijevanje upita, odgovaranje na pitanja i preporuke.",
+    "Koliko košta automatizacija po mjeri?",
+    "Cijena ovisi o alatima, količini zahtjeva i pravilima. Analiziramo konkretan zadatak i odvajamo trošak izvedbe od mogućih redovitih troškova."
   ],
+  "automation": {
+    "name": "Automatizacija po mjeri",
+    "see": "Pogledaj prodaju",
+    "examples": "Istraži primjere",
+    "interest": "Područje interesa",
+    "other": "Nešto drugo ili još ne znam",
+    "note": "Kako to radiš danas? (neobavezno)",
+    "placeholder": "Npr. Ručno unosim svaku narudžbu u program za izdavanje računa.",
+    "demo": "Simulacija prodaje",
+    "shop": "Flora · AI asistentica",
+    "story": [
+      [
+        "Radni dan završava.",
+        "Razgovor počinje.",
+        "Cvjećarnica je već zatvorena. Kupac želi poslati cvijeće sutra. Prije odgovora asistentica provjerava područje dostave i slobodne termine.",
+        "Možete li sutra ujutro dostaviti cvijeće u Bragi?",
+        "Da, između 9 i 11 sati. Koliki ti je budžet?"
+      ],
+      [
+        "Buket cvijeća.",
+        "Do 50 €.",
+        "Asistentica provjerava cijene i zalihe te odabire buket koji odgovara budžetu. Potvrđuje ukupnu cijenu i šalje poveznicu za plaćanje.",
+        "Do 50 € s dostavom. Za rođendan je.",
+        "Buket Aurora s dostavom stoji 48 €. Želiš li poveznicu za plaćanje?",
+        "Da, hvala!"
+      ],
+      [
+        "Narudžba plaćena.",
+        "Tim obaviješten.",
+        "Trgovina potvrđuje uplatu. Sustav bilježi prodaju u CRM-u, traži izdavanje računa i upisuje dostavu u kalendar. Ujutro timu preostaje samo pripremiti buket."
+      ]
+    ],
+    "ticket": [
+      "Uplata potvrđena",
+      "Buket Aurora",
+      "Dostava u Bragi",
+      "Ukupno plaćeno",
+      "Račun zatražen",
+      "Sutra · 9–11 h"
+    ],
+    "storyCta": "Želim AI asistenticu",
+    "catalogLabel": "Primjeri automatizacije",
+    "catalogTitle": [
+      "Koje zadatke",
+      "stalno ponavljaš?"
+    ],
+    "intro": "Odaberi primjer i pogledaj kako možemo povezati alate koje već koristiš. Svaki korak prilagođavamo tvojim pravilima, uključujući odluku kada zatražiti ljudsko odobrenje.",
+    "pick": "Želim automatizirati ovaj zadatak",
+    "steps": [
+      "Kada",
+      "Što se događa",
+      "Kada se uključuješ"
+    ],
+    "flows": [
+      [
+        "Korisnička podrška i prodaja",
+        "Stiže poruka putem weba ili WhatsAppa.",
+        "Asistentica provjerava katalog, postavlja pitanja te vodi kupca do kupnje ili ga povezuje s prodajnim timom.",
+        "Ako kupac zatraži popust izvan dogovorenih granica, dobivaš razgovor i donosiš odluku."
+      ],
+      [
+        "Računi i knjižna odobrenja",
+        "Narudžba je plaćena ili je povrat odobren.",
+        "Povezujemo trgovinu s programom za izdavanje računa kako bi sustav izdao i poslao račun ili pripremio knjižno odobrenje.",
+        "Ako nedostaju porezni podaci ili se iznosi ne podudaraju, postupak čeka tvoju potvrdu."
+      ],
+      [
+        "Termini i podsjetnici",
+        "Klijent želi rezervirati termin.",
+        "Asistentica provjerava kalendar, predlaže termine, potvrđuje rezervaciju i šalje podsjetnik s mogućnošću promjene termina.",
+        "Ako nema slobodnih termina, tim prima zahtjev kako bi pronašao drugo rješenje."
+      ],
+      [
+        "Ponude bez odgovora",
+        "Prošla su tri dana bez odgovora na ponudu.",
+        "CRM provjerava je li ponuda još otvorena i šalje podsjetnik. Slanje prestaje čim klijent odgovori.",
+        "Ako klijent želi pregovarati, prodajni predstavnik dobiva povijest razgovora i novi zadatak."
+      ],
+      [
+        "Naplata i plaćanja",
+        "Približava se dospijeće računa.",
+        "Sustav provjerava uplate i šalje podsjetnik samo ako račun još nije podmiren.",
+        "Djelomične ili osporene uplate provjerava financijski tim prije slanja novog podsjetnika."
+      ],
+      [
+        "Narudžbe i zalihe",
+        "Zaliha proizvoda padne ispod zadane razine.",
+        "Sustav provjerava pošiljke na putu i priprema narudžbu za dobavljača.",
+        "Tim potvrđuje količine i cijene prije slanja narudžbe."
+      ],
+      [
+        "Uvođenje novih klijenata",
+        "Klijent prihvati ponudu.",
+        "Otvaramo profil u CRM-u, mapu projekta i popis zadataka. Klijent dobiva poruku dobrodošlice i upute za sljedeće korake.",
+        "Odgovorna osoba prima obavijest ako nedostaje dokument potreban za početak."
+      ]
+    ],
+    "calcLabel": "Kalkulator vremena",
+    "calcTitle": [
+      "Koliko ti vremena",
+      "oduzima zadatak?"
+    ],
+    "times": "Ponavljanja tjedno",
+    "minutes": "Minuta po zadatku",
+    "hours": "Ručni rad tijekom četiri tjedna",
+    "estimate": "Izračun prikazuje koliko vremena trenutačno trošiš. Ušteda ovisi o tome koje korake možemo automatizirati.",
+    "calcCta": "Analiziraj moj zadatak",
+    "closing": [
+      "Koji nam zadatak",
+      "prvi povjeravaš?"
+    ],
+    "taskLabel": "Opiši zadatak",
+    "timeLink": "Izračunaj vrijeme",
+    "processLabel": "Kako radimo",
+    "processTitle": [
+      "Od tvojih pravila",
+      "do prve automatizacije."
+    ]
+  },
   "premium": {
     "name": "Premium web stranice",
     "kind": "Što ti treba?",
