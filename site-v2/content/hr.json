@@ -110,7 +110,7 @@
   "blogTitle": "Vodiči za web stranice, CRM i automatizaciju",
   "pref": "Postavke kolačića",
   "policy": [
-    "Podatke iz obrasca upotrebljavamo za odgovor na upit ili nastavak registracije u CRM-u. Stranica pamti odabrani jezik i postavke mjerenja.",
+    "Podatke iz obrasca upotrebljavamo za odgovor na upit. Registracija za Branct CRM odvija se izravno u aplikaciji. Stranica pamti odabrani jezik i postavke mjerenja.",
     "Uz tvoju privolu možemo mjeriti posjete i upite s pomoću oznaka kampanje. Odabir možeš promijeniti u svakom trenutku. Za pristup podacima ili njihovo brisanje javi se na"
   ],
   "consent": [
@@ -161,7 +161,7 @@
   ],
   "hint": [
     "Ostavi nam kontakt. Javit ćemo ti se e-poštom kako bismo dogovorili opseg projekta, rok i cijenu.",
-    "U sljedećem koraku upiši broj mobitela i postavi lozinku u aplikaciji.",
+    "Izradi račun izravno u aplikaciji.",
     "Odaberi zadatak. E-poštom ćemo ti predložiti kako ga automatizirati u tvojoj tvrtki."
   ],
   "seo": [
@@ -224,7 +224,7 @@
   ],
   "q1": [
     "Trebam li kreditnu karticu?",
-    "Ne. Besplatno probno razdoblje traje sedam dana. Počni ovdje i dovrši registraciju u aplikaciji unosom broja mobitela i lozinke.",
+    "Ne. Izradi račun izravno u aplikaciji i isprobaj Branct CRM besplatno sedam dana bez kartice.",
     "Mogu li uvesti klijente iz proračunske tablice?",
     "Da. U odjeljku Klijenti odaberi uvoz kontakata i provjeri podatke prije spremanja.",
     "Mogu li bilježiti djelomične uplate?",
