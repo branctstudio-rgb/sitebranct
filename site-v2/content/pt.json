@@ -110,7 +110,7 @@
   "blogTitle": "Guias de websites, CRM e automação",
   "pref": "Preferências de cookies",
   "policy": [
-    "Usamos os dados do formulário para responder ao teu pedido ou encaminhar o teu registo para o CRM. O site guarda o idioma escolhido e a tua preferência de medição.",
+    "Usamos os dados do formulário para responder ao teu pedido. O registo no Branct CRM é feito diretamente na aplicação. O site guarda o idioma escolhido e a tua preferência de medição.",
     "Se aceitares, podemos medir visitas e pedidos com identificadores da campanha. Podes mudar a tua escolha em qualquer altura. Para consultar ou remover os teus dados, escreve para"
   ],
   "consent": [
@@ -152,7 +152,7 @@
   "formTitle": [
     "Pede uma proposta",
     "Cria a tua conta",
-    "Descreve uma tarefa"
+    "Pede uma análise"
   ],
   "cta": [
     "Pedir proposta",
@@ -161,13 +161,13 @@
   ],
   "hint": [
     "Deixa o teu contacto. Falamos por email sobre o projeto, o prazo e o investimento.",
-    "No próximo passo, indica o telemóvel e define a palavra-passe na aplicação.",
-    "Diz-nos o que repetes e quais as ferramentas que já usas."
+    "Cria a tua conta diretamente na aplicação.",
+    "Escolhe uma tarefa. Respondemos por email com uma ideia de como a automatizar na tua empresa."
   ],
   "seo": [
     "Criação de websites premium e lojas online",
     "Branct CRM para gestão de clientes, vendas e controlo financeiro",
-    "Automação de processos e integrações"
+    "Automação à medida e assistentes de IA para vendas 24 horas por dia"
   ],
   "s0": [
     "Do primeiro clique",
@@ -178,13 +178,13 @@
     "à tesouraria."
   ],
   "s2": [
-    "Menos tarefas",
-    "repetitivas."
+    "IA que vende",
+    "por ti, 24/7."
   ],
   "desc": [
     "Criamos websites, lojas online e páginas de campanha. Depois do lançamento, analisamos o site todas as semanas e fazemos melhorias para transformar mais visitas em pedidos.",
     "Vê quem precisa de resposta, que propostas estão por fechar e quanto falta receber. Gere clientes, vendas e finanças com a tua equipa no Branct CRM.",
-    "Ligamos as ferramentas que já usas para registar pedidos, avisar a equipa e agendar tarefas com regras que tu defines."
+    "A tua assistente de IA atende no site e no WhatsApp, recomenda produtos e acompanha a compra. Ligamos as ferramentas da tua empresa para automatizar tarefas, das marcações à faturação."
   ],
   "b0": [
     "Estratégia",
@@ -203,12 +203,12 @@
     "Regista a próxima ação e a data para retomar o contacto."
   ],
   "b2": [
-    "Análise",
-    "Identificamos onde se perde tempo e quais os dados necessários.",
-    "Integração",
-    "Verificamos o acesso e a compatibilidade das ferramentas antes de as ligar.",
-    "Controlo",
-    "Testamos os casos de exceção e definimos quando chamar uma pessoa."
+    "Mapeamos a tarefa",
+    "Mostra-nos um pedido real, do início ao fim. Identificamos o que se repete, os sistemas envolvidos e as decisões que ficam contigo.",
+    "Testamos as exceções",
+    "Simulamos uma encomenda duplicada, um pagamento em falta ou uma mudança de horário. Revês o resultado antes de ligar o processo.",
+    "Acompanhamos o arranque",
+    "Ativamos o fluxo por etapas. Definimos alertas e mostramos à equipa onde consultar o histórico e como intervir."
   ],
   "q0": [
     "Quanto custa um website?",
@@ -224,7 +224,7 @@
   ],
   "q1": [
     "Preciso de cartão para experimentar?",
-    "Não. O teste gratuito dura sete dias. Começa nesta página e conclui a criação da conta na aplicação, onde indicas o telemóvel e defines a palavra-passe.",
+    "Não. Cria a tua conta diretamente na aplicação e experimenta o Branct CRM durante sete dias, sem cartão.",
     "Já tenho clientes numa folha de cálculo. Posso importá-los?",
     "Sim. Na área de Clientes, usa a opção de importação para trazer os contactos e rever os dados antes de os guardar.",
     "O Financeiro permite gerir pagamentos em partes?",
@@ -235,11 +235,136 @@
     "Configura as instruções e o conhecimento da empresa. Testa uma conversa antes de publicar. A ativação depende do plano e dos canais ligados."
   ],
   "q2": [
-    "O que posso automatizar primeiro?",
-    "Começa por uma tarefa frequente com regras claras, como criar um lembrete após o envio de uma proposta.",
-    "É preciso usar IA?",
-    "Não. Uma regra simples chega para muitos processos. Avaliamos a IA quando é preciso interpretar texto ou classificar pedidos."
+    "A assistente consegue vender enquanto a minha empresa está fechada?",
+    "Sim. Pode atender 24 horas por dia, esclarecer dúvidas e orientar a compra. Quando está ligada à loja e ao sistema de pagamentos, pode enviar a ligação para pagar e acompanhar a confirmação. Definimos contigo os casos em que deve chamar a equipa.",
+    "Posso manter o meu CRM e o meu programa de faturação?",
+    "Começamos por verificar como cada ferramenta permite consultar e registar dados. Na proposta indicamos as integrações possíveis, os acessos necessários e eventuais limitações.",
+    "Como evitam a emissão de faturas em duplicado?",
+    "Podemos associar cada pedido ao identificador da encomenda e verificar se já existe um documento antes de pedir a emissão. Testamos também devoluções, dados em falta e falhas de ligação.",
+    "Todas as automações precisam de IA?",
+    "Não. Para criar uma tarefa ou enviar uma fatura, muitas vezes basta uma regra. Usamos IA quando faz sentido interpretar um pedido, responder a perguntas ou recomendar uma opção.",
+    "Quanto custa uma automação personalizada?",
+    "Depende das ferramentas, do volume de pedidos e das regras de cada processo. Começamos por analisar uma tarefa concreta e distinguimos o custo de implementação dos eventuais custos recorrentes."
   ],
+  "automation": {
+    "name": "Automação à medida",
+    "see": "Ver uma venda",
+    "examples": "Explorar automações",
+    "interest": "Área de interesse",
+    "other": "Outra tarefa ou ainda não sei",
+    "note": "Como funciona hoje? (opcional)",
+    "placeholder": "Ex. Copio cada encomenda para o programa de faturação.",
+    "demo": "Simulação de uma venda",
+    "shop": "Flora · Assistente de IA",
+    "story": [
+      [
+        "O dia acaba.",
+        "A conversa começa.",
+        "A florista já fechou. Uma cliente quer enviar flores amanhã. A assistente consulta as zonas de entrega e os horários disponíveis antes de responder.",
+        "Ainda conseguem entregar flores amanhã de manhã em Braga?",
+        "Sim, entre as 9 e as 11. Que valor tinhas em mente?"
+      ],
+      [
+        "Um ramo de flores.",
+        "Até 50 €.",
+        "Com os preços e o stock da loja, a assistente encontra uma opção que cabe no orçamento. Confirma o valor total e envia a ligação para pagar.",
+        "Até 50 €, com entrega. É para um aniversário.",
+        "O ramo Aurora fica por 48 € com entrega. Queres que te envie a ligação para pagar?",
+        "Sim, por favor!"
+      ],
+      [
+        "Venda concluída.",
+        "Entrega marcada.",
+        "O pagamento é confirmado pela loja. A automação regista a venda no CRM, pede a emissão da fatura e deixa a entrega na agenda da equipa. De manhã, só falta preparar o ramo."
+      ]
+    ],
+    "ticket": [
+      "Pagamento confirmado",
+      "Ramo Aurora",
+      "Entrega em Braga",
+      "Total pago",
+      "Fatura solicitada",
+      "Amanhã · 09h–11h"
+    ],
+    "storyCta": "Quero uma assistente",
+    "catalogLabel": "Automações por tarefa",
+    "catalogTitle": [
+      "O que se repete",
+      "na tua empresa?"
+    ],
+    "intro": "Escolhe uma situação para veres como podemos ligar as ferramentas que já usas. Adaptamos cada passo às tuas regras, incluindo quando pedir aprovação a uma pessoa.",
+    "pick": "Quero automatizar esta tarefa",
+    "steps": [
+      "Quando",
+      "O que acontece",
+      "Quando intervéns"
+    ],
+    "flows": [
+      [
+        "Atendimento e vendas",
+        "Chega uma mensagem pelo site ou WhatsApp.",
+        "A assistente responde com base no catálogo, faz perguntas e encaminha para a compra ou para a equipa comercial.",
+        "Se pedirem um desconto fora das regras, recebes a conversa e decides."
+      ],
+      [
+        "Faturas e notas de crédito",
+        "Uma encomenda é paga ou uma devolução é aprovada.",
+        "Ligamos a loja ao teu programa de faturação para emitir e enviar a fatura ou preparar uma nota de crédito. No Brasil, podemos integrar a emissão de notas fiscais.",
+        "Se faltarem dados fiscais ou houver valores diferentes, o processo fica à espera da tua confirmação."
+      ],
+      [
+        "Marcações e lembretes",
+        "Um cliente quer marcar uma visita.",
+        "A assistente consulta a agenda, sugere horários, confirma a reserva e envia um lembrete com opção de reagendar.",
+        "Se não houver vagas, a equipa recebe o pedido para encontrar uma alternativa."
+      ],
+      [
+        "Propostas sem resposta",
+        "Passam três dias sem resposta a um orçamento.",
+        "O CRM verifica se o negócio ainda está em aberto e envia uma mensagem de acompanhamento. A sequência para assim que o cliente responde.",
+        "Se o cliente quiser negociar, o comercial recebe o histórico e uma tarefa."
+      ],
+      [
+        "Cobranças e pagamentos",
+        "Aproxima-se a data de vencimento de uma fatura.",
+        "O sistema consulta os pagamentos e envia um lembrete apenas se o valor continuar em aberto.",
+        "Pagamentos parciais ou contestados seguem para o financeiro antes de qualquer novo aviso."
+      ],
+      [
+        "Encomendas e stock",
+        "Um produto fica abaixo do mínimo definido.",
+        "A automação consulta as encomendas em trânsito e prepara um pedido de reposição ao fornecedor.",
+        "A equipa confirma quantidades e preços antes de enviar o pedido."
+      ],
+      [
+        "Entrada de novos clientes",
+        "Um cliente aceita a proposta.",
+        "Criamos a ficha no CRM, a pasta do projeto e a lista de tarefas. O cliente recebe as boas-vindas e os próximos passos.",
+        "O responsável recebe um aviso se faltar um documento para começar."
+      ]
+    ],
+    "calcLabel": "Calculadora de tempo",
+    "calcTitle": [
+      "Quanto tempo",
+      "leva essa tarefa?"
+    ],
+    "times": "Repetições por semana",
+    "minutes": "Minutos por vez",
+    "hours": "Tempo manual em quatro semanas",
+    "estimate": "Este cálculo mostra o tempo gasto hoje. A poupança depende das etapas que for possível automatizar.",
+    "calcCta": "Analisar a minha tarefa",
+    "closing": [
+      "O que queres",
+      "automatizar primeiro?"
+    ],
+    "taskLabel": "Descreve a tarefa",
+    "timeLink": "Calcular tempo",
+    "processLabel": "Como implementamos",
+    "processTitle": [
+      "Das tuas regras",
+      "à primeira automação."
+    ]
+  },
   "premium": {
     "name": "Websites Premium",
     "kind": "Que tipo de site procuras?",

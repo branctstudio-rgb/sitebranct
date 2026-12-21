@@ -135,7 +135,9 @@ async function journeys(b){
   assert.equal(await form.locator(':checked').getAttribute('value'),'crm')
   const summary=await form.locator('textarea').inputValue()
   assert(summary.includes('CRM')&&!summary.includes(intro))
-  assert.equal(await p.locator('#registo input[name=name]').inputValue(),'')
+  assert.equal(await p.locator('main form').count(),0)
+  assert.equal(await form.locator('input[name=name]').inputValue(),'')
+  assert.equal(await form.locator('input[name=email]').inputValue(),'')
   const name='Synthetic '+l+' '+Date.now()
   for(let i=0;i<2;i++){
    await form.locator('[value=crm]').check({force:true})

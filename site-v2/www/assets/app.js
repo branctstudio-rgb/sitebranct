@@ -86,7 +86,33 @@ const keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','u
 const originalKeys=Object.fromEntries(keys.filter(k=>qs.has(k)).map(k=>[k,qs.get(k).slice(0,200)]))
 let choice
 try{choice=localStorage.getItem('branct_measure_v2')}catch{}
+const trials=all('a[href^="https://app.branct.com/signup?"]')
+const trialDestinations=new Map(trials.map(link=>[link,link.href]))
 let source={},opener=null
+function withdrawMeasurement(){
+ choice='no'
+ source={}
+ store.forget('branct_source')
+ for(const [link,href] of trialDestinations)link.href=href
+ window.fbq?.('consent','revoke')
+ if(trials.length)window.gtag?.('consent','update',{analytics_storage:'denied'})
+}
+// A restored or background tab can still hold attributed links after withdrawal.
+function checkTrialConsent(){
+ if(choice!=='yes')return
+ try{if(localStorage.getItem('branct_measure_v2')==='yes')return}catch{}
+ withdrawMeasurement()
+}
+if(trials.length){
+ addEventListener('storage',e=>{
+  if(e.key===null||e.key==='branct_measure_v2')checkTrialConsent()
+ })
+ addEventListener('pageshow',checkTrialConsent)
+ addEventListener('focus',checkTrialConsent)
+ for(const link of trials)for(const event of ['click','auxclick','contextmenu']){
+  link.addEventListener(event,checkTrialConsent,true)
+ }
+}
 function dismiss(){
  cookieBox.hidden=true
  store.put('declinedForSession','yes')
@@ -99,9 +125,7 @@ function selectConsent(value){
  dismiss()
  if(value==='yes'){activate()}
  else{
-  source={}
-  store.forget('branct_source')
-  window.fbq?.('consent','revoke')
+  withdrawMeasurement()
   if(revoke)location.reload()
  }
 }
@@ -121,16 +145,31 @@ function measure(event,eventId=id(),placement=''){
  const data={event,event_id:eventId,page:info.page,locale:info.lang,source,placement}
  document.dispatchEvent(new CustomEvent('branct:measure',{detail:data}))
  if(isTest)return
- const type=['ProposalClick','EnquiryStart','TrialClick','TrialFormStart','SimulationUsed'].includes(event)?'trackCustom':'track'
+ const type=['ProposalClick','EnquiryStart','TrialClick','SimulationUsed'].includes(event)?'trackCustom':'track'
  window.fbq?.(type,event,{content_name:info.page,placement},{eventID:eventId})
- window.gtag?.('event',({PageView:'page_view',Lead:'generate_lead',ViewContent:'view_item',ProposalClick:'proposal_click',EnquiryStart:'enquiry_start',TrialClick:'trial_click',TrialFormStart:'trial_form_start',SimulationUsed:'simulation_used'})[event],{event_id:eventId,service:info.page,placement})
+ window.gtag?.('event',({PageView:'page_view',Lead:'generate_lead',ViewContent:'view_item',ProposalClick:'proposal_click',EnquiryStart:'enquiry_start',TrialClick:'trial_click',SimulationUsed:'simulation_used'})[event],{event_id:eventId,service:info.page,placement})
 }
 let active=false
 function activate(){
- if(active)return
- active=true
+ if(active&&!trials.length)return
+ if(trials.length){
+  checkTrialConsent()
+  if(choice!=='yes')return
+ }
  try{const saved=JSON.parse(store.read('branct_source')||'{}');source=Object.fromEntries(keys.filter(k=>typeof saved?.[k]==='string').map(k=>[k,saved[k]]))}catch{}
  if(Object.keys(originalKeys).length){source=originalKeys;store.put('branct_source',JSON.stringify(source))}
+ for(const [link,href] of trialDestinations){
+  const destination=new URL(href)
+  destination.searchParams.set('consent','1')
+  for(const [key,value] of Object.entries(source))destination.searchParams.set(key,value)
+  link.href=destination.href
+ }
+ if(active){
+  window.fbq?.('consent','grant')
+  window.gtag?.('consent','update',{analytics_storage:'granted'})
+  return
+ }
+ active=true
  const script=url=>{const el=document.createElement('script');el.async=true;el.src=url;document.head.appendChild(el)}
  if(!isTest&&/^\d+$/.test(info.pixel)){
   window.fbq=function(){if(fbq.callMethod)fbq.callMethod.apply(fbq,arguments);else fbq.queue.push(arguments)}
@@ -145,7 +184,7 @@ function activate(){
   script('https://www.googletagmanager.com/gtag/js?id='+info.ga)
  }
  measure('PageView')
- const form=$('#registo')
+ const form=$('#registo')||$('.crm-access')
  if(form&&'IntersectionObserver' in window){
   const io=new IntersectionObserver(([e])=>{if(e.isIntersecting&&e.intersectionRatio>=.5){measure('ViewContent');io.disconnect()}},{threshold:.5})
   io.observe(form)
@@ -153,10 +192,121 @@ function activate(){
 }
 if(choice==='yes')activate()
 else if(choice!=='no'&&!store.read('declinedForSession')){
- const slot=$('.form-wrap')||$('.bridge-copy')||$('.entry')||$('.blog-title')||$('main')
+ const slot=$('.crm-intro')||$('.form-wrap')||$('.bridge-copy')||$('.entry')||$('.blog-title')||$('main')
  slot.append(cookieBox)
  cookieBox.classList.add('inline');cookieBox.hidden=false
 }
+
+function bindAutomation(form){
+ const story=$('.night-sale'),stops=all('.night-stop'),scenes=all('.night-scene')
+ const stage=document.createElement('div')
+ stage.className='night-stage'
+ stage.setAttribute('aria-hidden','true')
+ stage.innerHTML=`<svg class="night-orbit" viewBox="0 0 640 640" fill="none" focusable="false">
+   <g stroke="currentColor"><circle cx="320" cy="320" r="290"/><circle cx="320" cy="320" r="264" stroke-dasharray="1 9" stroke-width="5"/><circle cx="320" cy="320" r="235"/></g>
+   <g class="night-hand"><circle cx="320" cy="30" r="25" fill="#ffffff1f"/><circle cx="320" cy="30" r="10" fill="#fff5c9"/></g>
+ </svg>`
+ for(const scene of scenes)stage.append(scene.cloneNode(true))
+ story.prepend(stage)
+ const panels=[...stage.querySelectorAll('.night-scene')]
+ let frame=0,needsMeasure=true
+ function paintNight(){
+   frame=0
+   if(needsMeasure){
+     needsMeasure=false
+     const tallest=Math.max(...panels.map(el=>el.querySelector('.night-panel').offsetHeight))
+     const fits=innerHeight>540 && tallest+(mobile.matches?54:76)<=stage.clientHeight
+     story.classList.toggle('pinned',!reduce.matches&&fits)
+   }
+   if(!story.classList.contains('pinned'))return
+   const rect=story.getBoundingClientRect()
+   if(rect.bottom<0||rect.top>innerHeight)return
+   const narrow=mobile.matches
+   const height=stage.offsetHeight
+   const top=head.offsetHeight
+   const focus=top+(innerHeight-top+(narrow?height:0))*.5
+   const positions=stops.map(s=>s.getBoundingClientRect())
+   const mids=positions.map(r=>r.top+r.height/2)
+   let pos=0
+   for(let i=1;i<mids.length;i++)pos+=limit((focus-mids[i-1])/(mids[i]-mids[i-1]))
+   const progress=limit((focus-positions[0].top)/(positions.at(-1).bottom-positions[0].top))
+   stage.style.setProperty('--journey',progress.toFixed(4))
+   const active=Math.round(pos)
+   panels.forEach((p,i)=>{
+     p.classList.toggle('past',i<active)
+     p.classList.toggle('on',i===active)
+   })
+ }
+ function queueNight(){
+    if(!frame)frame=requestAnimationFrame(paintNight)
+ }
+ function resizeStory(){
+   needsMeasure=true
+   queueNight()
+ }
+ const observer=new ResizeObserver(resizeStory)
+ for(const el of [stage,...all('.night-stage .night-panel')])observer.observe(el)
+ reduce.addEventListener('change',resizeStory)
+ for(const event of ['pageshow','resize'])addEventListener(event,resizeStory)
+ addEventListener('scroll',queueNight,{passive:true})
+ const choices=form.elements.process
+ const note=form.elements.message
+ const label=form.querySelector('[data-task-label]')
+ const requiredLabel=label.textContent
+ function syncChoice(){
+   note.required=choices.value===''
+   note.minLength=note.required?5:0
+   label.textContent=note.required?requiredLabel:label.dataset.optional
+ }
+ choices.addEventListener('change',syncChoice)
+ form.addEventListener('reset',()=>queueMicrotask(syncChoice))
+ addEventListener('pageshow',syncChoice)
+ syncChoice()
+ const menuItems=all('.auto-flows details')
+ for(const item of menuItems)item.addEventListener('toggle',()=>{
+   if(item.open && item.contains(document.activeElement) && item.getBoundingClientRect().top<head.offsetHeight)
+      item.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'})
+ })
+ const timer=$('.auto-time'),frequency=$('#auto-times'),duration=$('#auto-minutes'),result=timer.querySelector('output')
+ timer.hidden=false
+ $('.auto-intro a[href="#tempo"]').hidden=false
+ function calculate(){
+   for(const field of [frequency,duration]){
+     field.previousElementSibling.querySelector('b').textContent=field.value
+     field.style.setProperty('--fill',100*(field.value-1)/(field.max-1)+'%')
+   }
+   const total=4*frequency.valueAsNumber*duration.valueAsNumber
+   result.textContent=Math.floor(total/60)+' h'+(total%60?' '+total%60+' min':'')
+ }
+ timer.addEventListener('input',calculate)
+ calculate()
+ let started=false,simulated=false,lastEstimate=''
+ timer.addEventListener('change',()=>{
+   if(!simulated&&choice==='yes'){measure('SimulationUsed',id(),'time');simulated=true}
+ })
+ form.addEventListener('input',()=>{
+   if(!started&&choice==='yes'){measure('EnquiryStart');started=true}
+ })
+ for(const link of all('a[href="#registo"]'))link.addEventListener('click',()=>{
+   if(link.hasAttribute('data-task')){
+      choices.value=link.dataset.task
+      syncChoice()
+      choices.dispatchEvent(new Event('input',{bubbles:true}))
+   }
+   if(timer.contains(link)){
+     if(!note.value.trim()||note.value===lastEstimate){
+       lastEstimate=[frequency,duration].map(el=>el.labels[0].textContent).join(' · ')+'\n'+result.previousElementSibling.textContent+' — '+result.textContent
+       note.value=lastEstimate
+       note.dispatchEvent(new Event('input',{bubbles:true}))
+     }
+   }
+   const placement=link.closest('header,footer,.pitch,.night-sale,.auto-examples,.auto-time,.faq')
+   measure('ProposalClick',id(),placement?.id||placement?.classList[0]||'header')
+   form.focus({preventScroll:true})
+ })
+ form.addEventListener('submit',()=>{if(form.checkValidity())measure('ProposalClick',id(),'form')})
+}
+
 function updateLanguageLinks(){
  for(const el of all('.lang a')){
   const target=new URL(el.href)
@@ -167,23 +317,20 @@ function updateLanguageLinks(){
 }
 updateLanguageLinks()
 window.addEventListener('hashchange',updateLanguageLinks)
+if(info.page==='crm'){
+ let simulated=false
+ $('.cash-controls').addEventListener('change',()=>{
+  if(!simulated&&choice==='yes'){simulated=true;measure('SimulationUsed')}
+ })
+ for(const link of trials)link.addEventListener('click',()=>{
+  const section=link.closest('header,footer,.pitch,.crm-journey,.crm-fin,.module-guide,.faq')
+  measure('TrialClick',id(),section?.id||section?.classList[0]||'header')
+ })
+}
 for(const form of all('#registo,#contact-form')){
  const contact=form.id==='contact-form'
  let eventId=null
- if(!contact&&info.page==='crm'){
-   let started=false,simulated=false
-   form.addEventListener('input',()=>{
-     if(!started&&choice==='yes'){started=true;measure('TrialFormStart')}
-   })
-   $('.cash-controls').addEventListener('change',()=>{
-     if(!simulated&&choice==='yes'){simulated=true;measure('SimulationUsed')}
-   })
-   for(const link of all('a[href="#registo"]'))link.addEventListener('click',()=>{
-     const section=link.closest('header,footer,.pitch,.crm-journey,.crm-fin,.module-guide,.faq')
-     measure('TrialClick',id(),section?.id||section?.classList[0]||'header')
-     form.focus({preventScroll:true})
-   })
- }
+ if(!contact&&info.page==='automacao')bindAutomation(form)
  if(!contact&&info.page==='websites'){
    let started=false
    form.addEventListener('input',()=>{
@@ -212,16 +359,6 @@ for(const form of all('#registo,#contact-form')){
    const answer=await res.json()
    if(!res.ok||!answer.success)throw Error()
    if(!answer.duplicate)measure('Lead',eventId,contact?'footer':'')
-   if(!contact&&!isTest&&info.page==='crm'){
-    const url=new URL('https://app.branct.com/signup')
-    url.search=new URLSearchParams({trial:'true',lang:info.lang==='pt'?'pt-PT':info.lang,name:body.name.trim(),email:body.email.trim(),company:body.company.trim()||body.name.trim(),...source})
-    if(choice==='yes'){
-      url.searchParams.set('consent','1')
-      store.put('branct_lead_eventid',eventId)
-    }
-    location.assign(url.href)
-    return
-   }
    status.textContent=isTest?form.dataset.test:form.dataset.ok
    form.reset();eventId=null
   }catch{status.classList.add('error');status.textContent=form.dataset.error
