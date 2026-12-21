@@ -110,7 +110,7 @@
   "blogTitle": "Guide su siti web, CRM e automazione",
   "pref": "Preferenze cookie",
   "policy": [
-    "Usiamo i dati del modulo per rispondere alla richiesta o proseguire la registrazione nel CRM. Il sito memorizza la lingua scelta e le preferenze di misurazione.",
+    "Usiamo i dati del modulo per rispondere alla tua richiesta. La registrazione a Branct CRM avviene direttamente nell’app. Il sito memorizza la lingua scelta e le preferenze di misurazione.",
     "Se accetti, possiamo misurare visite e richieste con gli identificativi della campagna. Puoi cambiare idea in qualsiasi momento. Per consultare o eliminare i tuoi dati scrivi a"
   ],
   "consent": [
@@ -161,7 +161,7 @@
   ],
   "hint": [
     "Lasciaci il tuo contatto. Ti scriviamo per parlare del progetto, dei tempi e dei costi.",
-    "Nel prossimo passaggio inserisci il numero di cellulare e scegli la password nell’app.",
+    "Crea il tuo account direttamente nell’app.",
     "Scegli un’attività. Ti scriviamo via email per suggerirti come automatizzarla nella tua azienda."
   ],
   "seo": [
@@ -224,7 +224,7 @@
   ],
   "q1": [
     "Serve una carta di credito?",
-    "No. La prova gratuita dura sette giorni. Inizia qui e completa la registrazione nell’app con il cellulare e la password.",
+    "No. Crea il tuo account direttamente nell’app e prova Branct CRM gratis per sette giorni, senza carta di credito.",
     "Posso importare clienti da un foglio di calcolo?",
     "Sì. Usa l’importazione in Clienti per caricare i contatti e controllarli prima di salvarli.",
     "Posso gestire i pagamenti parziali?",

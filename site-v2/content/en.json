@@ -110,7 +110,7 @@
   "blogTitle": "Guides to websites, CRM and automation",
   "pref": "Cookie preferences",
   "policy": [
-    "We use form details to answer your enquiry or continue your CRM registration. The site remembers your chosen language and measurement preferences.",
+    "We use form details to answer your enquiry. You register for Branct CRM directly in the app. The site remembers your chosen language and measurement preferences.",
     "With your permission, we can measure visits and enquiries using campaign identifiers. Change your choice at any time. To access or delete your data, email"
   ],
   "consent": [
@@ -161,7 +161,7 @@
   ],
   "hint": [
     "Leave your details. We’ll email you to discuss your project, timeline and budget.",
-    "In the next step, enter your mobile number and set your password in the app.",
+    "Create your account directly in the app.",
     "Choose a task. We’ll email you a suggestion for automating it in your business."
   ],
   "seo": [
@@ -224,7 +224,7 @@
   ],
   "q1": [
     "Do I need a credit card?",
-    "No. Your free trial lasts seven days. Start here and finish creating your account in the app, where you enter your mobile number and set a password.",
+    "No. Create your account directly in the app and try Branct CRM free for seven days. No card required.",
     "Can I import customers from a spreadsheet?",
     "Yes. Use the import option in Customers to bring in contacts and review the data before saving.",
     "Can I track partial payments?",

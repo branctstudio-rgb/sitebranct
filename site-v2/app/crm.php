@@ -40,7 +40,7 @@ $fmt=fn($v)=>$lang==='en'?'€'.number_format($v):number_format($v,0,',',$lang==
 <p class="label">0<?=$i+1?> &nbsp; / &nbsp; <?=h($modules[$steps[$i]][0])?></p>
 <h2><?=h($headline)?></h2>
 <p><?=h($text)?></p>
-<?php if($i===0): ?><a href="#registo" class="pill"><?=h($t['cta'][1])?> <i class="arrow up"></i></a><?php endif ?>
+<?php if($i===0): ?><a href="<?=h($primaryHref)?>" class="pill"><?=h($t['cta'][1])?> <i class="arrow"></i></a><?php endif ?>
 <?php if($i===2): ?><a href="#financeiro" class="visit"><?=h($money['example'])?> <i class="arrow down"></i></a><?php endif ?>
 </div></section>
 <?php endforeach ?>
@@ -52,7 +52,7 @@ $fmt=fn($v)=>$lang==='en'?'€'.number_format($v):number_format($v,0,',',$lang==
 <h2 id="finance-heading"><?=titlePair($money['title'])?></h2>
 <p><?=h($money['lead'])?></p>
 <p><?=h($money['explain'])?></p>
-<a class="pill" href="#registo"><?=h($t['cta'][1])?> <i class="arrow up"></i></a>
+<a class="pill" href="<?=h($primaryHref)?>"><?=h($t['cta'][1])?> <i class="arrow"></i></a>
 </div>
 <div class="cash-demo">
 <h3><?=h($money['example'])?></h3>
@@ -116,5 +116,5 @@ $fmt=fn($v)=>$lang==='en'?'€'.number_format($v):number_format($v,0,',',$lang==
 </div>
 <?php endforeach ?>
 </div>
-<a class="pill" href="#registo"><?=h($t['cta'][1])?> <i class="arrow up"></i></a>
+<a class="pill" href="<?=h($primaryHref)?>"><?=h($t['cta'][1])?> <i class="arrow"></i></a>
 </section>
