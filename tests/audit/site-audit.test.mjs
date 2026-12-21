@@ -1080,8 +1080,8 @@ const v2Controls = Object.freeze({
   "tests/audit/f2-gov-02a.test.mjs": "c583ac22826572bea83ef7fddec31fe0ef9a9a1b",
   "tests/audit/f2-gov-08.test.mjs": "c0f2837157dfc628335e32e677ed766969435c28",
   "tests/deploy/deploy-scope.test.mjs": "79141a0943de16c1be343461544b5e806c17c531",
-  "tests/site-v2/crm-signup.cjs": "3a9940400f619813f96a4bd40bf672ab236a2692",
-  "tests/site-v2/site.cjs": "6d6ae99d7c11bb1bcd833070f962e1f8f3b518ad",
+  "tests/site-v2/crm-signup.cjs": "f3f00712e6a914f6a5cc065013550352ef869da0",
+  "tests/site-v2/site.cjs": "b0ef2e34ab0b4d2042d65a17bcf7c98576fbb768",
   "tests/site-v2/test_release.py": "d29c8eaf95ee97413479f6a2c2351e9f550e9bd8"
 });
 const v2AuditPath = "tests/audit/site-audit.test.mjs";
