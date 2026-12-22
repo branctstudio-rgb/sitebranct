@@ -173,3 +173,13 @@
  .lead-actions{gap:8px 14px}
  .lead-actions .pill{padding-inline:15px;letter-spacing:.08em}
 }
+
+/* Stabilise the two actions while the web font replaces the system font. */
+@media(max-width:430px){
+ .theme-crm .lead-actions{display:grid;grid-template-columns:fit-content(58%) minmax(0,1fr);align-items:center}
+ .theme-crm .lead-actions .pill{gap:12px}
+ .theme-crm .lead-actions .visit{width:fit-content;max-width:100%}
+}
+@media(max-width:349px){
+ .theme-crm .lead-actions{grid-template-columns:1fr}
+}

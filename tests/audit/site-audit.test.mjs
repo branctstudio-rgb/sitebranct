@@ -1073,6 +1073,7 @@ const v2Controls = Object.freeze({
   ".github/workflows/deploy.yml": "50dbea1f0a49a882449977ab338e8f4570bd1b66",
   ".github/workflows/gate-integrity-sentinel.yml": "ff3e1434111005964fb33615392e5a857ad63e75",
   "deploy/publish-manifest.json": "de43a2f5fc3836600b62f2324a0d04e0b45c91fb",
+  "docs/edi-site-v2.md": "510958107a76224991b57b1d6e0f68e673e168c6",
   "scripts/deploy/build-publish-payload.mjs": "f7288973ce537204f414a72f9aa0bd060d4131eb",
   "scripts/deploy/publish-v2.py": "11b7d30fc77a22bbd8215fecb93aea955ce0739a",
   "scripts/governance/classify-pr-paths.mjs": "7916292bd3e79f9c67cb413d3387948b0a9bd7be",
@@ -1081,6 +1082,8 @@ const v2Controls = Object.freeze({
   "tests/audit/f2-gov-08.test.mjs": "c0f2837157dfc628335e32e677ed766969435c28",
   "tests/deploy/deploy-scope.test.mjs": "79141a0943de16c1be343461544b5e806c17c531",
   "tests/site-v2/crm-signup.cjs": "f3f00712e6a914f6a5cc065013550352ef869da0",
+  "tests/site-v2/edi-preview.php": "5f3f12121ebe792e0c93dca3cc84878e1da1c83c",
+  "tests/site-v2/edi.cjs": "4b2c5e649ea6fa24d449e7c9abb341fa33004598",
   "tests/site-v2/site.cjs": "b0ef2e34ab0b4d2042d65a17bcf7c98576fbb768",
   "tests/site-v2/test_release.py": "d29c8eaf95ee97413479f6a2c2351e9f550e9bd8"
 });
