@@ -41,12 +41,25 @@ function picture($id,$alt='',$lazy=true,$sizes='100vw'){
 }
 if($path==='/api/leads'){require ROOT.'/app/api.php';exit;}
 if($path==='/robots.txt'){header('Content-Type: text/plain');echo PREVIEW?"User-agent: *\nDisallow: /":"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ".SITE."/sitemap.xml\n";exit;}
+function readMinutes(array $item):int{
+    $plain=$item['summary'].' '.($item['intro']??'');
+    foreach($item['sections'] as $section)$plain.=' '.implode(' ',$section);
+    return max(1,(int)ceil(count(preg_split('/\s+/u',trim($plain)))/200));
+}
+function postCover(array $record):string{return $record['cover']??($record['service'].'-sm');}
+function sourceLinks(string $lang):array{
+    return ['gmail'=>'https://support.google.com/mail/answer/25922?hl='.$lang,
+            'hours'=>'https://support.google.com/business/answer/6303076?hl='.$lang];
+}
 $posts=[];
 foreach(glob(ROOT.'/content/posts/*.json') as $file){
-    $slug=basename($file,'.json');
-    if(!preg_match('/^[a-z0-9-]+$/D',$slug))continue;
-    $entry=data('posts/'.$slug);
-    if($entry['status']==='published' && $entry['date']<=date('Y-m-d'))$posts['blog/'.$slug]=$entry;
+    $name=basename($file,'.json');
+    $content=data('posts/'.$name);
+    $entries=isset($content['translations'])?[$name=>$content]:$content;
+    foreach($entries as $slug=>$entry){
+        if(!preg_match('/^[a-z0-9-]+$/D',$slug))continue;
+        if($entry['status']==='published' && $entry['date']<=date('Y-m-d'))$posts['blog/'.$slug]=$entry;
+    }
 }
 uasort($posts,fn($a,$b)=>strcmp($b['date'],$a['date']));
 $works=data('work');
@@ -65,7 +78,8 @@ if($path==='/sitemap.xml'){
     header('Content-Type: application/xml; charset=utf-8');
     echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
     foreach(LANGS as $code=>$name)foreach($routes as $r){
-        echo '<url><loc>'.SITE.linkTo($code,$r).'</loc>'.(isset($posts[$r])?'<lastmod>'.$posts[$r]['date'].'</lastmod>':'').'</url>';
+        $updated=$r==='blog'?($posts[array_key_first($posts)]['date']??null):($posts[$r]['date']??null);
+        echo '<url><loc>'.SITE.linkTo($code,$r).'</loc>'.($updated?'<lastmod>'.$updated.'</lastmod>':'').'</url>';
     }
     echo '</urlset>';exit;
 }
@@ -104,8 +118,8 @@ $post=$posts[$route]??null;
 $article=$post['translations'][$lang]??null;
 $title=$t['title'];$description=$t['homeDescription'];$image='abertura';
 if($svc!==false){$title=$t['seo'][$svc];$description=$t['desc'][$svc];$image=$route;}
-if($article){$title=$article['title'];$description=$article['summary'];$image=$post['service'];}
-if($route==='blog'){$title=$t['blogTitle'];$description=$t['blogDesc'];}
+if($article){$title=$article['seo']??$article['title'];$description=$article['summary'];$image=postCover($post);}
+if($route==='blog'){$title=$t['blogTitle'];$description=$t['blogDesc'];if($posts)$image=postCover(reset($posts));}
 if($route==='portfolio'){$title=$t['nav'][1].' · '.implode(' ',$t['works']);$description=$port['intro'];$image=$works[0]['image'].'-pair';}
 if($project){$title=$project['name'].' · '.$t['nav'][1];$description=$story['heading'].' '.$story['challenge'];$image=$project['image'].'-pair';}
 if($route==='privacy'){$title=$t['privacyTitle'];$description=$t['policy'][0];}
@@ -127,17 +141,27 @@ if($route===''){
 $schema=[$org,['@type'=>'WebSite','url'=>SITE.'/','@id'=>SITE.'/#site','name'=>BRAND,'publisher'=>['@id'=>$org['@id']],'inLanguage'=>array_values(TAGS)]];
 $entity=['@type'=>$article?'BlogPosting':($route==='blog'?'Blog':'WebPage'),'url'=>$url,'name'=>$title,'description'=>$description,'image'=>SITE.'/assets/'.$image.'.webp','inLanguage'=>TAGS[$lang],'isPartOf'=>['@id'=>SITE.'/#site']];
 if($route==='')$entity['about']=['@id'=>$org['@id']];
+$isJournal=$post||$route==='blog';
+$blogId=SITE.$home.'blog/#journal';
 if($route==='blog'){
+    $entity['@id']=$blogId;
+    $entity['publisher']=['@id'=>$org['@id']];
     $entity['blogPost']=[];
     foreach($posts as $pathKey=>$entry){
         $entity['blogPost'][]=['@id'=>SITE.linkTo($lang,$pathKey).'#article','@type'=>'BlogPosting',
             'url'=>SITE.linkTo($lang,$pathKey),'headline'=>$entry['translations'][$lang]['title'],
+            'image'=>SITE.'/assets/'.postCover($entry).'.webp','description'=>$entry['translations'][$lang]['summary'],
             'datePublished'=>$entry['date'],'inLanguage'=>TAGS[$lang],'author'=>['@id'=>$org['@id']]];
     }
 }
-if($post)$entity+=['@id'=>$url.'#article','datePublished'=>$post['date'],'headline'=>$title,
-    'articleSection'=>$t['areas'][array_search($post['service'],SERVICES,true)],
-    'author'=>['@id'=>$org['@id']],'publisher'=>['@id'=>$org['@id']],'mainEntityOfPage'=>$url];
+if($post){
+    $entity['isPartOf']=['@type'=>'Blog','@id'=>$blogId,'url'=>SITE.$home.'blog/','name'=>$t['blogTitle']];
+    $entity+=['@id'=>$url.'#article','datePublished'=>$post['date'],'headline'=>$article['title'],
+        'articleSection'=>$t['areas'][array_search($post['service'],SERVICES,true)],
+        'timeRequired'=>'PT'.readMinutes($article).'M',
+        'author'=>['@id'=>$org['@id']],'publisher'=>['@id'=>$org['@id']],'mainEntityOfPage'=>$url];
+    if(isset($post['sources']))$entity['citation']=array_values(array_intersect_key(sourceLinks($lang),array_flip($post['sources'])));
+}
 if($svc!==false){
     $entity['mainEntity']=['@type'=>'Service','name'=>$t['areas'][$svc],'serviceType'=>$title,'provider'=>['@id'=>$org['@id']],'description'=>$description];
     if($crm){

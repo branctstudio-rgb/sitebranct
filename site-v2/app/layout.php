@@ -22,18 +22,22 @@
 <script type="application/ld+json"><?=jsonText(['@context'=>'https://schema.org','@graph'=>$schema])?></script>
 <?php endif ?>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/news.woff2">
-<?php if($route==='portfolio'): ?>
+<?php if($route==='portfolio'||$isJournal): ?>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/news-i.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/manrope-latin.woff2">
 <?php endif ?>
 <link rel="stylesheet" href="/assets/styles.css?v=9">
 <link rel="stylesheet" href="/assets/portfolio.css?v=4">
+<?php if($isJournal): ?>
+<link rel="stylesheet" href="/assets/blog.css?v=1">
+<script src="/assets/blog.js?v=1" defer></script>
+<?php endif ?>
 <script src="/assets/app.js?v=8" defer></script>
 <?php if($svc===0): ?><link rel="stylesheet" href="/assets/websites.css?v=3"><?php endif ?>
 <?php if($project||$svc===0): ?><script src="/assets/story.js?v=3" defer></script><?php endif ?>
 <?php if($crm): ?><link rel="stylesheet" href="/assets/crm.css?v=4"><script src="/assets/crm.js?v=1" defer></script><?php endif ?>
 </head>
-<body class="<?=$route===''?'front':($svc!==false?'campaign':'reader')?>" data-page="<?=h($route?:'home')?>" data-lang="<?=$lang?>" data-preview="<?=PREVIEW?'1':'0'?>" data-pixel="<?=PREVIEW?'':h(getenv('BRANCT_META_PIXEL_ID')?:'')?>" data-ga="<?=PREVIEW?'':h(getenv('BRANCT_GA4_ID')?:'')?>">
+<body class="<?=$route===''?'front':($svc!==false?'campaign':($isJournal?'reader publication':'reader'))?>" data-page="<?=h($route?:'home')?>" data-lang="<?=$lang?>" data-preview="<?=PREVIEW?'1':'0'?>" data-pixel="<?=PREVIEW?'':h(getenv('BRANCT_META_PIXEL_ID')?:'')?>" data-ga="<?=PREVIEW?'':h(getenv('BRANCT_GA4_ID')?:'')?>">
 <a class="skip" href="#main"><?=h($t['skip'])?></a>
 <?php
 $primaryHref=$crm?'https://app.branct.com/signup?trial=true&lang='.($lang==='pt'?'pt-PT':$lang):($svc!==false?'#registo':'#contacto');
@@ -53,7 +57,7 @@ $primaryHref=$crm?'https://app.branct.com/signup?trial=true&lang='.($lang==='pt'
 </div>
 </details>
 <?php foreach([1=>'portfolio/',2=>'#processo',3=>'blog/'] as $i=>$section): ?>
-<a href="<?=$home.$section?>" <?=$section==='portfolio/'&&$route==='portfolio'?'aria-current="page"':''?>><?=h($t['nav'][$i])?></a>
+<a href="<?=$home.$section?>" <?=($section==='portfolio/'&&$route==='portfolio')||($section==='blog/'&&$route==='blog')?'aria-current="page"':''?>><?=h($t['nav'][$i])?></a>
 <?php endforeach ?>
 <a class="pill" href="<?=h($primaryHref)?>"><?=h($svc!==false?$t['cta'][$svc]:$t['nav'][4])?> <i class="arrow"></i></a>
 </nav>

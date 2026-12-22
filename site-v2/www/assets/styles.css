@@ -381,6 +381,13 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .posts.single{grid-template-columns:1fr}
 .post{display:block;position:relative;padding-bottom:72px}
 .post img,.entry img{width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:4px;display:block;transition:transform .6s var(--ease)}
+.post-art{display:grid;place-items:center;position:relative;overflow:hidden;aspect-ratio:1.73;border-radius:8px;background:#011023}
+.post-art img{position:absolute;height:100%}
+.post[data-topic="websites"]{--art-tone:#124681}
+.post[data-topic="crm"]{--art-tone:#064a53}
+.post[data-topic="automacao"]{--art-tone:#362065}
+.post-art:has(img[src$="-sm.webp"]){background:radial-gradient(ellipse at 34% 64%,var(--art-tone),transparent 79%),#020f22}
+.post .post-art img[src$="-sm.webp"]{height:165%;width:auto;aspect-ratio:auto;mix-blend-mode:lighten;mask-image:linear-gradient(to right,transparent,#000 6% 94%,transparent)}
 .post small{margin:25px 0 15px}
 .post .round{position:absolute;bottom:0}
 .post:hover .round{background:var(--ink);color:white}

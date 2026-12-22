@@ -107,6 +107,25 @@
   "privacy": "Privatnost",
   "privacyTitle": "Pravila o privatnosti i kolačićima",
   "homeDescription": "Branct Tech izrađuje web stranice i internetske trgovine, povezuje klijente i prodaju u sustavu Branct CRM te automatizira zadatke uz pomoć umjetne inteligencije.",
+  "journal": {
+    "featured": "Izdvojeno",
+    "read": "Pročitaj članak",
+    "more": "Ostali članci",
+    "all": "Sve",
+    "filter": "Filtriraj po temi",
+    "contents": "U ovom članku",
+    "copy": "Kopiraj poruku",
+    "copied": "Kopirano",
+    "select": "Odaberi tekst za kopiranje",
+    "link": "Kopiraj poveznicu",
+    "linked": "Poveznica je kopirana",
+    "sources": "Izvori",
+    "gmail": "Automatski odgovor u Gmailu",
+    "hours": "Posebno radno vrijeme na Googleu",
+    "next": "Pročitaj i ovo",
+    "back": "Povratak na blog",
+    "blog": "Branctov blog"
+  },
   "blogTitle": "Vodiči za web stranice, CRM i automatizaciju",
   "pref": "Postavke kolačića",
   "policy": [
@@ -123,7 +142,7 @@
     "Praktični",
     "vodiči."
   ],
-  "blogDesc": "Odluke o web stranicama, prodaji i automatizaciji uz primjere za tvoj tim.",
+  "blogDesc": "Vodiči, primjeri i predlošci za izradu web stranice, upravljanje prodajom u CRM-u i automatizaciju odgovora klijentima.",
   "related": "Preporučeno čitanje",
   "more": "Svi članci",
   "faq": [

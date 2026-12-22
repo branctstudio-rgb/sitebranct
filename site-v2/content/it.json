@@ -107,6 +107,25 @@
   "privacy": "Privacy",
   "privacyTitle": "Informativa sulla privacy e sui cookie",
   "homeDescription": "Branct Tech realizza siti web ed e-commerce, organizza contatti e vendite con Branct CRM e automatizza le attività ripetitive con l’IA.",
+  "journal": {
+    "featured": "In evidenza",
+    "read": "Leggi l’articolo",
+    "more": "Altre letture",
+    "all": "Tutti",
+    "filter": "Filtra per argomento",
+    "contents": "In questo articolo",
+    "copy": "Copia messaggio",
+    "copied": "Copiato",
+    "select": "Seleziona il testo da copiare",
+    "link": "Copia link",
+    "linked": "Link copiato",
+    "sources": "Fonti",
+    "gmail": "Risponditore automatico di Gmail",
+    "hours": "Orari speciali su Google",
+    "next": "Continua a leggere",
+    "back": "Torna al blog",
+    "blog": "Blog di Branct"
+  },
   "blogTitle": "Guide su siti web, CRM e automazione",
   "pref": "Preferenze cookie",
   "policy": [
@@ -123,7 +142,7 @@
     "Guide",
     "pratiche."
   ],
-  "blogDesc": "Scelte su siti web, vendite e automazione spiegate con esempi per il tuo team.",
+  "blogDesc": "Guide, esempi e modelli per creare un sito, organizzare le vendite nel CRM e automatizzare le risposte ai clienti.",
   "related": "Lettura consigliata",
   "more": "Tutti gli articoli",
   "faq": [
