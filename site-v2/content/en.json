@@ -107,6 +107,25 @@
   "privacy": "Privacy",
   "privacyTitle": "Privacy and cookie policy",
   "homeDescription": "Branct Tech builds websites and online stores, helps teams manage customers and sales with Branct CRM and automates repetitive tasks with AI.",
+  "journal": {
+    "featured": "Featured",
+    "read": "Read article",
+    "more": "More to read",
+    "all": "All",
+    "filter": "Filter by topic",
+    "contents": "In this article",
+    "copy": "Copy message",
+    "copied": "Copied",
+    "select": "Select the text to copy",
+    "link": "Copy link",
+    "linked": "Link copied",
+    "sources": "Sources",
+    "gmail": "Automatic replies in Gmail",
+    "hours": "Special hours on Google",
+    "next": "Read next",
+    "back": "Back to blog",
+    "blog": "Branct blog"
+  },
   "blogTitle": "Guides to websites, CRM and automation",
   "pref": "Cookie preferences",
   "policy": [
@@ -123,7 +142,7 @@
     "Practical",
     "guides."
   ],
-  "blogDesc": "Decisions about websites, sales and automation explained through examples for your team.",
+  "blogDesc": "Practical guides, examples and templates for building a website, managing sales in a CRM and automating responses to customers.",
   "related": "Further reading",
   "more": "All articles",
   "faq": [

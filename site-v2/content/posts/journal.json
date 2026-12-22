@@ -1,0 +1,167 @@
+{
+  "mensagem-ausencia-natal": {
+    "date": "2026-12-22",
+    "status": "published",
+    "service": "automacao",
+    "cover": "carta-natal",
+    "translations": {
+      "pt": {
+        "title": "Mensagem de ausência no Natal",
+        "accent": "no Natal",
+        "seo": "Mensagem de ausência no Natal com 3 modelos para clientes",
+        "summary": "Três mensagens para WhatsApp, email e site, com um exemplo de como retomar em janeiro um pedido de orçamento recebido nas férias.",
+        "intro": "Uma boa mensagem de ausência confirma a receção do pedido, indica quando alguém vai responder e diz ao cliente o que pode adiantar. Se só consegues confirmar um prazo em janeiro, promete o contacto, não a entrega do orçamento.",
+        "sections": [
+          [
+            "Antes de ligares a resposta automática",
+            "Imagina uma empresa de cozinhas que fecha a 24 de dezembro e reabre a 4 de janeiro. Às 18h do dia 26, a Marta pede um orçamento e envia a planta pelo site. Se a confirmação disser apenas «Estamos de férias», a Marta fica sem saber se precisa de enviar tudo outra vez.\n\nA equipa decidiu reservar a manhã do regresso para rever os pedidos. Vai responder até às 16h de 5 de janeiro. As datas dos três modelos são exemplos. Adapta o prazo à tua disponibilidade antes de os usares."
+          ],
+          [
+            "WhatsApp para um primeiro contacto",
+            "Se alguém pede um preço sem dar detalhes, faz uma pergunta que ajude a preparar a resposta. Para uma cozinha, a localidade pode determinar se a equipa consegue fazer a instalação.",
+            "Olá! Obrigado pela mensagem. Estamos em pausa de Natal até 3 de janeiro. Voltamos no dia 4 e vamos responder até às 16h de dia 5. Se pretendes um orçamento, em que localidade será a instalação? Boas festas!"
+          ],
+          [
+            "Email para quem já enviou documentos",
+            "Usa um assunto que identifique o pedido, como «Recebemos o seu pedido de orçamento». Se a resposta for automática, confirma apenas a chegada da mensagem. A equipa ainda não verificou os anexos.",
+            "Olá! Recebemos o seu email. Reabrimos a 4 de janeiro e vamos rever os documentos por ordem de chegada. Até às 16h de dia 5, entraremos em contacto para confirmar os próximos passos. Não precisa de reenviar os ficheiros. Boas festas!"
+          ],
+          [
+            "Confirmação no site após o envio",
+            "Mostra esta resposta depois de o formulário confirmar a receção. Junto ao botão de envio, avisa também que o prazo habitual mudou. Assim, a pessoa sabe com o que pode contar antes de preencher os dados.",
+            "Recebemos o seu pedido. A nossa equipa regressa a 4 de janeiro e responderá por email até às 16h de dia 5. Se quiser acrescentar alguma informação, responda ao email de confirmação."
+          ],
+          [
+            "Quem fica com o pedido em janeiro?",
+            "No CRM, associa o pedido da Marta à ficha de cliente, guarda a origem «Formulário do site» e regista «Cozinha por medida, planta recebida». Atribui à Inês a tarefa de confirmar as medidas no dia 4 às 10h. A equipa sabe quem responde e quanto tempo tem até ao prazo comunicado.\n\nSe a Marta escrever também no WhatsApp, verifica se é a mesma pessoa antes de juntar as conversas. Mantém uma única tarefa em aberto. Quando a Inês responder, fecha essa tarefa e marca o próximo passo acordado com a Marta."
+          ],
+          [
+            "O que testar antes de fechar",
+            "Envia um pedido de teste de um endereço externo. Confirma que recebeste uma só resposta, que a data está correta e que a tarefa ficou atribuída. Se a pessoa responsável estiver de férias, escolhe um substituto.\n\nNo Gmail, define o último dia da resposta automática. Se tens um Perfil de Empresa no Google, confirma as regras de horário especial para encerramentos curtos. Para uma pausa de mais de seis dias consecutivos, consulta a opção de encerramento temporário. No regresso, retira o aviso do site e testa o percurso mais uma vez."
+          ]
+        ],
+        "cta": "Quero automatizar os pedidos",
+        "alt": "Envelope de vidro azul com um cartão de Natal e um floco de neve."
+      },
+      "it": {
+        "title": "Messaggio di assenza per Natale",
+        "accent": "per Natale",
+        "seo": "Messaggio di assenza per Natale con 3 modelli per i clienti",
+        "summary": "Tre messaggi per WhatsApp, email e sito web e un esempio per riprendere a gennaio una richiesta di preventivo ricevuta durante le feste.",
+        "intro": "Un messaggio di assenza efficace conferma la ricezione della richiesta, indica quando risponderà il team e spiega cosa può anticipare il cliente. Se a gennaio dovrai ancora verificare le tempistiche, indica quando lo ricontatterai senza promettere un preventivo già pronto.",
+        "sections": [
+          [
+            "Prima di attivare la risposta automatica",
+            "Immagina un’azienda di cucine che chiude il 24 dicembre e riapre il 4 gennaio. Alle 18 del 26 dicembre Marta chiede un preventivo e invia la planimetria dal sito. Se legge soltanto «Siamo in ferie», non sa se dovrà rimandare tutto.\n\nIl team dedica la mattina del rientro a esaminare le richieste e prevede di rispondere entro le 16 del 5 gennaio. Le date dei tre modelli sono esempi. Adattale alle tue disponibilità prima di usarli."
+          ],
+          [
+            "WhatsApp per il primo contatto",
+            "Se qualcuno chiede un prezzo senza altri dettagli, fai una domanda utile. Per una cucina, sapere in quale comune avverrà il montaggio ti permette di verificare se la zona è coperta.",
+            "Ciao! Grazie per il messaggio. Siamo chiusi per le feste fino al 3 gennaio. Rientriamo il 4 e ti risponderemo entro le 16 del 5 gennaio. Se desideri un preventivo, in quale comune è previsto il montaggio? Buone feste!"
+          ],
+          [
+            "Email per chi ha inviato documenti",
+            "Scegli un oggetto chiaro, ad esempio «Abbiamo ricevuto la sua richiesta di preventivo». La risposta automatica conferma la ricezione del messaggio. Il team deve ancora controllare gli allegati.",
+            "Buongiorno, abbiamo ricevuto la sua email. Riapriamo il 4 gennaio ed esamineremo i documenti in ordine di arrivo. La ricontatteremo entro le 16 del 5 gennaio per concordare i prossimi passi. Non occorre inviare di nuovo i file. Buone feste!"
+          ],
+          [
+            "Conferma sul sito dopo l’invio",
+            "Mostra il testo solo quando il modulo conferma la ricezione. Segnala anche il nuovo tempo di risposta vicino al pulsante di invio, così il cliente lo conosce prima di inserire i dati.",
+            "Abbiamo ricevuto la sua richiesta. Il nostro team rientra il 4 gennaio e le risponderà via email entro le 16 del 5 gennaio. Per aggiungere informazioni può rispondere all’email di conferma."
+          ],
+          [
+            "Chi segue la richiesta a gennaio?",
+            "Nel CRM collega la richiesta alla scheda di Marta, indica «Modulo del sito» come origine e annota «Cucina su misura, planimetria ricevuta». Assegna a Giulia il compito di verificare le misure il 4 gennaio alle 10. Il team sa chi deve rispondere e quanto tempo rimane.\n\nSe Marta scrive anche su WhatsApp, verifica la sua identità prima di unire le conversazioni. Tieni aperta una sola attività. Dopo la risposta, Giulia potrà chiuderla e fissare il prossimo passo concordato con Marta."
+          ],
+          [
+            "Cosa verificare prima della chiusura",
+            "Invia una richiesta di prova da un indirizzo esterno. Verifica che arrivi una sola risposta, con la data giusta, e che l’attività sia assegnata. Se la persona incaricata è in ferie, scegli un sostituto.\n\nIn Gmail imposta l’ultimo giorno del risponditore automatico. Se hai un Profilo dell’attività su Google, verifica le regole per gli orari speciali. Per chiusure superiori a sei giorni consecutivi consulta l’opzione di chiusura temporanea. Al rientro rimuovi l’avviso dal sito e ripeti la prova."
+          ]
+        ],
+        "cta": "Automatizza le richieste",
+        "alt": "Busta di vetro azzurro con un biglietto di Natale e un fiocco di neve."
+      },
+      "hr": {
+        "title": "Poruka o odsutnosti za Božić",
+        "accent": "za Božić",
+        "seo": "Poruka o odsutnosti za Božić uz tri predloška za klijente",
+        "summary": "Tri poruke za WhatsApp, e-poštu i web stranicu te primjer kako u siječnju nastaviti razgovor o ponudi zatraženoj tijekom blagdana.",
+        "intro": "Dobra poruka o odsutnosti potvrđuje primitak upita, navodi kada će se tim javiti i objašnjava što klijent može pripremiti. Ako rok izrade možeš provjeriti tek u siječnju, obećaj da ćeš se javiti, a ne da će ponuda već biti gotova.",
+        "sections": [
+          [
+            "Prije uključivanja automatskog odgovora",
+            "Zamisli tvrtku koja izrađuje kuhinje po mjeri. Zatvara se 24. prosinca i ponovno počinje raditi 4. siječnja. Marta 26. prosinca u 18 sati preko web stranice traži ponudu i šalje tlocrt. Ako dobije samo poruku „Na godišnjem smo odmoru”, neće znati mora li sve poslati ponovno.\n\nTim će prvo jutro nakon povratka pregledati upite i odgovoriti do 5. siječnja u 16 sati. Datumi u sljedećim predlošcima samo su primjeri. Prilagodi ih rasporedu svojeg tima."
+          ],
+          [
+            "WhatsApp za prvi kontakt",
+            "Ako netko pita za cijenu bez drugih pojedinosti, postavi jedno korisno pitanje. Kad znaš gdje treba montirati kuhinju, možeš provjeriti pokriva li tim to područje.",
+            "Hvala na poruci! Na blagdanskoj smo stanci do 3. siječnja. Vraćamo se 4. siječnja i odgovorit ćemo vam do 5. siječnja u 16 sati. Ako želite ponudu, u kojem je mjestu predviđena montaža? Sretni blagdani!"
+          ],
+          [
+            "E-pošta za klijente koji su poslali dokumente",
+            "Odaberi jasan predmet poruke, primjerice „Primili smo vaš upit za ponudu”. Automatski odgovor potvrđuje samo primitak poruke jer tim još nije provjerio privitke.",
+            "Poštovani, primili smo vašu poruku. S radom počinjemo 4. siječnja i pregledat ćemo dokumente redoslijedom primitka. Javit ćemo vam se do 5. siječnja u 16 sati kako bismo dogovorili sljedeće korake. Dokumente ne trebate ponovno slati. Sretni blagdani!"
+          ],
+          [
+            "Potvrda nakon slanja obrasca na web stranici",
+            "Prikaži ovaj tekst nakon što obrazac potvrdi primitak. Promijenjeni rok odgovora istakni i uz gumb za slanje kako bi klijent znao što može očekivati prije nego što unese podatke.",
+            "Primili smo vaš upit. Naš se tim vraća 4. siječnja i odgovorit će vam e-poštom do 5. siječnja u 16 sati. Ako želite nešto dodati, odgovorite na poruku kojom smo potvrdili primitak."
+          ],
+          [
+            "Tko preuzima upit u siječnju?",
+            "Poveži upit s Martinim profilom u CRM-u. Kao izvor odaberi „Obrazac na web stranici” i zapiši „Kuhinja po mjeri, tlocrt primljen”. Dodijeli Ani zadatak da 4. siječnja u 10 sati provjeri mjere. Tim zna tko je zadužen za odgovor i koliko vremena ima.\n\nAko se Marta javi i preko WhatsAppa, prije spajanja razgovora provjeri radi li se o istoj osobi. Ostavi samo jedan otvoreni zadatak. Kad Ana odgovori, neka zatvori taj zadatak i zabilježi sljedeći korak dogovoren s Martom."
+          ],
+          [
+            "Što provjeriti prije blagdana",
+            "Pošalji probni upit s vanjske adrese. Provjeri je li stigao jedan odgovor s točnim datumom i je li zadatak dodijeljen. Ako je odgovorna osoba na odmoru, odredi zamjenu.\n\nU Gmailu postavi zadnji dan slanja automatskog odgovora. Ako imaš Profil tvrtke na Googleu, provjeri pravila za posebno radno vrijeme. Za stanku dulju od šest uzastopnih dana provjeri opciju privremenog zatvaranja. Nakon povratka ukloni obavijest s web stranice i ponovi provjeru."
+          ]
+        ],
+        "cta": "Automatiziraj obradu upita",
+        "alt": "Plava staklena omotnica s božićnom čestitkom i pahuljicom."
+      },
+      "en": {
+        "title": "Out of office for Christmas",
+        "accent": "for Christmas",
+        "seo": "3 Christmas out-of-office messages for customer enquiries",
+        "summary": "Three messages for WhatsApp, email and your website, plus a January follow-up plan for a quote request that arrives over the holidays.",
+        "intro": "A useful out-of-office message confirms that the enquiry arrived, says when someone will reply and tells the customer what they can prepare. If you have to check availability in January, promise a reply rather than a finished quote.",
+        "sections": [
+          [
+            "Before switching on automatic replies",
+            "Imagine a kitchen company that closes on 24 December and reopens on 4 January. At 6 pm on 26 December, Marta requests a quote through the website and uploads a floor plan. If the confirmation just says “We’re closed for Christmas”, she has no idea whether to send everything again.\n\nThe team has set aside the first morning back to review enquiries. Everyone should hear back by 4 pm on 5 January. The dates in these three templates are examples. Adjust them to your team’s capacity before you use them."
+          ],
+          [
+            "WhatsApp for a first enquiry",
+            "When someone asks about price without giving any details, ask one question that helps you prepare. For a kitchen company, the town tells the team whether it covers the installation address.",
+            "Hi, thanks for getting in touch! We’re taking a Christmas break until 3 January. We’re back on the 4th and will reply by 4 pm on 5 January. If you’d like a quote, which town is the installation in? Happy holidays!"
+          ],
+          [
+            "Email when someone sends documents",
+            "Choose a clear subject line such as “We’ve received your quote request”. An automatic reply can confirm that the email arrived. The team still needs to check the attachments.",
+            "Hello, thanks for your email. We reopen on 4 January and will review documents in the order they arrived. We’ll be in touch by 4 pm on 5 January to agree on the next steps. There’s no need to resend your files. Enjoy the holidays!"
+          ],
+          [
+            "Confirmation after a website enquiry",
+            "Show this message once the form confirms receipt. Mention the change in response time next to the submit button too, so customers know what to expect before entering their details.",
+            "We’ve received your enquiry. Our team returns on 4 January and will email you by 4 pm on 5 January. To add anything else, just reply to your confirmation email."
+          ],
+          [
+            "Who picks up the request in January?",
+            "Link the enquiry to Marta’s CRM record. Set the source to “Website form” and add “Bespoke kitchen, floor plan received”. Ask Anna to check the measurements at 10 am on 4 January. The team now knows who is replying and how much time is left before the promised deadline.\n\nIf Marta also writes on WhatsApp, check that it’s the same person before joining the conversations. Keep one task open. Once Anna replies, she can close it and schedule the next step she agreed with Marta."
+          ],
+          [
+            "What to test before you close",
+            "Send a test enquiry from an external email address. Check that you receive one reply with the correct date and that someone owns the task. If that person is away, assign a backup.\n\nSet an end date for automatic replies in Gmail. If you have a Google Business Profile, check the rules for special hours. For closures longer than six consecutive days, check the temporarily closed option. When you return, take down the website notice and run the test again."
+          ]
+        ],
+        "cta": "Automate my enquiries",
+        "alt": "Blue glass envelope with a Christmas card and a snowflake."
+      }
+    },
+    "sources": [
+      "gmail",
+      "hours"
+    ],
+    "related": "blog/primeiro-contacto-crm"
+  }
+}

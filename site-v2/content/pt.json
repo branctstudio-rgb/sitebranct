@@ -107,6 +107,25 @@
   "privacy": "Privacidade",
   "privacyTitle": "Política de privacidade e cookies",
   "homeDescription": "A Branct Tech cria websites e lojas online, organiza vendas e clientes no Branct CRM e automatiza tarefas com IA. Atendimento online em Portugal.",
+  "journal": {
+    "featured": "Em destaque",
+    "read": "Ler o artigo",
+    "more": "Mais leituras",
+    "all": "Todos",
+    "filter": "Filtrar por tema",
+    "contents": "Neste artigo",
+    "copy": "Copiar mensagem",
+    "copied": "Copiada",
+    "select": "Seleciona o texto para copiar",
+    "link": "Copiar ligação",
+    "linked": "Ligação copiada",
+    "sources": "Fontes",
+    "gmail": "Resposta automática no Gmail",
+    "hours": "Horário especial no Google",
+    "next": "A seguir",
+    "back": "voltar ao blog",
+    "blog": "Blog da Branct"
+  },
   "blogTitle": "Guias de websites, CRM e automação",
   "pref": "Preferências de cookies",
   "policy": [
@@ -123,7 +142,7 @@
     "Guias",
     "práticos."
   ],
-  "blogDesc": "Decisões sobre websites, vendas e automação explicadas com exemplos para a tua equipa.",
+  "blogDesc": "Ideias práticas para criar um site, organizar as vendas no CRM e automatizar o atendimento. Inclui guias, exemplos e modelos para a tua equipa.",
   "related": "Leitura recomendada",
   "more": "Ver todos os artigos",
   "faq": [

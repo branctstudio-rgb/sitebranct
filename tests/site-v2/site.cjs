@@ -19,7 +19,31 @@ try{
  }}
  console.log('40 country + attribution routes OK')
  const sm=await (await fetch(host+'/sitemap.xml')).text()
- const links=[...sm.matchAll(/<loc>https:\/\/branct.com(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(links.length,48);console.log('sitemap',links.length)
+ const links=[...sm.matchAll(/<loc>https:\/\/branct\.com(.*?)<\/loc>/g)].map(m=>m[1])
+ const fixed=['','websites/','crm/','automacao/','blog/','privacy/','portfolio/','portfolio/arboristra/','portfolio/kb-assessoria-contabil/',
+  'blog/primeira-automacao/','blog/primeiro-contacto-crm/','blog/website-ou-landing-page/']
+ const journal=require('../../site-v2/content/posts/journal.json')
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Lisbon'}).format(new Date())
+ const articles=[]
+ for(const [slug,post] of Object.entries(journal)){
+   assert.match(slug,/^[a-z0-9-]+$/)
+   assert.match(post.date,/^\d{4}-\d{2}-\d{2}$/)
+   assert.equal(new Date(post.date).toISOString().slice(0,10),post.date)
+   assert(['draft','published'].includes(post.status))
+   if(post.status==='draft'||post.date>today)continue
+   assert(['websites','crm','automacao'].includes(post.service))
+   for(const lang of langs){
+     const copy=post.translations[lang]
+     assert(copy.title&&copy.summary&&copy.sections.length)
+     assert(copy.sections.every(([title,text])=>title&&text))
+   }
+   articles.push('blog/'+slug+'/')
+ }
+ assert(articles.includes('blog/mensagem-ausencia-natal/'))
+ const expected=langs.flatMap(lang=>[...fixed,...articles].map(route=>'/'+lang+'/'+route))
+ assert.equal(new Set(links).size,links.length)
+ assert.deepEqual([...links].sort(),expected.sort())
+ console.log('sitemap',links.length)
  const sizes=[[1440,900],[1024,768],[768,1024],[390,844],[360,800],[320,640]]
  for(const link of links){
    await page.goto(host+link)

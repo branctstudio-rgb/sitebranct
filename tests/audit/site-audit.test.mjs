@@ -1072,7 +1072,7 @@ test("WEBSITE-15 admits only the exact reviewed manual workflow and rejects priv
 const v2Controls = Object.freeze({
   ".github/workflows/deploy.yml": "50dbea1f0a49a882449977ab338e8f4570bd1b66",
   ".github/workflows/gate-integrity-sentinel.yml": "ff3e1434111005964fb33615392e5a857ad63e75",
-  "deploy/publish-manifest.json": "de43a2f5fc3836600b62f2324a0d04e0b45c91fb",
+  "deploy/publish-manifest.json": "b7ddca259f19510432e83e4154e4ca1b0521d4a4",
   "scripts/deploy/build-publish-payload.mjs": "f7288973ce537204f414a72f9aa0bd060d4131eb",
   "scripts/deploy/publish-v2.py": "11b7d30fc77a22bbd8215fecb93aea955ce0739a",
   "scripts/governance/classify-pr-paths.mjs": "7916292bd3e79f9c67cb413d3387948b0a9bd7be",
@@ -1081,7 +1081,7 @@ const v2Controls = Object.freeze({
   "tests/audit/f2-gov-08.test.mjs": "c0f2837157dfc628335e32e677ed766969435c28",
   "tests/deploy/deploy-scope.test.mjs": "79141a0943de16c1be343461544b5e806c17c531",
   "tests/site-v2/crm-signup.cjs": "f3f00712e6a914f6a5cc065013550352ef869da0",
-  "tests/site-v2/site.cjs": "b0ef2e34ab0b4d2042d65a17bcf7c98576fbb768",
+  "tests/site-v2/site.cjs": "80be9b1ab5429e2800d8b6c0cfa05a1c8bedc94d",
   "tests/site-v2/test_release.py": "d29c8eaf95ee97413479f6a2c2351e9f550e9bd8"
 });
 const v2AuditPath = "tests/audit/site-audit.test.mjs";
@@ -1094,9 +1094,9 @@ function verifyReleaseDiff(changed, entries, manifest, firstRelease) {
   }
   assert.equal(tree.get(v2AuditPath)?.mode, "100644");
   const release = manifest.files.filter(path => path.startsWith("site-v2/"));
-  assert.equal(release.length, 78);
-  assert.equal(manifest.files.length, 134);
-  assert.equal(new Set(manifest.files).size, 134);
+  assert.equal(release.length, 82);
+  assert.equal(manifest.files.length, 138);
+  assert.equal(new Set(manifest.files).size, 138);
   assert.deepEqual(entries.filter(x => x.path.startsWith("site-v2/")).map(x => x.path).sort(), release,
     "release tree differs from the reviewed manifest");
   for (const path of manifest.files) assert.equal(tree.get(path)?.mode, "100644", "missing or irregular file: " + path);
