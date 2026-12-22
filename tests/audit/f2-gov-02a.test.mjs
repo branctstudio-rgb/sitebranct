@@ -144,7 +144,7 @@ if (process.env.F2_GOV_02A_TARGET === "current") {
 
   test("every currently published file is a known live path", () => {
     assert.equal(publishManifest.files.filter(path => !path.startsWith("site-v2/")).length, 56);
-    assert.equal(publishManifest.files.filter(path => path.startsWith("site-v2/")).length, 78);
+    assert.equal(publishManifest.files.filter(path => path.startsWith("site-v2/")).length, 82);
     for (const path of publishManifest.files) {
       const result = classifyRecords([{ status:"M", path }]);
       assert.equal(result.accepted, true, `published path classified unknown: ${path}`);

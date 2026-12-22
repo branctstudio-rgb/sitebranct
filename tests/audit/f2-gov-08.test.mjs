@@ -408,9 +408,9 @@ test("F2-GOV-08 rejects a byte-different decomposed representation of a protecte
   } finally { await rm(fixture.repository, { recursive: true, force: true }); }
 });
 
-test("F2-GOV-08 portable grammar accepts every one of the 134 release paths", () => {
+test("F2-GOV-08 portable grammar accepts every one of the 138 release paths", () => {
   assert.equal(publishedPaths.filter(path => !path.startsWith("site-v2/")).length, 56);
-  assert.equal(publishedPaths.filter(path => path.startsWith("site-v2/")).length, 78);
+  assert.equal(publishedPaths.filter(path => path.startsWith("site-v2/")).length, 82);
   assert.deepEqual(
     publishedPaths.map((path) => portableGuard.validatePortableGitPathBytes(Buffer.from(path, "ascii"))),
     publishedPaths,
@@ -420,8 +420,8 @@ test("F2-GOV-08 portable grammar accepts every one of the 134 release paths", ()
 function assertFactualPortableInventory(current, manifest, validated = portableGuard.validatePortableGitTreeEntries(current)) {
   assert.ok(current.length > 0, "factual Git inventory is empty");
   assert.ok(current.every(({ mode, type }) => mode === "100644" && type === "blob"), "factual inventory requires regular blobs");
-  assert.equal(manifest.length, 134, "published manifest cardinality changed");
-  assert.equal(new Set(manifest).size, 134, "published manifest contains duplicates");
+  assert.equal(manifest.length, 138, "published manifest cardinality changed");
+  assert.equal(new Set(manifest).size, 138, "published manifest contains duplicates");
   const tuple = ({ path, pathBytes, mode, type, oid }) => [path, pathBytes.toString("hex"), mode, type, oid];
   const ordered = entries => entries.map(tuple).sort((a, b) => Buffer.compare(Buffer.from(a[1], "hex"), Buffer.from(b[1], "hex")));
   assert.deepEqual(ordered(validated.entries), ordered(current), "portable validation dropped, added or changed a Git entry");
@@ -429,7 +429,7 @@ function assertFactualPortableInventory(current, manifest, validated = portableG
   portableGuard.validatePortableGitTreeEntries(current.filter(({ path }) => manifest.includes(path)));
 }
 
-test("F2-GOV-08 portable trie accepts the complete factual Git inventory and all 134 manifest paths", () => {
+test("F2-GOV-08 portable trie accepts the complete factual Git inventory and all 138 manifest paths", () => {
   const current = currentGitTreeEntries();
   assertFactualPortableInventory(current, publishedPaths);
 });
