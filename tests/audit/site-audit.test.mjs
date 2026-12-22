@@ -1234,3 +1234,5 @@ test("the audit handoff and CI preserve the offline boundary", async () => {
   assert.match(workflow, /collect-browser-baseline\.mjs/);
   assert.match(workflow, /check-visual-evidence\.mjs/);
 });
+
+// Ensaio descartavel da governanca apos a PR #82. Sem integracao.
