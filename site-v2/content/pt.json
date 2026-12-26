@@ -111,10 +111,10 @@
   "pref": "Preferências de cookies",
   "policy": [
     "Usamos os dados do formulário para responder ao teu pedido. O registo no Branct CRM é feito diretamente na aplicação. O site guarda o idioma escolhido e a tua preferência de medição.",
-    "Se aceitares, podemos medir visitas e pedidos com identificadores da campanha. Podes mudar a tua escolha em qualquer altura. Para consultar ou remover os teus dados, escreve para"
+    "Com a tua autorização, o Google Analytics usa cookies para medir a origem das visitas, as páginas vistas, os cliques e os pedidos aceites. Não enviamos os campos de texto do formulário para o Analytics. Podemos associar os identificadores da campanha ao pedido ou ao acesso ao registo no CRM. Podes retirar a autorização nas preferências de cookies. Para consultar ou remover os teus dados, escreve para"
   ],
   "consent": [
-    "Permites medir visitas e pedidos para melhorar as campanhas?",
+    "Aceitas cookies do Google Analytics para medir a origem das visitas, cliques e pedidos?",
     "Recusar",
     "Aceitar",
     "Fechar"
