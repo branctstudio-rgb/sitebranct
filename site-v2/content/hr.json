@@ -111,10 +111,10 @@
   "pref": "Postavke kolačića",
   "policy": [
     "Podatke iz obrasca upotrebljavamo za odgovor na upit. Registracija za Branct CRM odvija se izravno u aplikaciji. Stranica pamti odabrani jezik i postavke mjerenja.",
-    "Uz tvoju privolu možemo mjeriti posjete i upite s pomoću oznaka kampanje. Odabir možeš promijeniti u svakom trenutku. Za pristup podacima ili njihovo brisanje javi se na"
+    "Uz tvoju privolu Google Analytics koristi kolačiće za praćenje izvora posjeta, pregleda stranica, klikova i zaprimljenih upita. Tekst iz polja obrasca ne šaljemo usluzi Google Analytics. Oznake kampanje možemo povezati s upitom ili poveznicom za registraciju u CRM. Privolu možeš povući u postavkama kolačića. Za pristup podacima ili njihovo brisanje javi se na"
   ],
   "consent": [
-    "Dopuštaš li mjerenje posjeta i upita radi poboljšanja kampanja?",
+    "Prihvaćaš li kolačiće usluge Google Analytics za praćenje izvora posjeta, klikova i upita?",
     "Odbij",
     "Prihvati",
     "Zatvori"
