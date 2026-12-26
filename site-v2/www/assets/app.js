@@ -154,7 +154,13 @@ function dismiss(){
  store.put('declinedForSession','yes')
  if(opener){opener.focus();opener=null}
 }
+function hasPendingWork(){
+ if($('[data-chat-dialog][open], [data-chat-root] [role=log] > *, [data-chat-root] [aria-busy=true], form button[type=submit]:disabled'))return true
+ return all('form input, form textarea, [data-chat-input], [data-edi-allow]').some(field=>
+  ['checkbox','radio'].includes(field.type)?field.checked!==field.defaultChecked:field.value!==field.defaultValue)
+}
 function selectConsent(value){
+ const revoke=choice==='yes'&&value==='no'
  choice=value
  try{
   localStorage.setItem(consentKey,choice)
@@ -163,8 +169,11 @@ function selectConsent(value){
  }catch{choice='no'}
  dismiss()
  if(choice==='yes'){activate()}
- // Keep form and chat drafts in memory. Withdrawal also disables the loaded tag.
- else withdrawMeasurement()
+ else{
+  withdrawMeasurement()
+  // Reset the loaded tag on idle pages only. Keep drafts in memory, never in storage.
+  if(revoke&&!hasPendingWork())location.reload()
+ }
 }
 all('.preferences').forEach(el=>el.onclick=()=>{
  opener=el;document.body.append(cookieBox);cookieBox.classList.remove('inline');cookieBox.hidden=false
