@@ -11,7 +11,8 @@
   "lang": "Lingua",
   "home": "Home",
   "office": {
-    "location": "Sede",
+    "portugal": "Portogallo",
+    "italy": "Italia",
     "online": "Assistenza esclusivamente online",
     "days": "Dal lunedì al venerdì",
     "zone": "Ora del Portogallo continentale"

@@ -108,8 +108,11 @@ else require __DIR__.'/reader.php';
 <div class="footlinks"><?php foreach(SERVICES as $i=>$item): ?><a href="<?=$home.$item?>/"><?=h($t['areas'][$i])?></a><?php endforeach ?>
 <a href="<?=$home?>portfolio/"><?=h($t['nav'][1])?></a><a href="<?=$home?>blog/">Blog</a><a href="<?=$home?>privacy/"><?=h($t['privacy'])?></a><button type="button" class="preferences"><?=h($t['pref'])?></button></div>
 <div class="office">
-<div><strong><?=h($t['office']['location'])?></strong>
-<address lang="pt-PT"><?=h($address['addressLocality'].', '.$address['addressRegion'])?>, Portugal</address></div>
+<div><strong><?=h($t['office']['portugal'])?></strong>
+<address lang="pt-PT"><?=h($portugal['addressLocality'].', '.$portugal['addressRegion'])?></address></div>
+<div><strong><?=h($t['office']['italy'])?></strong>
+<address lang="it-IT"><?=h($italy['streetAddress'])?><br>
+<?=h($italy['postalCode'].' '.$italy['addressLocality'].' ('.$italy['addressRegion'].')')?></address></div>
 <div><strong><?=h($t['office']['online'])?></strong>
 <p><?=h($t['office']['days'])?> · <time><?=h($hours['opens'])?></time>–<time><?=h($hours['closes'])?></time><br>
 <?=h($t['office']['zone'])?></p></div>
