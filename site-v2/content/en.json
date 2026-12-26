@@ -111,10 +111,10 @@
   "pref": "Cookie preferences",
   "policy": [
     "We use form details to answer your enquiry. You register for Branct CRM directly in the app. The site remembers your chosen language and measurement preferences.",
-    "With your permission, we can measure visits and enquiries using campaign identifiers. Change your choice at any time. To access or delete your data, email"
+    "With your permission, Google Analytics uses cookies to measure traffic sources, page views, clicks and confirmed enquiries. We do not send form text fields to Analytics. We may attach campaign identifiers to your enquiry or to the link to CRM signup. You can withdraw permission in cookie preferences. To access or delete your data, email"
   ],
   "consent": [
-    "May we measure visits and enquiries to improve our campaigns?",
+    "May we use Google Analytics cookies to measure traffic sources, clicks and enquiries?",
     "Decline",
     "Accept",
     "Close"

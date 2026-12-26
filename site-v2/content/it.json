@@ -111,10 +111,10 @@
   "pref": "Preferenze cookie",
   "policy": [
     "Usiamo i dati del modulo per rispondere alla tua richiesta. La registrazione a Branct CRM avviene direttamente nell’app. Il sito memorizza la lingua scelta e le preferenze di misurazione.",
-    "Se accetti, possiamo misurare visite e richieste con gli identificativi della campagna. Puoi cambiare idea in qualsiasi momento. Per consultare o eliminare i tuoi dati scrivi a"
+    "Con il tuo consenso, Google Analytics usa i cookie per misurare la provenienza delle visite, le pagine viste, i clic e le richieste ricevute. Non inviamo ad Analytics i campi di testo del modulo. Possiamo associare gli identificativi della campagna alla richiesta o al passaggio alla registrazione sul CRM. Puoi revocare il consenso nelle preferenze dei cookie. Per accedere ai tuoi dati o chiederne la cancellazione, scrivi a"
   ],
   "consent": [
-    "Possiamo misurare visite e richieste per migliorare le campagne?",
+    "Accetti i cookie di Google Analytics per misurare la provenienza delle visite, i clic e le richieste?",
     "Rifiuta",
     "Accetta",
     "Chiudi"
