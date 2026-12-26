@@ -1,7 +1,22 @@
+<?php
+$gaId='';
+if(!PREVIEW && $valid && strtolower($_SERVER['HTTP_HOST']??'')==='branct.com'){
+    $configured=getenv('BRANCT_GA4_ID');
+    $gaId=$configured===false||$configured===''?'G-TBCP0GGPJK':$configured;
+    if(!preg_match('/^G-[A-Z0-9]+$/D',$gaId))$gaId='';
+}
+?>
 <!doctype html>
 <html lang="<?=TAGS[$lang]?>">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<?php if($gaId!==''):
+// Keep the site's analytics consent separate from advertising destinations attached to the Google tag.
+$collect="'self' https://*.google-analytics.com/g/collect";
+if(preg_match('/^[0-9]+$/D',getenv('BRANCT_META_PIXEL_ID')?:''))$collect.=' https://www.facebook.com/tr/';
+?>
+<meta http-equiv="Content-Security-Policy" content="connect-src <?=$collect?>; img-src <?=$collect?> data: blob:; frame-src 'self'">
+<?php endif ?>
 <title><?=h($title)?> — BRANCT.Tech</title>
 <meta name="description" content="<?=h($description)?>">
 <meta name="theme-color" content="#071e34">
@@ -28,12 +43,12 @@
 <?php endif ?>
 <link rel="stylesheet" href="/assets/styles.css?v=9">
 <link rel="stylesheet" href="/assets/portfolio.css?v=4">
-<script src="/assets/app.js?v=8" defer></script>
+<script src="/assets/app.js?v=9" defer></script>
 <?php if($svc===0): ?><link rel="stylesheet" href="/assets/websites.css?v=3"><?php endif ?>
 <?php if($project||$svc===0): ?><script src="/assets/story.js?v=3" defer></script><?php endif ?>
 <?php if($crm): ?><link rel="stylesheet" href="/assets/crm.css?v=4"><script src="/assets/crm.js?v=1" defer></script><?php endif ?>
 </head>
-<body class="<?=$route===''?'front':($svc!==false?'campaign':'reader')?>" data-page="<?=h($route?:'home')?>" data-lang="<?=$lang?>" data-preview="<?=PREVIEW?'1':'0'?>" data-pixel="<?=PREVIEW?'':h(getenv('BRANCT_META_PIXEL_ID')?:'')?>" data-ga="<?=PREVIEW?'':h(getenv('BRANCT_GA4_ID')?:'')?>">
+<body class="<?=$route===''?'front':($svc!==false?'campaign':'reader')?>" data-page="<?=h($route?:'home')?>" data-lang="<?=$lang?>" data-preview="<?=PREVIEW?'1':'0'?>" data-pixel="<?=PREVIEW?'':h(getenv('BRANCT_META_PIXEL_ID')?:'')?>" data-ga="<?=h($gaId)?>" data-service="<?=h($post['service']??($svc===false?'general':$route))?>">
 <a class="skip" href="#main"><?=h($t['skip'])?></a>
 <?php
 $primaryHref=$crm?'https://app.branct.com/signup?trial=true&lang='.($lang==='pt'?'pt-PT':$lang):($svc!==false?'#registo':'#contacto');
