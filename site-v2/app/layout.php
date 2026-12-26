@@ -2,8 +2,8 @@
 $gaId='';
 if(!PREVIEW && $valid && strtolower($_SERVER['HTTP_HOST']??'')==='branct.com'){
     $configured=getenv('BRANCT_GA4_ID');
-    $gaId=$configured===false||$configured===''?'G-TBCP0GGPJK':$configured;
-    if(!preg_match('/^G-[A-Z0-9]+$/D',$gaId))$gaId='';
+    // Fail closed on a conflicting override instead of measuring in another property.
+    if(in_array($configured,[false,'','G-TBCP0GGPJK'],true))$gaId='G-TBCP0GGPJK';
 }
 ?>
 <!doctype html>
@@ -37,13 +37,13 @@ if(preg_match('/^[0-9]+$/D',getenv('BRANCT_META_PIXEL_ID')?:''))$collect.=' http
 <script type="application/ld+json"><?=jsonText(['@context'=>'https://schema.org','@graph'=>$schema])?></script>
 <?php endif ?>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/news.woff2">
-<?php if($route==='portfolio'): ?>
+<?php if($route==='portfolio'||$crm): ?>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/news-i.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/manrope-latin.woff2">
 <?php endif ?>
 <link rel="stylesheet" href="/assets/styles.css?v=9">
 <link rel="stylesheet" href="/assets/portfolio.css?v=4">
-<script src="/assets/app.js?v=9" defer></script>
+<script src="/assets/app.js?v=10" defer></script>
 <?php if($svc===0): ?><link rel="stylesheet" href="/assets/websites.css?v=3"><?php endif ?>
 <?php if($project||$svc===0): ?><script src="/assets/story.js?v=3" defer></script><?php endif ?>
 <?php if($crm): ?><link rel="stylesheet" href="/assets/crm.css?v=4"><script src="/assets/crm.js?v=1" defer></script><?php endif ?>

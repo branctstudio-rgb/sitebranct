@@ -112,12 +112,21 @@ let choice=readConsent()
 if(choice!=='yes')store.forget('branct_source')
 const trials=all('a[href^="https://app.branct.com/signup?"]')
 const trialDestinations=new Map(trials.map(link=>[link,link.href]))
-let source={},opener=null
+let source={},opener=null,paused=false
 function withdrawMeasurement(){
  choice='no'
  source={}
  store.forget('branct_source')
  for(const [link,href] of trialDestinations)link.href=href
+ // A loaded tag can flush a pending batch even after ga-disable. A second,
+ // stricter policy lasts for this document. Never reload or persist drafts.
+ if(active&&!paused&&(gaEnabled||window.fbq)){
+  paused=true
+  const stop=document.createElement('meta')
+  stop.httpEquiv='Content-Security-Policy'
+  stop.content="connect-src 'self'; img-src 'self' data: blob:; frame-src 'self'; script-src 'self'"
+  document.head.appendChild(stop)
+ }
  window.fbq?.('consent','revoke')
  if(gaEnabled){
   window['ga-disable-'+info.ga]=true
@@ -145,6 +154,11 @@ function dismiss(){
  store.put('declinedForSession','yes')
  if(opener){opener.focus();opener=null}
 }
+function hasPendingWork(){
+ if($('[data-chat-dialog][open], [data-chat-root] [role=log] > *, [data-chat-root] [aria-busy=true], form button[type=submit]:disabled'))return true
+ return all('form input, form textarea, [data-chat-input], [data-edi-allow]').some(field=>
+  ['checkbox','radio'].includes(field.type)?field.checked!==field.defaultChecked:field.value!==field.defaultValue)
+}
 function selectConsent(value){
  const revoke=choice==='yes'&&value==='no'
  choice=value
@@ -157,7 +171,8 @@ function selectConsent(value){
  if(choice==='yes'){activate()}
  else{
   withdrawMeasurement()
-  if(revoke)location.reload()
+  // Reset the loaded tag on idle pages only. Keep drafts in memory, never in storage.
+  if(revoke&&!hasPendingWork())location.reload()
  }
 }
 all('.preferences').forEach(el=>el.onclick=()=>{
@@ -187,7 +202,7 @@ function analyticsReferrer(){
 }
 function analytics(name,placement,service=info.service){
  checkConsent()
- if(!gaEnabled||choice!=='yes'||!window.gtag)return
+ if(!gaEnabled||paused||choice!=='yes'||!window.gtag)return
  const params={send_to:info.ga,site_language:info.lang,service:serviceOf(service)}
  if(placement)params.placement=placement
  window.gtag('event',name,params)
@@ -196,7 +211,7 @@ const eventNames={PageView:'page_view',Lead:'generate_lead',ViewContent:'view_it
  EnquiryStart:'enquiry_start',TrialClick:'trial_click',SimulationUsed:'simulation_used'}
 function measure(event,eventId=id(),placement='',service=info.service){
  checkConsent()
- if(choice!=='yes')return
+ if(choice!=='yes'||paused)return
  const data={event,event_id:eventId,page:info.page,locale:info.lang,source,placement}
  document.dispatchEvent(new CustomEvent('branct:measure',{detail:data}))
  if(isTest)return
@@ -208,7 +223,7 @@ let active=false
 function activate(){
  checkConsent()
  if(choice!=='yes')return
- if(gaEnabled)window['ga-disable-'+info.ga]=false
+ if(gaEnabled&&!paused)window['ga-disable-'+info.ga]=false
  try{source=campaignFields(JSON.parse(store.read('branct_source')||'{}'))}catch{source={}}
  if(keys.some(key=>qs.has(key))){
   source={...originalKeys}
@@ -220,6 +235,8 @@ function activate(){
   for(const [key,value] of Object.entries(source))destination.searchParams.set(key,value)
   link.href=destination.href
  }
+ // After a new opt-in the next document can load the tag with a fresh queue.
+ if(paused)return
  if(active){
   window.fbq?.('consent','grant')
   if(gaEnabled)window.gtag?.('consent','update',{analytics_storage:'granted'})
@@ -263,6 +280,7 @@ else if(choice!=='no'&&!store.read('declinedForSession')){
 }
 
 document.addEventListener('click',e=>{
+ if(e.target.closest('[data-chat-open]'))return analytics('edi_click','launcher')
  if(e.target.closest('.edi-open'))return analytics('edi_click','footer')
  const a=e.target.closest('a[href]')
  if(!a||choice!=='yes')return
