@@ -110,11 +110,13 @@ if($route==='portfolio'){$title=$t['nav'][1].' · '.implode(' ',$t['works']);$de
 if($project){$title=$project['name'].' · '.$t['nav'][1];$description=$story['heading'].' '.$story['challenge'];$image=$project['image'].'-pair';}
 if($route==='privacy'){$title=$t['privacyTitle'];$description=$t['policy'][0];}
 if(!$valid)$title=$t['missing'];
-$address=['@type'=>'PostalAddress','addressLocality'=>'Rio Tinto','addressRegion'=>'Porto','addressCountry'=>'PT'];
+$portugal=['@type'=>'PostalAddress','addressLocality'=>'Rio Tinto','addressRegion'=>'Porto','addressCountry'=>'PT'];
+$italy=['@type'=>'PostalAddress','streetAddress'=>'Via Zara, 38A','postalCode'=>'36078',
+    'addressLocality'=>'Valdagno','addressRegion'=>'VI','addressCountry'=>'IT'];
 $hours=['@type'=>'OpeningHoursSpecification','opens'=>'08:00','closes'=>'18:00',
     'dayOfWeek'=>['Monday','Tuesday','Wednesday','Thursday','Friday'],'description'=>$t['office']['zone']];
 $org=['@type'=>'Organization','@id'=>SITE.'/#brand','name'=>BRAND,'alternateName'=>'Branct Tech',
-    'url'=>SITE.'/','email'=>'contacto@branct.com','address'=>$address,
+    'url'=>SITE.'/','email'=>'contacto@branct.com','address'=>[$portugal,$italy],
     'contactPoint'=>['@type'=>'ContactPoint','contactType'=>'sales','url'=>SITE.$home.'#contacto',
         'description'=>$t['office']['online'],'hoursAvailable'=>$hours]];
 if($route===''){

@@ -11,7 +11,8 @@
   "lang": "Idioma",
   "home": "Início",
   "office": {
-    "location": "Localização",
+    "portugal": "Portugal",
+    "italy": "Itália",
     "online": "Atendimento exclusivamente online",
     "days": "Segunda a sexta",
     "zone": "Hora de Portugal continental"
@@ -106,7 +107,7 @@
   "top": "Voltar ao início",
   "privacy": "Privacidade",
   "privacyTitle": "Política de privacidade e cookies",
-  "homeDescription": "A Branct Tech cria websites e lojas online, organiza vendas e clientes no Branct CRM e automatiza tarefas com IA. Atendimento online em Portugal.",
+  "homeDescription": "A Branct Tech cria websites e lojas online, organiza vendas e clientes no Branct CRM e automatiza tarefas com IA. Atendimento online em Portugal e Itália.",
   "blogTitle": "Guias de websites, CRM e automação",
   "pref": "Preferências de cookies",
   "policy": [
